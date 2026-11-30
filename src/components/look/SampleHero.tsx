@@ -28,10 +28,63 @@ function Float({ x, y, w, r = 0, depth = 1, z = 3, bob = 0, children, className 
     );
 }
 
-function FilmStrip({ photos, className = "" }: { photos: string[]; className?: string }) {
+type ReelFrame = { rx: number; rz: number; p: string; shade: number; gloss: number };
+
+/** Each frame hangs from the one before it, so the tilts add up into a curl */
+function ReelSeg({ frames, k }: { frames: ReelFrame[]; k: number }) {
+    if (k >= frames.length) return null;
+    const f = frames[k];
     return (
-        <div className={`flex flex-col gap-[6%] rounded-[6px] bg-ink px-[12%] py-[10%] shadow-[0_30px_40px_-20px_rgba(10,31,68,.6)] ${className}`} style={{ backgroundImage: "radial-gradient(circle,#f7f6f1 34%,transparent 36%),radial-gradient(circle,#f7f6f1 34%,transparent 36%)", backgroundSize: "10px 14px,10px 14px", backgroundPosition: "1px 0,calc(100% - 1px) 0", backgroundRepeat: "repeat-y" }}>
-            {photos.map((p, i) => <div key={i} className={`aspect-[4/3] overflow-hidden rounded-[3px] ${i % 3 === 1 ? "bg-lemon" : "bg-glacier-2"}`}>{p && <img src={P(p)} alt="" className="h-full w-full object-cover" />}</div>)}
+        <div className="reel-seg absolute left-0 top-full w-full [transform-style:preserve-3d] [transform-origin:50%_0]" style={{ ["--rx" as string]: `${f.rx}deg`, ["--rz" as string]: `${f.rz}deg`, transform: `rotateX(${f.rx}deg) rotateZ(${f.rz}deg)`, animationDelay: `${k * -0.35}s` }}>
+            <FilmCell photo={f.p} shade={f.shade} gloss={f.gloss} n={k} />
+            <ReelSeg frames={frames} k={k + 1} />
+        </div>
+    );
+}
+
+/**
+ * A real-looking 35mm film ribbon: a chain of frames, each one hinged to the one above and tilted a
+ * little further, so the strip curls through 3D space. Each fold catches light or falls into shade.
+ * curl: [tilt towards/away, twist] per frame, in degrees.
+ */
+function Reel3D({ photos, curl, className = "" }: { photos: string[]; curl: [number, number][]; className?: string }) {
+    const frames = curl.map(([rx, rz], i) => {
+        const acc = curl.slice(0, i + 1).reduce((t, c) => t + c[0], 0);
+        // how much this frame faces the light: facing us = bright, edge-on = dark
+        const face = Math.cos((acc * Math.PI) / 180);
+        return { rx, rz, p: photos[i % photos.length], shade: Math.max(0, 0.62 - face * 0.62), gloss: Math.max(0, face - 0.55) * 0.9 };
+    });
+    return (
+        <div className={`relative [perspective:900px] ${className}`}>
+            <div className="relative w-full [transform-style:preserve-3d] [transform:rotateY(-18deg)_rotateX(8deg)]">
+                <FilmCell photo={frames[0].p} shade={frames[0].shade} gloss={frames[0].gloss} n={0} />
+                <ReelSeg frames={frames} k={1} />
+            </div>
+        </div>
+    );
+}
+
+/** One frame of film: glossy black base, sprocket holes down both edges, a picture in the middle */
+function FilmCell({ photo, shade, gloss, n }: { photo: string; shade: number; gloss: number; n: number }) {
+    const holes = Array.from({ length: 4 });
+    const tint = photo === "lemon" ? "bg-lemon" : photo === "blue" ? "bg-[#2f5bd3]" : "";
+    return (
+        <div className="relative aspect-[1/0.78] w-full overflow-hidden bg-[#0b0b0d] [backface-visibility:visible]">
+            {/* sprocket holes */}
+            {[0, 1].map((side) => (
+                <div key={side} className={`absolute inset-y-0 flex w-[13%] flex-col justify-around py-[3%] ${side ? "right-[2.5%]" : "left-[2.5%]"}`}>
+                    {holes.map((_, h) => <i key={h} className="block aspect-[1/1.25] w-full rounded-[22%] bg-[#ecebe6] shadow-[inset_0_1px_1px_rgba(0,0,0,.45)]" />)}
+                </div>
+            ))}
+            {/* the picture */}
+            <div className={`absolute inset-y-[5%] left-[19%] right-[19%] overflow-hidden rounded-[2px] ${tint}`}>
+                {!tint && <img src={P(photo)} alt="" draggable={false} className="h-full w-full object-cover" />}
+            </div>
+            {/* edge code printed on real stock */}
+            <span className="absolute bottom-[1%] left-[19%] font-mono text-[5px] leading-none tracking-wider text-[#f0b429]/70">ZQ {String(24 + n).padStart(2, "0")}A ▸</span>
+            {/* the fold's light: shade when turned away, a sheen when it faces you */}
+            <span className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(0,0,0,${shade * 0.8}), rgba(0,0,0,${shade}))` }} />
+            <span className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(115deg, transparent 30%, rgba(255,255,255,${0.1 + gloss * 0.35}) 46%, transparent 60%)` }} />
         </div>
     );
 }
@@ -102,10 +155,11 @@ export default function SampleHero() {
                         ? { trigger: root.current, start: "top top", end: "+=110%", pin: true, scrub: 0.8, anticipatePin: 1 }
                         : { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
                 });
-                away.to(".hx-letter", { xPercent: (i: number) => (i - 2) * 120, yPercent: (i: number) => -40 - Math.abs(i - 2) * 30, rotate: (i: number) => (i - 2) * 18, scale: 1.25, opacity: 0.08 }, 0)
+                // explicit starting values: scrolling back to the top always restores the finished intro, never its hidden first frame
+                away.fromTo(".hx-letter", { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, opacity: 1 }, { immediateRender: false, xPercent: (i: number) => (i - 2) * 120, yPercent: (i: number) => -40 - Math.abs(i - 2) * 30, rotate: (i: number) => (i - 2) * 18, scale: 1.25, opacity: 0.08 }, 0)
                     .to(".hx-float", { x: (_: number, el: HTMLElement) => (parseFloat(el.style.left) - 50) * 18 * Number(el.dataset.depth), y: (_: number, el: HTMLElement) => (parseFloat(el.style.top) - 45) * 12 * Number(el.dataset.depth) - 120, rotate: (i: number) => (i % 2 ? 50 : -50), opacity: 0 }, 0)
-                    .to(".hx-person", { scale: 1.18, y: 60, transformOrigin: "50% 100%" }, 0)
-                    .to(".hx-card", { x: 260, opacity: 0 }, 0)
+                    .fromTo(".hx-person", { scale: 1, y: 0, opacity: 1 }, { immediateRender: false, scale: 1.18, y: 60, opacity: 1, transformOrigin: "50% 100%" }, 0)
+                    .fromTo(".hx-card", { x: 0, opacity: 1 }, { immediateRender: false, x: 260, opacity: 0 }, 0)
                     .to(".hx-copy", { y: -80, opacity: 0 }, 0)
                     .to(".hx-floor", { opacity: 0 }, 0);
                 return () => window.removeEventListener("page:ready", start);
@@ -149,8 +203,8 @@ export default function SampleHero() {
                 </div>
 
                 {/* behind the creator */}
-                <Float x="27%" y="18%" w="clamp(70px,7.6vw,150px)" r={-62} depth={0.7} z={1} bob={-1}><FilmStrip photos={["club-full", "", "friends-phone", "dining-full"]} /></Float>
-                <Float x="66%" y="14%" w="clamp(60px,6.4vw,124px)" r={28} depth={0.6} z={1} bob={-2.4}><FilmStrip photos={["shop-full", "stage", "", "cafe-phone"]} /></Float>
+                <Float x="23%" y="11%" w="clamp(64px,6.4vw,124px)" r={-28} depth={0.7} z={1} bob={-1}><Reel3D photos={["club-full", "lemon", "friends-phone", "blue", "dining-full", "stage"]} curl={[[0, 0], [12, 6], [18, 8], [14, 6], [2, 0], [-12, -6], [-18, -8], [-14, -4]]} /></Float>
+                <Float x="70%" y="9%" w="clamp(56px,5.6vw,108px)" r={22} depth={0.6} z={1} bob={-2.4}><Reel3D photos={["shop-full", "blue", "cafe-phone", "lemon", "camera"]} curl={[[0, 0], [-16, -4], [-26, -6], [-30, -2], [-22, 4], [-10, 8], [4, 6]]} /></Float>
                 <Float x="47%" y="9%" w="clamp(50px,5vw,96px)" depth={1.1} z={1} bob={-0.4}><Cross /></Float>
                 <Float x="88%" y="10%" w="clamp(60px,6.6vw,128px)" r={10} depth={0.9} z={1} bob={-3} className="max-md:hidden"><PhoneCard photo="club-full" label="Reel ready" /></Float>
                 <Float x="3%" y="40%" w="clamp(56px,6vw,116px)" r={-9} depth={0.8} z={1} bob={-1.8} className="max-md:hidden"><PhoneCard photo="dining-full" label="New story" /></Float>

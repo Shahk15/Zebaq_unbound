@@ -228,3 +228,8 @@
 .sw-reviews { animation: sw-up 28s linear infinite; }
 .sw-reviews:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .sw-reviews { animation: none; } }
+
+/* film ribbon: every fold breathes a little, so the strip ripples */
+@keyframes reel-wave { 0%, 100% { transform: rotateX(var(--rx)) rotateZ(var(--rz)); } 50% { transform: rotateX(calc(var(--rx) + 7deg)) rotateZ(calc(var(--rz) - 2deg)); } }
+.reel-seg { animation: reel-wave 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .reel-seg { animation: none; } }
