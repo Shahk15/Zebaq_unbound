@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import type { PointerEvent } from "react";
 import { IMAGES } from "../../data/home/images";
 import { VIDEOS } from "../../data/shared/videos";
 import type { VideoItem } from "../../data/shared/videos";
@@ -18,7 +17,10 @@ const youtubeId = (s: string) => {
 /* ---------- One card in the reel ---------- */
 
 function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => void }) {
+  const card = useRef<HTMLButtonElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+  const [ytReady, setYtReady] = useState(false);
   const hasFile = Boolean(v.src);
   const playable = hasFile || Boolean(v.youtube && youtubeId(v.youtube));
 
@@ -27,25 +29,32 @@ function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => vo
   const fallback = FALLBACK[i % FALLBACK.length];
   const thumb = ytId ? `https://i.ytimg.com/vi/${ytId}/oar2.jpg` : fallback;
 
-  // Hover preview: only with a mouse, and only for video files
-  const startPreview = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    vid.current?.play().catch(() => { });
-  };
-  const stopPreview = () => {
-    const el = vid.current;
+  // Autoplay only while the card is on screen, so hidden clips are not loaded
+  useEffect(() => {
+    const el = card.current;
     if (!el) return;
-    el.pause();
-    el.currentTime = 0;
-  };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (!entry.isIntersecting) setYtReady(false);
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (inView) vid.current?.play().catch(() => { });
+    else vid.current?.pause();
+  }, [inView]);
 
   return (
     <button
+      ref={card}
       type="button"
       onClick={() => playable && onOpen()}
-      onPointerEnter={startPreview}
-      onPointerLeave={stopPreview}
-      data-cursor={playable ? "Play" : undefined}
+      data-cursor={playable ? "Sound" : undefined}
       aria-label={playable ? `Play video: ${v.caption}` : v.caption}
       className={`group relative aspect-[4/5] w-[min(78vw,380px)] overflow-hidden rounded-[28px] bg-navy text-left ${i % 2 ? "mt-10" : ""}`}
     >
@@ -73,22 +82,23 @@ function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => vo
           loop
           playsInline
           preload="none"
-          className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+
+      {/* Browsers allow autoplay only when muted. Click the card for sound. */}
+      {ytId && inView && (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&playsinline=1&rel=0`}
+          title={v.caption}
+          allow="autoplay; encrypted-media"
+          tabIndex={-1}
+          onLoad={() => setYtReady(true)}
+          className={`pointer-events-none absolute left-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 transition-opacity duration-500 ${ytReady ? "opacity-100" : "opacity-0"}`}
         />
       )}
 
       <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-
-      {playable && (
-        <span
-          className={`absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lemon text-navy transition duration-500 ${hasFile ? "group-hover:scale-75 group-hover:opacity-0" : "group-hover:scale-110"
-            }`}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5v14l11-7z" fill="currentColor" />
-          </svg>
-        </span>
-      )}
 
       <span className="absolute inset-x-0 bottom-0 p-6">
         <span className="block text-lg font-medium leading-snug tracking-tight text-off">“{v.caption}”</span>
@@ -100,8 +110,8 @@ function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => vo
   );
 }
 
-// 09 — Video testimonials: an endless, draggable reel. Hover a clip to preview it,
-// click to open it in a lightbox. Slides up over the written quotes.
+// 09 — Video testimonials: an endless, draggable reel. Clips autoplay muted,
+// click one to open it with sound in a lightbox. Slides up over the written quotes.
 export default function Videos() {
   const [playing, setPlaying] = useState<number | null>(null);
 
@@ -119,7 +129,7 @@ export default function Videos() {
           </div>
           <div className="max-w-sm" data-reveal>
             <p className="t-body text-glacier-3">Real clients, unscripted. Captions on every clip.</p>
-            <p className="t-body mt-4 text-glacier-3">Drag the reel · click a clip to play it</p>
+            <p className="t-body mt-4 text-glacier-3">Drag the reel · click a clip for sound</p>
           </div>
         </div>
         <div className="mt-16" data-reveal>

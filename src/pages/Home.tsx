@@ -24,7 +24,6 @@ import { SERVICES } from "../data/shared/services";
 import { AUDIENCES } from "../data/home/audiences";
 import { CASES } from "../data/home/cases";
 import { TESTIMONIALS } from "../data/shared/testimonials";
-import { VIDEOS } from "../data/shared/videos";
 import { TECH } from "../data/home/tech";
 import { WHY_ITEMS, WHY_SIDES } from "../data/home/why";
 import { MODELS } from "../data/home/models";
@@ -61,7 +60,6 @@ export default function Home({ play }: HomeProps) {
         const audienceOriginal = AUDIENCES.map((item) => ({ ...item, tags: [...item.tags] }));
         const caseOriginal = CASES.map((item) => ({ ...item, media: item.media ? { ...item.media } : undefined }));
         const testimonialOriginal = TESTIMONIALS.map((item) => ({ ...item }));
-        const videoOriginal = VIDEOS.map((item) => ({ ...item }));
         const techOriginal = TECH.map((item) => ({ ...item, items: [...item.items] }));
         const whySidesOriginal = { left: { ...WHY_SIDES.left }, right: { ...WHY_SIDES.right } };
         const whyItemsOriginal = WHY_ITEMS.map((item) => ({ ...item }));
@@ -157,28 +155,6 @@ export default function Home({ play }: HomeProps) {
             if (item.company === "Add company") item.company = "";
         });
 
-        // Tip: rename these files without spaces (for example review-1.mp4) and compress them with faststart
-        VIDEOS.splice(0, VIDEOS.length,
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "Why we recommend ZEBAQ",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.33.mp4",
-            },
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "How ZEBAQ helped us",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.34.mp4",
-            },
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "What changed after working together",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.35.mp4",
-            },
-        );
-
         TECH.splice(0, TECH.length,
             { group: "CRM and sales", items: ["HubSpot", "GoHighLevel", "Salesforce", "ClickFunnels"] },
             { group: "AI and workflow automation", items: ["OpenAI", "Zapier", "Make", "n8n"] },
@@ -247,7 +223,7 @@ export default function Home({ play }: HomeProps) {
         };
 
         const applySectionCopy = () => {
-             replaceText("AI-Driven", "AI digital marketing");
+            replaceText("AI-Driven", "AI digital marketing");
             // replaceText("AI-Driven", "AI-powered digital marketing");
             replaceText("Human-Led", "Human-led strategy");
             replaceText("Solutions. Strategies. Built around", "Built around");
@@ -359,8 +335,6 @@ export default function Home({ play }: HomeProps) {
                 // The "company · service" line is now built inside Testimonials.tsx, so no DOM patching here
             }
 
-            // The video section (data-index 09) stays visible. It is styled in the effect below.
-
             const tech = root.current?.querySelector<HTMLElement>("[data-index='10']");
             if (tech) {
                 const paragraph = tech.querySelector(".max-w-xs");
@@ -443,7 +417,6 @@ export default function Home({ play }: HomeProps) {
             AUDIENCES.splice(0, AUDIENCES.length, ...audienceOriginal);
             CASES.splice(0, CASES.length, ...caseOriginal);
             TESTIMONIALS.splice(0, TESTIMONIALS.length, ...testimonialOriginal);
-            VIDEOS.splice(0, VIDEOS.length, ...videoOriginal);
             TECH.splice(0, TECH.length, ...techOriginal);
             Object.assign(WHY_SIDES.left, whySidesOriginal.left);
             Object.assign(WHY_SIDES.right, whySidesOriginal.right);
@@ -457,30 +430,12 @@ export default function Home({ play }: HomeProps) {
         };
     }, []);
 
+    // Re-measure triggers after the new copy changes section heights
     useEffect(() => {
         if (!copyReady) return;
 
-        const section = root.current?.querySelector<HTMLElement>("[data-index='09']");
-        if (!section) return;
-
-        section.querySelectorAll<HTMLImageElement>("button > img").forEach((image) => {
-            image.style.opacity = "0";
-        });
-
-        const cards = section.querySelectorAll<HTMLVideoElement>("button video");
-        cards.forEach((video) => {
-            video.muted = true;
-            video.loop = true;
-            video.playsInline = true;
-            video.preload = "auto";
-            video.style.opacity = "1";
-            video.style.objectFit = "contain";
-            video.style.objectPosition = "center";
-            video.style.background = "#071631";
-            video.play().catch(() => { });
-        });
-
         const refresh = window.requestAnimationFrame(() => {
+            ScrollTrigger.sort();
             ScrollTrigger.refresh();
         });
         return () => window.cancelAnimationFrame(refresh);

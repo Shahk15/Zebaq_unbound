@@ -1,4 +1,3 @@
-
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,6 +16,9 @@ const CHOREO_VH = 240;
 const COVER_VH = 100;
 const STEP = 0.9;
 
+// Space kept below the active item on short screens, in px
+const BOTTOM_GAP = 32;
+
 export default function Why({ copyReady }: { copyReady: boolean }) {
   const root = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -24,8 +26,6 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
 
   useGSAP(
     () => {
-      if (!copyReady) return;
-
       const section = root.current;
       const pinEl = pinRef.current;
 
@@ -38,13 +38,11 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
         {
           motion: "(prefers-reduced-motion: no-preference)",
           pinned: "(min-width: 821px) and (min-height: 560px)",
-          stepped: "(max-width: 820px) and (min-height: 560px)",
         },
         (ctx) => {
-          const { motion, pinned, stepped } = ctx.conditions as {
+          const { motion, pinned } = ctx.conditions as {
             motion: boolean;
             pinned: boolean;
-            stepped: boolean;
           };
 
           if (!motion) return;
@@ -56,6 +54,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
           gsap.set(items, { y: 140, opacity: 0 });
           gsap.set(lines, { scaleX: 0 });
 
+          /* ---------- Small screens: no pin, everything plays once ---------- */
           if (!pinned) {
             gsap.fromTo(
               q(".why-statue-l"),
@@ -88,98 +87,6 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
                 },
               }
             );
-          }
-
-          if (stepped) {
-            const center = q(".why-center")[0] as HTMLElement;
-            const spacer = spacerRef.current;
-            const stepCount = items.length - 1;
-            let snappedStep = 0;
-            let snapDirection = 0;
-            let snapLocked = false;
-            let snapLockTimer = 0;
-
-            const extendSnapLock = () => {
-              if (!snapLocked) return;
-
-              window.clearTimeout(snapLockTimer);
-              snapLockTimer = window.setTimeout(() => {
-                snapLocked = false;
-              }, 500);
-            };
-
-            window.addEventListener("wheel", extendSnapLock, { passive: true });
-            window.addEventListener("scroll", extendSnapLock, { passive: true });
-            window.addEventListener("touchmove", extendSnapLock, { passive: true });
-            window.addEventListener("keydown", extendSnapLock);
-
-            if (spacer) {
-              spacer.style.height = `${Math.max(stepCount - 1, 0) * 100}svh`;
-            }
-
-            gsap.set(items, { y: 24, opacity: 0 });
-            gsap.set(items[0], { y: 0, opacity: 1 });
-
-            const stepTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: center,
-                start: "top top",
-                end: () => `+=${Math.round(window.innerHeight * stepCount)}`,
-                pin: center,
-                pinSpacing: false,
-                scrub: 0.6,
-                snap: {
-                  snapTo: (_value, self) => {
-                    const direction = self?.direction || 1;
-
-                    if (!snapLocked || direction !== snapDirection) {
-                      snappedStep = gsap.utils.clamp(
-                        0,
-                        stepCount,
-                        snappedStep + direction
-                      );
-                      snapDirection = direction;
-                      snapLocked = true;
-                    }
-
-                    extendSnapLock();
-                    return snappedStep / stepCount;
-                  },
-                  duration: 0.3,
-                  delay: 0.05,
-                  ease: "power1.inOut",
-                  onComplete: (self) => {
-                    snappedStep = Math.round(self.progress * stepCount);
-                  },
-                },
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-
-            stepTl.to(lines[0], { scaleX: 1, duration: 0.2 }, 0);
-            items.forEach((item, i) => {
-              if (i === 0) return;
-
-              const stepAt = i - 0.2;
-              stepTl
-                .to(items[i - 1], { y: -24, opacity: 0, duration: 0.2 }, stepAt)
-                .fromTo(item, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2 }, stepAt)
-                .to(lines[i], { scaleX: 1, duration: 0.2 }, stepAt);
-            });
-
-            return () => {
-              window.removeEventListener("wheel", extendSnapLock);
-              window.removeEventListener("scroll", extendSnapLock);
-              window.removeEventListener("touchmove", extendSnapLock);
-              window.removeEventListener("keydown", extendSnapLock);
-              window.clearTimeout(snapLockTimer);
-              if (spacer) spacer.style.height = "";
-            };
-          }
-
-          /* ---------- Small screens: no pin, everything plays once ---------- */
-          if (!pinned) {
 
             gsap.to(items, {
               y: 0,
@@ -208,6 +115,9 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
 
             return;
           }
+
+          // Lock the pinned part to one screen so overflow can be measured
+          pinEl.style.height = "100svh";
 
           // Empty space below the pinned part
           const spacer = spacerRef.current;
@@ -287,25 +197,44 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
             },
           });
 
+          const content = q(".why-content")[0] as HTMLElement;
+
+          // How far the content must move up so this item is fully visible.
+          // offsetTop ignores transforms, so the starting y: 140 does not affect it.
+          const getShift = (item?: HTMLElement) => {
+            if (!item) return 0;
+
+            const bottom =
+              content.offsetTop + item.offsetTop + item.offsetHeight;
+
+            // pinEl can be taller than the screen, so cap it to the viewport height
+            const visible = Math.min(pinEl.clientHeight, window.innerHeight);
+
+            return Math.min(0, visible - bottom - BOTTOM_GAP);
+          };
+
           // Reasons rise one by one
           items.forEach((item, i) => {
-            tl.to(
-              item,
-              {
-                y: 0,
-                opacity: 1,
-                duration: 1,
-              },
-              i * STEP
-            ).to(
-              item.querySelector(".why-line"),
-              {
-                scaleX: 1,
-                duration: 0.9,
-                ease: "power2.inOut",
-              },
-              i * STEP
-            );
+            const at = i * STEP;
+
+            tl.to(item, { y: 0, opacity: 1, duration: 1 }, at)
+              .to(
+                item.querySelector(".why-line"),
+                { scaleX: 1, duration: 0.9, ease: "power2.inOut" },
+                at
+              )
+              // Slide the whole center column up only when needed
+              .fromTo(
+                content,
+                { y: () => getShift(items[i - 1]) },
+                {
+                  y: () => getShift(item),
+                  duration: STEP,
+                  ease: "power2.inOut",
+                  immediateRender: false,
+                },
+                at
+              );
           });
 
           // Statues slowly rise and lean toward the center
@@ -350,6 +279,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
           );
 
           return () => {
+            pinEl.style.height = "";
             if (spacer) spacer.style.height = "";
           };
         }
@@ -357,6 +287,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
 
       return () => mm.revert();
     },
+    // Rebuild the animation after Home.tsx swaps in the new copy
     { scope: root, dependencies: [copyReady], revertOnUpdate: true }
   );
 
@@ -371,7 +302,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
     >
       <div
         ref={pinRef}
-        className="why-step-pin relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:h-[100svh] min-[821px]:min-h-[560px]"
+        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:min-h-[560px]"
       >
         {/* Soft blue glow */}
         <div
@@ -381,22 +312,14 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
 
         {/* ===== Statues ===== */}
         <div className="relative z-0 grid grid-cols-2 gap-3 px-[4.4vw] pt-24 min-[821px]:contents">
-
           {/* Left: cracked statue */}
-          <figure
-            className="why-statue-l relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:left-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]"
-          >
+          <figure className="why-statue-l relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:left-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]">
             <div className="mb-3 min-[821px]:absolute min-[821px]:left-[4.4vw] min-[821px]:top-[clamp(92px,12vh,128px)] min-[821px]:z-10 min-[821px]:mb-0 min-[821px]:max-w-[min(19vw,340px)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lemon">
                 [ {WHY_SIDES.left.tag} ]
               </p>
 
-              <p
-                className="t-body mt-2 text-off"
-
-              >
-                {WHY_SIDES.left.line}
-              </p>
+              <p className="t-body mt-2 text-off">{WHY_SIDES.left.line}</p>
             </div>
 
             <div className="why-img-l relative mx-auto aspect-[2/3] h-[38svh] min-[821px]:absolute min-[821px]:bottom-[-14%] min-[821px]:left-[-4vw] min-[821px]:mx-0 min-[821px]:h-[min(92%,50vw)]">
@@ -410,20 +333,13 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
           </figure>
 
           {/* Right: perfect statue */}
-          <figure
-            className="why-statue-r relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:right-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]"
-          >
+          <figure className="why-statue-r relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:right-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]">
             <div className="mb-3 text-right min-[821px]:absolute min-[821px]:right-[4.4vw] min-[821px]:top-[clamp(92px,12vh,128px)] min-[821px]:z-10 min-[821px]:mb-0 min-[821px]:max-w-[min(19vw,340px)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lemon">
                 [ {WHY_SIDES.right.tag} ]
               </p>
 
-              <p
-                className="t-body mt-2 text-off"
-
-              >
-                {WHY_SIDES.right.line}
-              </p>
+              <p className="t-body mt-2 text-off">{WHY_SIDES.right.line}</p>
             </div>
 
             <div className="why-img-r relative mx-auto aspect-[2/3] h-[38svh] min-[821px]:absolute min-[821px]:bottom-[-14%] min-[821px]:right-[-4vw] min-[821px]:mx-0 min-[821px]:h-[min(92%,50vw)]">
@@ -444,9 +360,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
         />
 
         {/* ===== Center: heading and four reasons ===== */}
-        <div
-          className="why-center why-step-center mt-5 relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7"
-        >
+        <div className="why-content relative z-10 mx-auto mt-5 flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7">
           <h2 className="sr-only">Why Zebaq</h2>
           <p className="eyebrow text-glacier-3" data-reveal>
             Why Zebaq
@@ -459,11 +373,11 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
             <Split text="End-To-End" dot />
           </h3>
 
-          <ol className="why-list why-step-list mt-9 w-full [@media(min-width:821px)_and_(max-height:700px)]:mt-4">
+          <ol className="why-list mt-9 w-full [@media(min-width:821px)_and_(max-height:700px)]:mt-4">
             {WHY_ITEMS.map((item, i) => (
               <li
                 key={item.title}
-                className="why-item why-step-item relative py-5 last:border-b last:border-white/15 [@media(min-width:821px)_and_(max-height:700px)]:py-2.5"
+                className="why-item relative py-5 last:border-b last:border-white/15 [@media(min-width:821px)_and_(max-height:700px)]:py-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -474,13 +388,9 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <h4 className="t-h4 mt-2 text-off">
-                  {item.title}
-                </h4>
+                <h4 className="t-h4 mt-2 text-off">{item.title}</h4>
 
-                <p className="t-body mt-1.5 text-glacier-3">
-                  {item.text}
-                </p>
+                <p className="t-body mt-1.5 text-glacier-3">{item.text}</p>
               </li>
             ))}
           </ol>
