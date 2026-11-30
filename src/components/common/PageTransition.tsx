@@ -246,7 +246,7 @@ export default function PageTransition() {
             <style>{`
                 .pt-line { display: inline-flex; overflow: hidden; padding: 0.08em 0.04em 0.16em;
                     font-family: var(--font-display, inherit); font-weight: 500;
-                    font-size: clamp(56px, 11vw, 190px); line-height: 1; letter-spacing: -0.05em; color: #fff; }
+                    font-size: var(--type-heading-size); line-height: 1; letter-spacing: -0.05em; color: #fff; }
                 .pt-ch { display: inline-block; will-change: transform; }
                 .pt-dot { color: var(--color-lemon, #F2EA1E); }
             `}</style>

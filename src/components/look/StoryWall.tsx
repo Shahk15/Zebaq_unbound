@@ -47,7 +47,7 @@ function Review({ t }: { t: (typeof TESTIMONIALS)[number] }) {
     const name = t.company && t.company !== "Add company" ? t.company : t.name;
     return (
         <figure className="rounded-[22px] bg-white p-6 ring-1 ring-navy/5">
-            <p className="flex items-center gap-3"><span className="text-lemon-deep" aria-label="Five stars">★★★★★</span><b className="text-[16px]">{name}</b></p>
+            <p className="t-body flex items-center gap-3"><span className="text-lemon-deep" aria-label="Five stars">★★★★★</span><b className="text-[16px]">{name}</b></p>
             <blockquote className="mt-3 text-[clamp(16px,1.2vw,19px)] leading-relaxed text-navy-2">“{t.quote}”</blockquote>
             <figcaption className="mt-3 text-[13px] text-navy/50">{t.service}</figcaption>
         </figure>
@@ -73,15 +73,15 @@ export default function StoryWall() {
     return (
         <section ref={root} className="overflow-hidden bg-[#f2f1ec] py-[clamp(80px,9vw,150px)] text-navy">
             <div className="wrap grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:items-end">
-                <h2 className="text-[clamp(40px,5.6vw,104px)]" style={DISPLAY} data-reveal>A month of <span className="relative inline-block"><span className="absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.42em] -skew-x-6 rounded-[0.08em] bg-lemon" aria-hidden="true" /><span className="relative">showing up</span></span>. Not planning to<span className="text-lemon-deep">.</span></h2>
-                <p className="max-w-md text-[clamp(16px,1.25vw,20px)] leading-relaxed text-navy-2" data-reveal>Every day something goes out: a story, a poll, a countdown, a reply. The kind of posts below, made for your business and your audience.</p>
+                <h2 className="t-heading" data-reveal>A month of <span className="relative inline-block"><span className="absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.42em] -skew-x-6 rounded-[0.08em] bg-lemon" aria-hidden="true" /><span className="relative">showing up</span></span>. Not planning to<span className="text-lemon-deep">.</span></h2>
+                <p className="t-body max-w-md text-navy-2" data-reveal>Every day something goes out: a story, a poll, a countdown, a reply. The kind of posts below, made for your business and your audience.</p>
             </div>
             <div className="wrap mt-[clamp(36px,4.5vw,72px)] grid gap-6 lg:grid-cols-[1.7fr_1fr]">
                 <div className="relative overflow-hidden rounded-[28px] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_90%,transparent)]">
                     <div className="sw-row flex w-max gap-4 py-4 pl-[4%]">
                         {STORIES.map((s, i) => <div key={i} className="sw-phone"><StoryPhone s={s} /></div>)}
                     </div>
-                    <p className="mt-2 pl-[4%] text-[13px] text-navy-2">Example stories, shown with stock photos.</p>
+                    <p className="t-body mt-2 pl-[4%] text-navy-2">Example stories, shown with stock photos.</p>
                 </div>
                 <div className="relative h-[clamp(460px,38vw,620px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent,#000_10%,#000_88%,transparent)]" aria-label="What clients say">
                     <div className="sw-reviews flex flex-col gap-4">

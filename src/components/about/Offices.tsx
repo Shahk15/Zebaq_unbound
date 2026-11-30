@@ -25,7 +25,7 @@ export default function Offices() {
                 <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                     <div>
                         <p className="eyebrow text-navy-2" data-reveal>Where to find us</p>
-                        <h2 className="t-l mt-6 max-w-[14ch]"><Split text="Three offices, one clock to watch: yours" dot /></h2>
+                        <h2 className="t-heading mt-6 max-w-[14ch]"><Split text="Three offices, one clock to watch: yours" dot /></h2>
                     </div>
                     <div data-reveal><Cta href="#contact" tone="navy">Pick a time that suits you</Cta></div>
                 </div>
@@ -40,7 +40,7 @@ export default function Offices() {
                         return (
                             <li key={o.city} className={`flex min-h-[420px] flex-col justify-between rounded-[30px] p-[clamp(24px,2.6vw,42px)] transition-colors duration-1000 ${night ? "text-off" : "text-navy"}`} style={{ background: sky }}>
                                 <div className="flex items-start justify-between gap-4">
-                                    <div><p className="text-sm font-semibold opacity-75">{o.country}</p><p className="mt-1 text-[clamp(28px,2.6vw,44px)] font-medium leading-none tracking-[-0.045em]" style={{ fontFamily: "var(--font-display)" }}>{o.city.replace(", Texas", "")}</p></div>
+                                    <div><p className="t-body opacity-75">{o.country}</p><p className="t-body mt-1">{o.city.replace(", Texas", "")}</p></div>
                                     <svg viewBox="0 0 100 100" className="h-20 w-20 shrink-0" role="img" aria-label={`Local time ${String(t.h).padStart(2, "0")}:${String(t.m).padStart(2, "0")}`}>
                                         <circle cx="50" cy="50" r="46" fill={night ? "rgba(255,255,255,.1)" : "rgba(255,255,255,.75)"} />
                                         {Array.from({ length: 12 }, (_, i) => <line key={i} x1="50" y1="10" x2="50" y2={i % 3 ? 13 : 17} stroke="currentColor" strokeWidth="2" transform={`rotate(${i * 30} 50 50)`} opacity=".55" />)}
@@ -50,9 +50,9 @@ export default function Offices() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <p className="text-[clamp(56px,5.4vw,96px)] font-light leading-none tracking-[-0.06em] tabular-nums" style={{ fontFamily: "var(--font-display)" }}>{String(t.h).padStart(2, "0")}:{String(t.m).padStart(2, "0")}</p>
-                                    <p className="mt-1 text-sm opacity-75">{t.day}</p>
-                                    <p className="mt-6 border-t border-current/20 pt-5 text-[15px] leading-relaxed"><strong className="font-semibold">{o.entity}</strong><br />{o.address}</p>
+                                    <p className="t-body tabular-nums">{String(t.h).padStart(2, "0")}:{String(t.m).padStart(2, "0")}</p>
+                                    <p className="t-body mt-1 opacity-75">{t.day}</p>
+                                    <p className="t-body mt-6 border-t border-current/20 pt-5"><strong className="font-semibold">{o.entity}</strong><br />{o.address}</p>
                                 </div>
                             </li>
                         );

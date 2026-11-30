@@ -60,11 +60,11 @@ export default function Values({ data }: { data: ValuesContent }) {
                 <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
                     <div>
                         <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8">
+                        <h2 className="t-heading mt-8">
                             <Split text={data.title} dot />
                         </h2>
                     </div>
-                    <p className="max-w-sm text-lg leading-relaxed text-navy-2" data-reveal>{data.text}</p>
+                    <p className="t-body max-w-sm text-navy-2" data-reveal>{data.text}</p>
                 </div>
 
                 <div className="mt-[clamp(40px,6vw,88px)] grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -81,10 +81,10 @@ export default function Values({ data }: { data: ValuesContent }) {
                             <div className="relative flex h-full flex-col">
                                 <span className="text-sm text-navy-2 transition-colors duration-500 group-hover:text-lemon">{v.n}</span>
                                 <span className="mt-6 block h-px w-10 bg-navy/20 transition-all duration-500 group-hover:w-full group-hover:bg-lemon" />
-                                <h3 className="mt-8 text-[clamp(22px,2vw,32px)] font-medium leading-tight tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-1">
+                                <h3 className="t-h3 mt-8 transition-transform duration-500 group-hover:translate-x-1">
                                     {v.title}
                                 </h3>
-                                <p className="mt-4 max-w-[32ch] text-[15px] leading-relaxed text-navy-2 transition-colors duration-500 group-hover:text-glacier-3">
+                                <p className="t-body mt-4 max-w-[32ch] text-navy-2 transition-colors duration-500 group-hover:text-glacier-3">
                                     {v.text}
                                 </p>
                             </div>

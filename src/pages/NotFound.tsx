@@ -204,10 +204,10 @@ export default function NotFound() {
                     <div className="wrap relative grid items-center gap-8 pb-16 pt-[clamp(110px,14svh,150px)] lg:min-h-[100svh] lg:grid-cols-[1fr_1.1fr]">
                         <div className="relative z-10">
                             <p className="eyebrow text-navy-2">Error 404</p>
-                            <h1 className="mt-6 text-[clamp(46px,6.2vw,118px)] font-light leading-[0.97] tracking-[-0.055em]" style={{ fontFamily: "var(--font-display)" }}>
+                            <h1 className="t-heading mt-6">
                                 {fixed ? <span key="b" className="svc-pop block">Good as new. That&apos;s what we do<span className="dot !bg-navy" /></span> : <span key="a" className="block">This page has cracked<span className="dot" /></span>}
                             </h1>
-                            <p className="mt-6 max-w-[440px] text-[clamp(17px,1.3vw,21px)] leading-relaxed text-navy-2" role="status">
+                            <p className="t-body mt-6 max-w-[440px] text-navy-2" role="status">
                                 {fixed ? "You mended a marble horse. Imagine what we could fix together in your business." : <><span className="hidden [@media(pointer:fine)]:inline">Move your cursor over the marble to mend it</span><span className="[@media(pointer:fine)]:hidden">Rub the marble from side to side to mend it</span>, or head back to safety below.</>}
                             </p>
 
@@ -222,7 +222,7 @@ export default function NotFound() {
                             </div>
 
                             <div className="mt-10 max-w-[520px] border-t border-navy/15 pt-6">
-                                <p className="text-sm font-semibold">{guesses.length ? "Were you looking for this?" : "Popular places"}</p>
+                                <p className="t-body">{guesses.length ? "Were you looking for this?" : "Popular places"}</p>
                                 <div className="mt-4 flex flex-wrap gap-2">
                                     {(guesses.length ? guesses : PAGES.slice(1, 6)).map((g) => <a key={g.p} href={g.p} data-transition-title={g.t.length > 24 ? undefined : g.t} className="rounded-full bg-white px-5 py-3 text-[15px] font-medium transition-colors hover:bg-navy hover:text-off">{g.t}</a>)}
                                 </div>

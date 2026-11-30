@@ -68,7 +68,7 @@ function ServiceNudge({ slug }: { slug: string }) {
     return (
         <aside className="my-12 rounded-[28px] bg-ink p-[clamp(24px,3vw,48px)] text-off">
             <p className="eyebrow text-glacier-3">See it working</p>
-            <p className="mt-5 max-w-[20ch] text-[clamp(28px,2.8vw,46px)] font-medium leading-[1.04] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display)" }}>{s.outcome.replace(/\.$/, "")}<span className="dot" /></p>
+            <p className="t-body mt-5 max-w-[20ch]">{s.outcome.replace(/\.$/, "")}<span className="dot" /></p>
             <div className="mt-7 flex flex-wrap gap-3"><Cta href={`/services/${s.slug}`}>Try the demo</Cta><Cta href="#contact" tone="ghost">Book a call</Cta></div>
         </aside>
     );
@@ -134,17 +134,17 @@ function Article({ post }: { post: Post }) {
                 <article>
                     <header data-hero className="bg-[radial-gradient(120%_90%_at_85%_0%,#ffffff_0%,#f7f6f1_50%,#e4eef5_100%)]">
                         <div className="wrap pb-[clamp(36px,4vw,64px)] pt-[clamp(120px,16svh,170px)]">
-                            <p className="ps-in flex flex-wrap items-center gap-3 text-sm font-medium">
+                            <p className="t-body ps-in flex flex-wrap items-center gap-3">
                                 <a href="/blog" className="rounded-full bg-white px-5 py-2.5 transition-colors hover:bg-lemon">← All stories</a>
                                 <span className="rounded-full bg-lemon px-5 py-2.5">{post.category}</span>
                                 {post.draft && <span className="rounded-full bg-red-600 px-5 py-2.5 text-white">Draft: only you can see this</span>}
                             </p>
-                            <h1 className="ps-title mt-8 max-w-[19ch] text-[clamp(40px,5.6vw,108px)] font-light leading-[0.99] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}><Split text={post.title.replace(/[.]$/, "")} dot={!/[?!]$/.test(post.title)} /></h1>
+                            <h1 className="t-heading ps-title mt-8 max-w-[19ch]"><Split text={post.title.replace(/[.]$/, "")} dot={!/[?!]$/.test(post.title)} /></h1>
                             <div className="mt-8 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
-                                <p className="ps-in max-w-[600px] text-[clamp(18px,1.45vw,24px)] leading-[1.55] text-navy-2">{post.description}</p>
+                                <p className="t-body ps-in max-w-[600px] text-navy-2">{post.description}</p>
                                 <div className="ps-in flex flex-wrap items-center gap-3"><Listen post={post} blocks={blocks} /><Share post={post} /></div>
                             </div>
-                            <p className="ps-in mt-6 text-sm text-navy-2"><span className="font-semibold text-navy">{post.author}</span><Meta post={post} className="mt-1" /></p>
+                            <p className="t-body ps-in mt-6 text-navy-2"><span className="font-semibold text-navy">{post.author}</span><Meta post={post} className="mt-1" /></p>
                         </div>
                         <div className="wrap"><div className="ps-cover relative aspect-[16/9] max-h-[78svh] w-full overflow-hidden rounded-[36px] max-md:aspect-[4/3]"><Cover post={post} className="absolute inset-0" /></div></div>
                         <div className="h-[clamp(40px,5vw,80px)]" />
@@ -172,14 +172,14 @@ function Article({ post }: { post: Post }) {
                             <Markdown blocks={blocks.slice(0, cut)} />
                             <ServiceNudge slug={post.service} />
                             <Markdown blocks={blocks.slice(cut)} />
-                            <div className="mt-14 flex flex-wrap items-center justify-between gap-5 border-t border-navy/10 pt-8"><p className="text-lg font-medium">Useful? Pass it on.</p><Share post={post} /></div>
+                            <div className="mt-14 flex flex-wrap items-center justify-between gap-5 border-t border-navy/10 pt-8"><p className="t-body">Useful? Pass it on.</p><Share post={post} /></div>
                         </div>
                     </div>
                 </article>
 
                 <section className="bg-lemon py-[clamp(40px,4.5vw,72px)]">
                     <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                        <p className="max-w-[22ch] text-[clamp(30px,3.4vw,58px)] font-medium leading-[1.02] tracking-[-0.045em]" style={{ fontFamily: "var(--font-display)" }}>Rather have us do it for you?</p>
+                        <p className="t-body max-w-[22ch]">Rather have us do it for you?</p>
                         <Cta href="#contact" tone="navy">Book a free call</Cta>
                     </div>
                 </section>
@@ -187,7 +187,7 @@ function Article({ post }: { post: Post }) {
                 {related.length > 0 && (
                     <section className="bg-off py-[clamp(70px,8vw,130px)]">
                         <div className="wrap">
-                            <div className="flex flex-wrap items-end justify-between gap-5"><h2 className="t-m">Keep reading<span className="dot" /></h2><Cta href="/blog" tone="navy">All stories</Cta></div>
+                            <div className="flex flex-wrap items-end justify-between gap-5"><h2 className="t-heading">Keep reading<span className="dot" /></h2><Cta href="/blog" tone="navy">All stories</Cta></div>
                             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
                         </div>
                     </section>

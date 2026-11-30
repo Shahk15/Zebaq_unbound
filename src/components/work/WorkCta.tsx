@@ -56,10 +56,10 @@ export default function WorkCta() {
 
             <div className="wrap relative pb-[clamp(60px,8vw,110px)] pt-[clamp(110px,14vw,200px)] text-center">
                 <p className="eyebrow mx-auto text-glacier-3" data-reveal>{PAGE_COPY.ctaEyebrow}</p>
-                <h2 className="mx-auto mt-8 max-w-[14ch] text-[clamp(48px,8vw,150px)] font-light leading-[0.92] tracking-[-0.055em]" style={{ fontFamily: "var(--font-display)" }}>
+                <h2 className="t-heading mx-auto mt-8 max-w-[14ch]">
                     <Split text={PAGE_COPY.ctaTitle} dot />
                 </h2>
-                <p className="mx-auto mt-8 max-w-xl text-[clamp(15px,1.2vw,19px)] leading-relaxed text-glacier-2" data-reveal>{PAGE_COPY.ctaSub}</p>
+                <p className="t-body mx-auto mt-8 max-w-xl text-glacier-2" data-reveal>{PAGE_COPY.ctaSub}</p>
                 <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
                     <a href="/#contact" className="group inline-flex items-center gap-4 rounded-full bg-lemon py-2 pl-7 pr-2 text-base font-medium text-navy transition-colors hover:bg-off">
                         Book a strategy call

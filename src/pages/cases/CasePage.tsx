@@ -59,9 +59,9 @@ function Case({ w }: { w: WorkItem }) {
             <main>
                 <section data-hero className="relative overflow-hidden pb-[clamp(60px,8vw,130px)]" style={{ background: `linear-gradient(180deg, ${w.surface} 0%, ${w.surface} 62%, #f7f6f1 62%)` }}>
                     <div className="wrap pt-[clamp(120px,16svh,170px)]">
-                        <p className="cd-in flex flex-wrap items-center gap-3 text-sm font-medium"><a href="/case-studies" className="rounded-full bg-white px-5 py-2.5 transition-colors hover:bg-lemon">← All case studies</a>{info && <span className="rounded-full bg-navy px-5 py-2.5 text-off">{info.type}</span>}</p>
-                        <p className="cd-in mt-9 text-[clamp(17px,1.4vw,22px)] font-medium">{w.title}</p>
-                        <h1 className="cd-title mt-3 max-w-[15ch] text-[clamp(44px,6.6vw,126px)] font-light leading-[0.97] tracking-[-0.055em]" style={{ fontFamily: "var(--font-display)" }}><Split text={headline} /></h1>
+                        <p className="t-body cd-in flex flex-wrap items-center gap-3"><a href="/case-studies" className="rounded-full bg-white px-5 py-2.5 transition-colors hover:bg-lemon">← All case studies</a>{info && <span className="rounded-full bg-navy px-5 py-2.5 text-off">{info.type}</span>}</p>
+                        <p className="t-body cd-in mt-9">{w.title}</p>
+                        <h1 className="t-heading cd-title mt-3 max-w-[15ch]"><Split text={headline} /></h1>
                         <div className="cd-screen mx-auto mt-[clamp(36px,4.5vw,72px)] max-w-[1480px] overflow-hidden rounded-[26px] bg-white shadow-[0_80px_140px_-70px_rgba(10,31,68,.8)]">
                             <div className="flex items-center gap-2 px-5 py-3.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff6159]" /><i className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c941]" /><span className="mx-auto rounded-full bg-navy/5 px-8 py-1 text-[12px] text-navy/60">{w.title}</span></div>
                             <div className={`relative ${w.video ? "aspect-video" : "aspect-[2.09]"}`}>
@@ -81,7 +81,7 @@ function Case({ w }: { w: WorkItem }) {
                             <>
                                 <div className="mt-[clamp(60px,8vw,120px)] grid gap-10 lg:grid-cols-[1fr_1.5fr]">
                                     <p className="eyebrow self-start text-navy-2" data-reveal>What customers needed</p>
-                                    <p className="text-[clamp(30px,3.8vw,68px)] font-medium leading-[1.06] tracking-[-0.045em]" style={{ fontFamily: "var(--font-display)" }} data-reveal>{info.need}</p>
+                                    <p className="t-body"  data-reveal>{info.need}</p>
                                 </div>
                                 <div className="mt-[clamp(60px,8vw,120px)] grid gap-10 lg:grid-cols-[1fr_1.5fr]">
                                     <div className="lg:sticky lg:top-28 lg:self-start">
@@ -107,13 +107,13 @@ function Case({ w }: { w: WorkItem }) {
 
                 {info?.results && info.results.length > 0 && (
                     <section data-dark className="bg-ink py-[clamp(80px,9vw,140px)] text-off">
-                        <div className="wrap"><p className="eyebrow text-glacier-3">Results</p><dl className="mt-10 grid gap-10 md:grid-cols-3">{info.results.map((r) => <div key={r.label}><dt className="sr-only">{r.label}</dt><dd className="text-[clamp(64px,8vw,140px)] font-light leading-none tracking-[-0.06em]" style={{ fontFamily: "var(--font-display)" }}>{r.value}</dd><p className="mt-4 max-w-[24ch] text-lg text-glacier-2">{r.label}</p></div>)}</dl></div>
+                        <div className="wrap"><p className="eyebrow text-glacier-3">Results</p><dl className="mt-10 grid gap-10 md:grid-cols-3">{info.results.map((r) => <div key={r.label}><dt className="sr-only">{r.label}</dt><dd className="text-[clamp(64px,8vw,140px)] font-light leading-none tracking-[-0.06em]" style={{ fontFamily: "var(--font-display)" }}>{r.value}</dd><p className="t-body mt-4 max-w-[24ch] text-glacier-2">{r.label}</p></div>)}</dl></div>
                     </section>
                 )}
 
                 <section className="bg-lemon py-[clamp(44px,5vw,80px)]">
                     <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                        <p className="max-w-[20ch] text-[clamp(32px,3.8vw,66px)] font-medium leading-[1] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>Want something like this for your business?</p>
+                        <p className="t-body max-w-[20ch]">Want something like this for your business?</p>
                         <div className="flex flex-wrap gap-3"><Cta href="#contact" tone="navy">Book a free call</Cta><Cta href="/services/web-development" tone="ghost">See how we build</Cta></div>
                     </div>
                 </section>
@@ -121,7 +121,7 @@ function Case({ w }: { w: WorkItem }) {
                 {similar.length > 0 && (
                     <section className="bg-off py-[clamp(70px,8vw,130px)]">
                         <div className="wrap">
-                            <h2 className="t-m">More like this<span className="dot" /></h2>
+                            <h2 className="t-heading">More like this<span className="dot" /></h2>
                             <div className="mt-10 grid gap-5 md:grid-cols-2">
                                 {similar.map((s) => (
                                     <a key={s.slug} href={`/case-studies/${s.slug}`} data-transition-title={s.title} data-cursor="Open" className="group block rounded-[28px] p-5" style={{ backgroundColor: s.surface }}>

@@ -97,10 +97,10 @@ export default function CasesPage() {
                 <section data-hero className="relative overflow-hidden bg-[radial-gradient(120%_80%_at_85%_0%,#ffffff_0%,#f7f6f1_45%,#e4eef5_100%)]">
                     <div className="wrap pb-[clamp(50px,6vw,90px)] pt-[clamp(130px,18svh,200px)]">
                         <p className="eyebrow cs-in text-navy-2">Case studies</p>
-                        <h1 className="cs-title mt-7 text-[clamp(46px,7.6vw,146px)] font-light leading-[0.96] tracking-[-0.055em]" style={{ fontFamily: "var(--font-display)" }}>
+                        <h1 className="t-heading cs-title mt-7">
                             <Split text="Find a business" /><br /><Split text="like yours" dot />
                         </h1>
-                        <p className="cs-in mt-7 max-w-[520px] text-[clamp(16px,1.25vw,20px)] leading-[1.65] text-navy-2">Open a file to see what its customers needed, and what we built for them.</p>
+                        <p className="t-body cs-in mt-7 max-w-[520px] text-navy-2">Open a file to see what its customers needed, and what we built for them.</p>
                         <div className="mt-[clamp(32px,4vw,60px)] grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Choose a type of business">
                             {(["All", ...CASE_TYPES] as const).map((t) => {
                                 const on = type === t;
@@ -132,7 +132,7 @@ export default function CasesPage() {
                     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,234,59,.17),transparent_65%)]" />
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>The next file</p>
-                        <h2 className="t-l mx-auto mt-7 max-w-[14ch]"><Split text="Yours could be on this page" dot /></h2>
+                        <h2 className="t-heading mx-auto mt-7 max-w-[14ch]"><Split text="Yours could be on this page" dot /></h2>
                         <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
                     </div>
                 </section>

@@ -30,9 +30,9 @@ export function Loader({ onDone, onReveal }: { onDone: () => void; onReveal?: ()
         <span>AI · Growth · Creative · Technology</span>
       </div>
       <div>
-        <p className="ld-word overflow-hidden text-[clamp(40px,8vw,120px)] font-medium leading-none tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+        <h2 className="t-heading ld-word overflow-hidden">
           <span className="inline-block">Built around you<span className="dot" /></span>
-        </p>
+        </h2>
         <div className="mt-8 flex items-end justify-between gap-6">
           <div className="h-px flex-1 bg-white/15"><div className="ld-bar h-px origin-left scale-x-0 bg-lemon" /></div>
           <span ref={num} className="tabular-nums text-glacier-3">000</span>

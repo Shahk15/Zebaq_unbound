@@ -154,7 +154,7 @@ export default function Hero({ play }: { play: boolean }) {
         {/* TOP ROW: CTAs on the left, stats on the right (fades out on scroll, as before) */}
         <div className="hz-band grid items-start gap-8 md:grid-cols-[1fr_auto]">
           <div className="max-w-[360px]">
-            <p className="hz-fade text-[clamp(15px,2.2vh,19px)] leading-relaxed text-navy">{HERO.sub}</p>
+            <p className="t-body hz-fade text-navy">{HERO.sub}</p>
             <div className="hz-fade mt-[2.5vh] flex flex-wrap gap-3">
               <Pill href="#contact" variant="navy">{HERO.primary}</Pill>
               <Pill href="#services" variant="ghost" className="hidden text-navy xl:inline-flex">{HERO.secondary}</Pill>
@@ -175,7 +175,7 @@ export default function Hero({ play }: { play: boolean }) {
                   </div>
                 ))}
               </dl>
-              <p className="hz-fade mt-3 whitespace-nowrap text-[clamp(13px,2vh,15px)] text-navy-2">
+              <p className="t-body hz-fade mt-3 whitespace-nowrap text-navy-2">
                 Trusted across {MARKETS.slice(0, 5).map((m) => m.name).join(" · ")} and beyond.
               </p>
             </div>
@@ -186,22 +186,19 @@ export default function Hero({ play }: { play: boolean }) {
         <div className="mt-auto text-center">
           <p className="hz-tail hz-fade eyebrow mx-auto text-center">{HERO.eyebrow}</p>
 
-          <h1 className="mt-[1vh] text-center" aria-label={`${HERO.h1.join(" ")} ${HERO.h1Tail}`}>
-            <span className="flex flex-wrap justify-center gap-x-[0.24em] text-[clamp(52px,min(11.2vw,16.2vh),205px)] font-medium leading-[0.98] tracking-[-0.025em] [&_.sw]:mb-[-0.12em] [&_.sw]:pb-[0.12em]" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="t-heading mt-[1vh] text-center" aria-label={`${HERO.h1.join(" ")} ${HERO.h1Tail}`}>
+            <span className="flex flex-col items-center [&_.sw]:mb-[-0.12em] [&_.sw]:pb-[0.12em]">
               <span className="hz-line hz-left" data-split><span className="sw"><span>AI-Driven<Dot /></span></span></span>
               <span className="hz-line hz-right" data-split><span className="sw"><span>Human-Led<Dot /></span></span></span>
             </span>
-            <span
-              className="hz-tail hz-fade mt-[1.8vh] block text-[clamp(18px,2.7vh,26px)] font-medium leading-[1.25] tracking-[-0.02em] text-navy"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Solutions. Strategies. Built around{" "}
-              <span className="relative isolate whitespace-nowrap font-semibold">
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.06em] -z-10 h-[0.34em] bg-lemon" />
-                your business
-              </span>
-            </span>
           </h1>
+          <p className="t-body hz-tail hz-fade mt-[1.8vh] text-navy">
+            Solutions. Strategies. Built around{" "}
+            <span className="relative isolate whitespace-nowrap font-semibold">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.06em] -z-10 h-[0.34em] bg-lemon" />
+              your business
+            </span>
+          </p>
         </div>
       </div>
 
@@ -211,20 +208,21 @@ export default function Hero({ play }: { play: boolean }) {
           <div className="hz-question [grid-area:1/1]">
             <p className="eyebrow text-off">The uncomfortable truth</p>
             <p
-              className="mt-[5vh] text-[clamp(36px,min(6.2vw,11vh),108px)] font-medium leading-[1.06] tracking-[-0.05em] text-off md:max-w-[18ch]"
-              style={{ fontFamily: "var(--font-display)" }}
+              className="t-heading mt-[5vh] text-off"
+
             >
               {TRUTH.map((w, i) => (
                 <Fragment key={i}>
                   <span className={`hz-word inline-block ${w === "revenue" ? "text-lemon" : ""}`}>{w}</span>{" "}
+                  {w.endsWith(".") && <br />}
                 </Fragment>
               ))}
             </p>
           </div>
 
           <p
-            className="hz-answer max-w-[18ch] text-[clamp(36px,min(6.2vw,11vh),108px)] font-medium leading-[1.12] tracking-[-0.05em] text-off [grid-area:1/1]"
-            style={{ fontFamily: "var(--font-display)", opacity: 0 }}
+            className="t-heading hz-answer text-off [grid-area:1/1]"
+            style={{ opacity: 0 }}
           >
             {ANSWER.map((w, i) => (
               <Fragment key={i}>
@@ -232,6 +230,7 @@ export default function Hero({ play }: { play: boolean }) {
                   {w}
                   {i === ANSWER.length - 1 && <span className="text-lemon">.</span>}
                 </span>{" "}
+                {w.endsWith(".") && <br />}
               </Fragment>
             ))}
           </p>

@@ -111,9 +111,9 @@ export default function Tech() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow" data-reveal>Technology ecosystem</p>
-            <h2 className="t-l mt-8 max-w-[14ch]"><Split text={TECH_TITLE} dot /></h2>
+            <h2 className="t-heading mt-8 max-w-[14ch]"><Split text={TECH_TITLE} dot /></h2>
           </div>
-          <p className="max-w-xs text-navy-2" data-reveal>
+          <p className="t-body max-w-xs text-navy-2" data-reveal>
             We plug into the tools you already use — or set up the right ones.
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function Tech() {
               className="tech-card group relative overflow-hidden rounded-[28px] border border-navy/10 bg-glacier/50 p-7 transition-all duration-500 hover:-translate-y-1 hover:bg-glacier hover:shadow-[0_30px_60px_-30px_rgba(10,31,68,.35)] md:p-9"
             >
               <div className="flex items-start justify-between gap-4">
-                <p className="tech-title text-[clamp(24px,2.2vw,34px)] font-medium leading-[1.1] tracking-[-0.03em]" style={{ fontFamily: "var(--font-display)" }}>
+                <p className="t-body tech-title">
                   {g.group}
                 </p>
                 <span className="tech-num text-sm font-medium text-navy-2">0{i + 1}</span>
@@ -157,7 +157,7 @@ export default function Tech() {
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-navy-2">{TECH_NOTE}</p>
+        <p className="t-body mt-8 text-navy-2">{TECH_NOTE}</p>
       </div>
     </section>
   );

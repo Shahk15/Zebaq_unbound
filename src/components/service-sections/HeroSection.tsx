@@ -81,8 +81,8 @@ export default function HeroSection({ data }: { data: HeroContent }) {
                 <p className="eyebrow dh-eyebrow mb-8 text-glacier-3">{data.eyebrow}</p>
 
                 <h1
-                    className="dh-title text-[clamp(44px,7.6vw,138px)] font-light leading-[0.98] tracking-[-0.045em]"
-                    style={{ fontFamily: "var(--font-display)" }}
+                    className="t-heading dh-title"
+
                 >
                     <Split text={data.line1} />
                     <br />
@@ -90,7 +90,7 @@ export default function HeroSection({ data }: { data: HeroContent }) {
                 </h1>
 
                 <div className="mt-[clamp(28px,4vw,56px)] flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                    <p className="dh-sub max-w-[520px] text-[clamp(14px,1.1vw,17px)] leading-[1.7] text-glacier-3">{data.text}</p>
+                    <p className="t-body dh-sub max-w-[520px] text-glacier-3">{data.text}</p>
 
                     <div className="dh-cta flex flex-wrap gap-3">
                         <a
@@ -124,7 +124,7 @@ export default function HeroSection({ data }: { data: HeroContent }) {
                             >
                                 {s.value}
                             </dd>
-                            <p className="mt-3 max-w-[26ch] text-sm leading-snug text-glacier-3/80">{s.note}</p>
+                            <p className="t-body mt-3 max-w-[26ch] text-glacier-3/80">{s.note}</p>
                         </div>
                     ))}
                 </dl>

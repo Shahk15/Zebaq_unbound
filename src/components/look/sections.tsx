@@ -33,10 +33,10 @@ export function Statement({ data }: { data: ServiceLook["statement"] }) {
     return (
         <section ref={root} className={`bg-off text-navy ${PAD}`}>
             <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-                <div><Tag>{data.tag}</Tag><h2 className="mt-7 text-[clamp(44px,6.2vw,114px)]" style={DISPLAY} data-reveal>{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2></div>
+                <div><Tag>{data.tag}</Tag><h2 className="t-heading mt-7" data-reveal>{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2></div>
                 <div>
-                    <p className="st-text text-[clamp(20px,1.7vw,28px)] font-medium leading-[1.4] tracking-[-0.02em]">{data.text.split(" ").map((w, i) => <span key={i} className="st-word">{w} </span>)}</p>
-                    <p className="mt-10 text-sm font-semibold">Businesses we have worked with</p>
+                    <p className="t-body st-text">{data.text.split(" ").map((w, i) => <span key={i} className="st-word">{w} </span>)}</p>
+                    <p className="t-body mt-10">Businesses we have worked with</p>
                     <div className="st-logos mt-4 grid grid-cols-4 gap-2">{LOGOS.map((l) => <span key={l} className="st-logo grid aspect-[3/2] place-items-center rounded-xl bg-white p-3 ring-1 ring-navy/5"><img src={`/images/clientslogo/${l}.png`} alt="" loading="lazy" className="max-h-full w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" /></span>)}</div>
                 </div>
             </div>
@@ -97,15 +97,15 @@ export function Difference({ data }: { data: ServiceLook["diff"] }) {
     }), { scope: root });
     return (
         <section ref={root} data-dark className={`relative overflow-hidden bg-ink text-off ${PAD}`}>
-            <div className="wrap text-center"><Tag dark>The ZEBAQ difference</Tag><h2 className="mx-auto mt-6 max-w-[16ch] text-[clamp(40px,5.6vw,100px)]" style={DISPLAY}>{data.pre} <span className="text-lemon">{data.hot}</span><span className="text-lemon">.</span></h2></div>
+            <div className="wrap text-center"><Tag dark>The ZEBAQ difference</Tag><h2 className="t-heading mx-auto mt-6 max-w-[16ch]">{data.pre} <span className="text-lemon">{data.hot}</span><span className="text-lemon">.</span></h2></div>
             <div className="df-cards wrap mt-[clamp(40px,5vw,80px)] grid gap-5 md:grid-cols-2">
                 <div className="df-usual rounded-[28px] p-[clamp(24px,3vw,48px)] ring-1 ring-white/15">
-                    <h3 className="text-[clamp(26px,2.4vw,40px)]">The usual way</h3>
+                    <h3 className="t-h3">The usual way</h3>
                     <ul className="mt-7 space-y-4">{data.usual.map((t) => <li key={t} className="flex items-center gap-4 text-[17px] text-glacier-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10">✕</span><span className="relative">{t}<span className="df-strike absolute inset-x-0 top-1/2 h-[2px] origin-left bg-red-400/80" /></span></li>)}</ul>
                 </div>
                 <div className="df-ours relative overflow-hidden bg-lemon p-[clamp(24px,3vw,48px)] text-navy [clip-path:polygon(0_0,100%_0,100%_calc(100%-48px),calc(100%-48px)_100%,0_100%)]" style={{ borderRadius: 28 }}>
                     <img src={G("check-mark-button")} alt="" aria-hidden="true" className="absolute -right-4 -top-4 w-[clamp(80px,8vw,130px)] rotate-12" />
-                    <h3 className="text-[clamp(26px,2.4vw,40px)]">The ZEBAQ way</h3>
+                    <h3 className="t-h3">The ZEBAQ way</h3>
                     <ul className="mt-7 space-y-4">{data.ours.map((t) => <li key={t} className="flex items-center gap-4 text-[17px] font-medium"><span className="df-check grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-lemon">✓</span>{t}</li>)}</ul>
                     <a href="#book" className="mt-9 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-off transition-colors hover:bg-ink">I want it this way <Arrow size={14} /></a>
                 </div>
@@ -122,7 +122,7 @@ export function TryIt({ copy, Demo }: { copy: ServicePageContent["demoCopy"]; De
         <section id="demo" className={`bg-glacier text-navy ${PAD}`}>
             <div className="wrap">
                 <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                    <div><Tag>{copy.eyebrow}</Tag><Big pre={words.join(" ")} hot={hot} className="mt-6" /><p className="mt-5 max-w-md text-navy-2">{copy.text}</p></div>
+                    <div><Tag>{copy.eyebrow}</Tag><Big pre={words.join(" ")} hot={hot} className="mt-6" /><p className="t-body mt-5 max-w-md text-navy-2">{copy.text}</p></div>
                     <NameField />
                 </div>
                 <div className="mt-10" data-reveal><Demo /></div>
@@ -151,7 +151,7 @@ export function Scenes({ data }: { data: ServicePageContent["scenes"] }) {
             <div className="wrap">
                 <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                     <div><Tag>In your world</Tag><Big pre={words.join(" ")} hot={hot} className="mt-6 max-w-[16ch]" /></div>
-                    <p className="max-w-sm text-navy-2">Tap a card to flip between today and life with ZEBAQ.</p>
+                    <p className="t-body max-w-sm text-navy-2">Tap a card to flip between today and life with ZEBAQ.</p>
                 </div>
                 <div className="mt-[clamp(36px,4vw,64px)] grid gap-4 md:grid-cols-3">
                     {data.items.map((s, i) => (
@@ -167,8 +167,8 @@ export function Scenes({ data }: { data: ServicePageContent["scenes"] }) {
                             </div>
                             <div className="absolute inset-x-0 bottom-0 p-6">
                                 <div className="grid">
-                                    <p className={`[grid-area:1/1] text-[clamp(20px,1.6vw,26px)] font-medium leading-snug tracking-[-0.02em] transition-all duration-700 ${after[i] ? "translate-y-4 opacity-0" : "opacity-100"}`}>{s.before}</p>
-                                    <p className={`[grid-area:1/1] text-[clamp(20px,1.6vw,26px)] font-medium leading-snug tracking-[-0.02em] transition-all duration-700 ${after[i] ? "opacity-100" : "-translate-y-4 opacity-0"}`}><span className="text-lemon">✓ </span>{s.after}</p>
+                                    <p className={`t-body [grid-area:1/1] transition-all duration-700 ${after[i] ? "translate-y-4 opacity-0" : "opacity-100"}`}>{s.before}</p>
+                                    <p className={`t-body [grid-area:1/1] transition-all duration-700 ${after[i] ? "opacity-100" : "-translate-y-4 opacity-0"}`}><span className="text-lemon">✓ </span>{s.after}</p>
                                 </div>
                                 <a href="#book" className="mt-6 inline-flex items-center gap-2 rounded-full bg-lemon px-5 py-2.5 text-sm font-semibold text-navy">That's my business <Arrow size={14} /></a>
                             </div>
@@ -192,16 +192,16 @@ export function Steps({ data }: { data: ServiceLook["steps"] }) {
     }), { scope: root });
     return (
         <section ref={root} className={`bg-off text-navy ${PAD}`}>
-            <div className="wrap text-center"><Tag>How we work</Tag><h2 className="mx-auto mt-6 max-w-[18ch] text-[clamp(40px,5.6vw,100px)]" style={DISPLAY}>{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2></div>
+            <div className="wrap text-center"><Tag>How we work</Tag><h2 className="t-heading mx-auto mt-6 max-w-[18ch]">{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2></div>
             <div className="bd-grid wrap relative mt-[clamp(40px,5vw,80px)]">
                 <span className="bd-line absolute left-[4%] right-[4%] top-[46px] hidden h-[3px] origin-left rounded bg-lemon-deep md:block" />
                 <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
                     {data.items.map((s, k) => (
                         <li key={s.t} className="bd-step">
                             <span className="grid h-[92px] w-[92px] place-items-center rounded-[26px] bg-white shadow-[0_24px_40px_-24px_rgba(10,31,68,.5)] ring-1 ring-navy/5"><img src={G(s.i)} alt="" className="w-16" /></span>
-                            <p className="mt-6 text-[clamp(40px,3.6vw,60px)]" style={DISPLAY}>{String(k + 1).padStart(2, "0")}</p>
-                            <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.03em]">{s.t}</h3>
-                            <p className="mt-2 max-w-[28ch] text-[15px] leading-relaxed text-navy-2">{s.d}</p>
+                            <p className="mt-6" style={DISPLAY}>{String(k + 1).padStart(2, "0")}</p>
+                            <h3 className="t-h3 mt-2">{s.t}</h3>
+                            <p className="t-body mt-2 max-w-[28ch] text-navy-2">{s.d}</p>
                         </li>
                     ))}
                 </ol>
@@ -265,8 +265,8 @@ export function Cloud({ data, logos }: { data: ServiceLook["cloud"]; logos: stri
             ))}
             <div className="wrap relative text-center">
                 <Tag>Platforms we work with</Tag>
-                <h2 className="mx-auto mt-6 max-w-[16ch] text-[clamp(38px,5vw,90px)]" style={DISPLAY}>{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2>
-                <p className="mx-auto mt-6 max-w-xl text-[clamp(16px,1.2vw,19px)] leading-relaxed text-navy-2">{data.text}</p>
+                <h2 className="t-heading mx-auto mt-6 max-w-[16ch]">{data.pre} <Hot>{data.hot}</Hot><span className="text-lemon-deep">.</span></h2>
+                <p className="t-body mx-auto mt-6 max-w-xl text-navy-2">{data.text}</p>
                 <a href="#book" className="mt-6 inline-block text-sm font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4">Use something else? Ask us</a>
             </div>
         </section>
@@ -282,7 +282,7 @@ export function Faq({ items }: { items: ServicePageContent["faq"] }) {
                 <div>
                     <Tag>Good to know</Tag>
                     <Big pre="Questions," hot="answered" className="mt-6 max-w-[10ch]" />
-                    <p className="mt-6 max-w-sm text-lg text-navy-2">Something else on your mind? Ask it on the call.</p>
+                    <p className="t-body mt-6 max-w-sm text-navy-2">Something else on your mind? Ask it on the call.</p>
                     <div className="mt-7"><Pill href="#book">Ask us directly</Pill></div>
                 </div>
                 <ul className="space-y-3">
@@ -293,7 +293,7 @@ export function Faq({ items }: { items: ServicePageContent["faq"] }) {
                                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl font-light transition-all duration-500 ${open === i ? "rotate-45 bg-lemon text-navy" : "bg-glacier"}`}>+</span>
                             </button>
                             <div className={`grid transition-[grid-template-rows] duration-500 ${open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                                <div className="overflow-hidden"><p className="max-w-2xl px-6 pb-6 text-[17px] leading-relaxed text-glacier-2">{f.a}</p></div>
+                                <div className="overflow-hidden"><p className="t-body max-w-2xl px-6 pb-6 text-glacier-2">{f.a}</p></div>
                             </div>
                         </li>
                     ))}

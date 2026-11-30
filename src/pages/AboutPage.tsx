@@ -56,7 +56,7 @@ export default function AboutPage() {
                     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,234,59,.17),transparent_65%)]" />
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>Work with us</p>
-                        <h2 className="t-l mx-auto mt-7 max-w-[13ch]"><Split text="Bring us the hard part" dot /></h2>
+                        <h2 className="t-heading mx-auto mt-7 max-w-[13ch]"><Split text="Bring us the hard part" dot /></h2>
                         <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/case-studies" tone="ghost">See case studies</Cta></div>
                     </div>
                 </section>

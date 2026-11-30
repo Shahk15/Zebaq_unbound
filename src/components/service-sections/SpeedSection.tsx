@@ -97,10 +97,10 @@ export default function SpeedSection({ data }: { data: SpeedContent }) {
                     {/* Left: copy + live targets */}
                     <div>
                         <p className="eyebrow text-glacier-3" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8 max-w-[12ch]">
+                        <h2 className="t-heading mt-8 max-w-[12ch]">
                             <Split text={data.title} dot />
                         </h2>
-                        <p className="mt-8 max-w-md text-lg leading-relaxed text-glacier-3" data-reveal>{data.text}</p>
+                        <p className="t-body mt-8 max-w-md text-glacier-3" data-reveal>{data.text}</p>
 
                         <ul className="mt-[clamp(28px,5vh,56px)]">
                             {data.metrics.map((m) => (
@@ -111,8 +111,8 @@ export default function SpeedSection({ data }: { data: SpeedContent }) {
                                             <p className="mt-1 text-xs text-glacier-3/60">{m.note}</p>
                                         </div>
                                         <p
-                                            className="flex items-baseline gap-1 whitespace-nowrap font-light leading-none tracking-[-0.04em]"
-                                            style={{ fontFamily: "var(--font-display)" }}
+                                            className="t-body flex items-baseline gap-1 whitespace-nowrap"
+
                                         >
                                             <span className="pf-val text-[clamp(30px,3.2vw,52px)] text-off transition-colors duration-300 data-[done=true]:text-lemon">0</span>
                                             <span className="text-[clamp(14px,1.2vw,20px)] text-glacier-3">{m.unit}</span>

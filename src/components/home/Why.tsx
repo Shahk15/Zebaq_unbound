@@ -17,13 +17,15 @@ const CHOREO_VH = 240;
 const COVER_VH = 100;
 const STEP = 0.9;
 
-export default function Why() {
+export default function Why({ copyReady }: { copyReady: boolean }) {
   const root = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      if (!copyReady) return;
+
       const section = root.current;
       const pinEl = pinRef.current;
 
@@ -36,11 +38,13 @@ export default function Why() {
         {
           motion: "(prefers-reduced-motion: no-preference)",
           pinned: "(min-width: 821px) and (min-height: 560px)",
+          stepped: "(max-width: 820px) and (min-height: 560px)",
         },
         (ctx) => {
-          const { motion, pinned } = ctx.conditions as {
+          const { motion, pinned, stepped } = ctx.conditions as {
             motion: boolean;
             pinned: boolean;
+            stepped: boolean;
           };
 
           if (!motion) return;
@@ -52,7 +56,6 @@ export default function Why() {
           gsap.set(items, { y: 140, opacity: 0 });
           gsap.set(lines, { scaleX: 0 });
 
-          /* ---------- Small screens: no pin, everything plays once ---------- */
           if (!pinned) {
             gsap.fromTo(
               q(".why-statue-l"),
@@ -85,6 +88,98 @@ export default function Why() {
                 },
               }
             );
+          }
+
+          if (stepped) {
+            const center = q(".why-center")[0] as HTMLElement;
+            const spacer = spacerRef.current;
+            const stepCount = items.length - 1;
+            let snappedStep = 0;
+            let snapDirection = 0;
+            let snapLocked = false;
+            let snapLockTimer = 0;
+
+            const extendSnapLock = () => {
+              if (!snapLocked) return;
+
+              window.clearTimeout(snapLockTimer);
+              snapLockTimer = window.setTimeout(() => {
+                snapLocked = false;
+              }, 500);
+            };
+
+            window.addEventListener("wheel", extendSnapLock, { passive: true });
+            window.addEventListener("scroll", extendSnapLock, { passive: true });
+            window.addEventListener("touchmove", extendSnapLock, { passive: true });
+            window.addEventListener("keydown", extendSnapLock);
+
+            if (spacer) {
+              spacer.style.height = `${Math.max(stepCount - 1, 0) * 100}svh`;
+            }
+
+            gsap.set(items, { y: 24, opacity: 0 });
+            gsap.set(items[0], { y: 0, opacity: 1 });
+
+            const stepTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: center,
+                start: "top top",
+                end: () => `+=${Math.round(window.innerHeight * stepCount)}`,
+                pin: center,
+                pinSpacing: false,
+                scrub: 0.6,
+                snap: {
+                  snapTo: (_value, self) => {
+                    const direction = self?.direction || 1;
+
+                    if (!snapLocked || direction !== snapDirection) {
+                      snappedStep = gsap.utils.clamp(
+                        0,
+                        stepCount,
+                        snappedStep + direction
+                      );
+                      snapDirection = direction;
+                      snapLocked = true;
+                    }
+
+                    extendSnapLock();
+                    return snappedStep / stepCount;
+                  },
+                  duration: 0.3,
+                  delay: 0.05,
+                  ease: "power1.inOut",
+                  onComplete: (self) => {
+                    snappedStep = Math.round(self.progress * stepCount);
+                  },
+                },
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            stepTl.to(lines[0], { scaleX: 1, duration: 0.2 }, 0);
+            items.forEach((item, i) => {
+              if (i === 0) return;
+
+              const stepAt = i - 0.2;
+              stepTl
+                .to(items[i - 1], { y: -24, opacity: 0, duration: 0.2 }, stepAt)
+                .fromTo(item, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2 }, stepAt)
+                .to(lines[i], { scaleX: 1, duration: 0.2 }, stepAt);
+            });
+
+            return () => {
+              window.removeEventListener("wheel", extendSnapLock);
+              window.removeEventListener("scroll", extendSnapLock);
+              window.removeEventListener("touchmove", extendSnapLock);
+              window.removeEventListener("keydown", extendSnapLock);
+              window.clearTimeout(snapLockTimer);
+              if (spacer) spacer.style.height = "";
+            };
+          }
+
+          /* ---------- Small screens: no pin, everything plays once ---------- */
+          if (!pinned) {
 
             gsap.to(items, {
               y: 0,
@@ -262,7 +357,7 @@ export default function Why() {
 
       return () => mm.revert();
     },
-    { scope: root }
+    { scope: root, dependencies: [copyReady], revertOnUpdate: true }
   );
 
   return (
@@ -276,7 +371,7 @@ export default function Why() {
     >
       <div
         ref={pinRef}
-        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:h-[100svh] min-[821px]:min-h-[560px]"
+        className="why-step-pin relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:h-[100svh] min-[821px]:min-h-[560px]"
       >
         {/* Soft blue glow */}
         <div
@@ -297,8 +392,8 @@ export default function Why() {
               </p>
 
               <p
-                className="mt-2 text-[clamp(16px,1.7vw,26px)] leading-tight text-off"
-                style={{ fontFamily: "var(--font-display)" }}
+                className="t-body mt-2 text-off"
+
               >
                 {WHY_SIDES.left.line}
               </p>
@@ -324,8 +419,8 @@ export default function Why() {
               </p>
 
               <p
-                className="mt-2 text-[clamp(16px,1.7vw,26px)] leading-tight text-off"
-                style={{ fontFamily: "var(--font-display)" }}
+                className="t-body mt-2 text-off"
+
               >
                 {WHY_SIDES.right.line}
               </p>
@@ -350,26 +445,25 @@ export default function Why() {
 
         {/* ===== Center: heading and four reasons ===== */}
         <div
-          className=" mt-5 relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7"
+          className="why-center why-step-center mt-5 relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7"
         >
+          <h2 className="sr-only">Why Zebaq</h2>
           <p className="eyebrow text-glacier-3" data-reveal>
             Why Zebaq
           </p>
 
-          <h2
-            className="mt-5 text-[clamp(36px,4vw,64px)] font-medium leading-[1.06] tracking-[-0.03em] text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3 [@media(min-width:821px)_and_(max-height:700px)]:text-[clamp(34px,3.7vw,50px)]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
+          <h3 className="t-h3 mt-5 text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3">
             <Split text="One Team," />
-             <br />
-            <Split text="End-to-End" dot /> 
-          </h2>
+          </h3>
+          <h3 className="t-h3 text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3">
+            <Split text="End-To-End" dot />
+          </h3>
 
-          <ol className="why-list mt-9 w-full [@media(min-width:821px)_and_(max-height:700px)]:mt-4">
+          <ol className="why-list why-step-list mt-9 w-full [@media(min-width:821px)_and_(max-height:700px)]:mt-4">
             {WHY_ITEMS.map((item, i) => (
               <li
                 key={item.title}
-                className="why-item relative py-5 last:border-b last:border-white/15 [@media(min-width:821px)_and_(max-height:700px)]:py-2.5"
+                className="why-item why-step-item relative py-5 last:border-b last:border-white/15 [@media(min-width:821px)_and_(max-height:700px)]:py-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -380,11 +474,11 @@ export default function Why() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="mt-2 text-[clamp(17px,1.4vw,21px)] font-medium text-off tracking-[0.05em]">
+                <h4 className="t-h4 mt-2 text-off">
                   {item.title}
-                </h3>
+                </h4>
 
-                <p className="mt-1.5 text-[14px] leading-[1.55] text-glacier-3">
+                <p className="t-body mt-1.5 text-glacier-3">
                   {item.text}
                 </p>
               </li>

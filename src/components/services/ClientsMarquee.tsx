@@ -205,7 +205,7 @@ export default function ClientsMarquee() {
                 <div className="cm-head flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <div>
                         <p className="eyebrow text-glacier-3">Our Clients</p>
-                        <h2 className="t-xl mt-8 max-w-[16ch]">
+                        <h2 className="t-heading mt-8 max-w-[16ch]">
                             <Split text={LOGOS_TITLE} />
                         </h2>
                     </div>

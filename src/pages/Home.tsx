@@ -425,10 +425,17 @@ export default function Home({ play }: HomeProps) {
             }
         };
 
-        requestAnimationFrame(() => requestAnimationFrame(applySectionCopy));
-        setCopyReady(true);
+        let applyCopyFrame = 0;
+        const scheduleCopyFrame = requestAnimationFrame(() => {
+            applyCopyFrame = requestAnimationFrame(() => {
+                applySectionCopy();
+                setCopyReady(true);
+            });
+        });
 
         return () => {
+            cancelAnimationFrame(scheduleCopyFrame);
+            if (applyCopyFrame) cancelAnimationFrame(applyCopyFrame);
             document.title = previousTitle;
             if (meta && previousDescription !== undefined) meta.content = previousDescription;
             Object.assign(HERO, heroOriginal);
@@ -597,7 +604,7 @@ export default function Home({ play }: HomeProps) {
                 <Testimonials />
                 <Videos />
                 <Tech />
-                <Why />
+                <Why copyReady={copyReady} />
                 <Models />
                 <Process />
                 <Faq />

@@ -108,10 +108,10 @@ export default function BlogPage() {
                     <div className="wrap grid items-center gap-12 pb-[clamp(50px,6vw,90px)] pt-[clamp(120px,15svh,160px)] lg:min-h-[min(100svh,980px)] lg:grid-cols-[1.1fr_1fr] lg:gap-[4vw]">
                         <div>
                             <p className="eyebrow bl-eyebrow text-navy-2">The ZEBAQ blog</p>
-                            <h1 className="bl-title mt-7 text-[clamp(46px,min(6.4vw,11.5svh),120px)] font-light leading-[0.97] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+                            <h1 className="t-heading bl-title mt-7">
                                 <Split text="Get found." /><br /><Split text="Get chosen." /><br /><Split text="Get busy" dot />
                             </h1>
-                            <p className="bl-sub mt-7 max-w-[500px] text-[clamp(16px,1.2vw,20px)] leading-[1.65] text-navy-2">Short, practical reads on AI search, social, websites and automation. Try one idea this week.</p>
+                            <p className="t-body bl-sub mt-7 max-w-[500px] text-navy-2">Short, practical reads on AI search, social, websites and automation. Try one idea this week.</p>
                             <label className="bl-search mt-9 flex max-w-[520px] items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 shadow-[inset_0_0_0_1px_rgba(10,31,68,.12)] focus-within:shadow-[inset_0_0_0_2px_#0a1f44]">
                                 <span className="sr-only">Search the blog</span>
                                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="What are you working on?" className="min-w-0 flex-1 bg-transparent py-2.5 text-[17px] outline-none placeholder:text-navy/45" />
@@ -125,7 +125,7 @@ export default function BlogPage() {
                 <section id="stories" className="bg-off py-[clamp(60px,7vw,110px)]">
                     <div className="wrap">
                         <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
-                            <h2 className="t-m">{q ? `${found.length} ${found.length === 1 ? "story" : "stories"} found` : "All stories"}<span className="dot" /></h2>
+                            <h2 className="t-heading">{q ? `${found.length} ${found.length === 1 ? "story" : "stories"} found` : "All stories"}<span className="dot" /></h2>
                             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
                                 {chips.map((c) => (
                                     <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${cat === c ? "bg-navy text-off" : "bg-white hover:bg-glacier"}`}>{c}</button>
@@ -147,7 +147,7 @@ export default function BlogPage() {
                             </div>
                         ) : (
                             <div className="mt-12 rounded-[28px] bg-glacier p-[clamp(28px,4vw,64px)]">
-                                <p className="text-[clamp(26px,2.6vw,42px)] font-medium leading-[1.08] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display)" }}>Nothing on that yet. Ask us and we will write it.</p>
+                                <p className="t-body">Nothing on that yet. Ask us and we will write it.</p>
                                 <div className="mt-7 flex flex-wrap gap-3"><Cta href="#contact" tone="navy">Ask a strategist</Cta><button type="button" onClick={() => { setQ(""); setCat("All"); }} className="rounded-full px-6 py-3 text-sm font-semibold shadow-[inset_0_0_0_1.5px_currentColor]">Show all stories</button></div>
                             </div>
                         )}
@@ -158,7 +158,7 @@ export default function BlogPage() {
                     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,234,59,.17),transparent_65%)]" />
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>From reading to doing</p>
-                        <h2 className="t-l mx-auto mt-7 max-w-[15ch]"><Split text="Want this done for your business" /><span className="dot" /></h2>
+                        <h2 className="t-heading mx-auto mt-7 max-w-[15ch]"><Split text="Want this done for your business" /><span className="dot" /></h2>
                         <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
                     </div>
                 </section>

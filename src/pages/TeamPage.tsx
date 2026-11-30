@@ -80,7 +80,7 @@ function GroupHead({ label, title }: { label: string; title: string }) {
         <div className="tm-gh">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <p className="tm-gh-eyebrow eyebrow">{label}</p>
-                <h2 className="t-m max-w-[20ch] md:text-right">
+                <h2 className="t-heading max-w-[20ch] md:text-right">
                     <Split text={title} />
                 </h2>
             </div>
@@ -100,9 +100,9 @@ function LeaderCard({ m }: { m: Member }) {
                 <Portrait m={m} className="rounded-[24px]" imgClass={IMG_HOVER} />
                 <div className="flex items-center justify-between gap-4 px-2.5 pb-2 pt-5">
                     <div className="min-w-0">
-                        <h3 className="text-[clamp(22px,2.1vw,32px)] leading-tight">{m.name}</h3>
-                        <p className="mt-2 text-[14px] leading-snug text-navy-2">{m.role}</p>
-                        {m.bio && <p className="mt-3 max-w-[38ch] text-[13px] leading-relaxed text-navy-2">{m.bio}</p>}
+                        <h3 className="t-h3">{m.name}</h3>
+                        <p className="t-body mt-2 text-navy-2">{m.role}</p>
+                        {m.bio && <p className="t-body mt-3 max-w-[38ch] text-navy-2">{m.bio}</p>}
                     </div>
                     <LinkedInLogo href={m.linkedin} name={m.name} size={38} />
                 </div>
@@ -119,9 +119,9 @@ function MemberCard({ m, state }: { m: Member; state: "on" | "off" | "" }) {
                 <Portrait m={m} className="tm-photo rounded-[18px]" imgClass={IMG_HOVER} />
                 <div className="flex items-center justify-between gap-2 px-1.5 pb-1.5 pt-3.5">
                     <div className="min-w-0">
-                        <h3 className="text-[clamp(16px,1.25vw,20px)] leading-tight">{m.name}</h3>
-                        <p className="mt-1 text-[12.5px] leading-snug text-navy-2">{m.role}</p>
-                        {m.bio && <p className="mt-2 hidden max-w-[28ch] text-[11.5px] leading-snug text-navy-2 lg:block">{m.bio}</p>}
+                        <h3 className="t-h3">{m.name}</h3>
+                        <p className="t-body mt-1 text-navy-2">{m.role}</p>
+                        {m.bio && <p className="t-body mt-2 hidden max-w-[28ch] text-navy-2 lg:block">{m.bio}</p>}
                     </div>
                     <LinkedInLogo href={m.linkedin} name={m.name} size={30} />
                 </div>
@@ -327,7 +327,7 @@ export default function TeamPage() {
 
                     <div className="tm-hero-inner relative z-10 flex flex-col items-center">
                         <p className="eyebrow tm-fade">{TEAM_HERO.eyebrow}</p>
-                        <h1 className="t-xl mt-8">
+                        <h1 className="t-heading mt-8">
                             <span className="block">
                                 <Split text={TEAM_HERO.line1} />
                             </span>
@@ -335,7 +335,7 @@ export default function TeamPage() {
                                 <Split text={TEAM_HERO.line2} dot />
                             </span>
                         </h1>
-                        <p className="tm-fade mt-8 max-w-xl text-lg leading-relaxed text-navy-2">{TEAM_HERO.text}</p>
+                        <p className="t-body tm-fade mt-8 max-w-xl text-navy-2">{TEAM_HERO.text}</p>
                     </div>
 
                     <a
@@ -377,7 +377,7 @@ export default function TeamPage() {
                             </ul>
                         </div>
                         <div className="mt-[clamp(60px,8vw,120px)] flex flex-col items-start justify-between gap-7 rounded-[32px] bg-ink p-[clamp(28px,4vw,64px)] text-off md:flex-row md:items-center">
-                            <p className="max-w-[18ch] text-[clamp(32px,3.6vw,62px)] font-medium leading-[1] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>Talk to the people who would do the work<span className="dot" /></p>
+                            <p className="t-body max-w-[18ch]">Talk to the people who would do the work<span className="dot" /></p>
                             <div className="flex flex-wrap gap-3"><Cta href="#contact">Book a call</Cta><Cta href="/careers" tone="ghost">Join the team</Cta></div>
                         </div>
                     </div>

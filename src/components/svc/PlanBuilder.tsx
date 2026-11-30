@@ -71,7 +71,7 @@ export default function PlanBuilder({ slug }: { slug: string }) {
                                 <Range key={c.id} label={c.label} min={c.min} max={c.max} step={c.step} value={vals[c.id]} show={amount(vals[c.id], c.unit)} onChange={(v) => setVals((o) => ({ ...o, [c.id]: v }))} />
                             ))}
                             <div className="sm:col-span-2">
-                                <p className="text-sm text-navy-2">Add extras</p>
+                                <p className="t-body text-navy-2">Add extras</p>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     {p.addons.map((a) => {
                                         const on = adds.includes(a.label);
@@ -92,14 +92,14 @@ export default function PlanBuilder({ slug }: { slug: string }) {
                             <p className="eyebrow text-glacier-3">Your plan</p>
                             {SHOW ? (
                                 <>
-                                    <p className="mt-6 flex flex-wrap items-baseline gap-3">
+                                    <p className="t-body mt-6 flex flex-wrap items-baseline gap-3">
                                         <span className="text-[clamp(52px,5.4vw,92px)] font-light leading-none tracking-[-0.06em] tabular-nums" style={{ fontFamily: "var(--font-display)" }}>{money(round)}</span>
                                         <span className="text-glacier-2">{per}</span>
                                     </p>
-                                    <p className="mt-2 text-sm text-glacier-3">Starting estimate, confirmed on your call<Verify on={!PRICES_CONFIRMED} /></p>
+                                    <p className="t-body mt-2 text-glacier-3">Starting estimate, confirmed on your call<Verify on={!PRICES_CONFIRMED} /></p>
                                 </>
                             ) : (
-                                <p className="mt-6 text-[clamp(32px,3vw,52px)] font-light leading-[1.05] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display)" }}>Your exact quote within one business day<span className="dot" /></p>
+                                <p className="t-body mt-6">Your exact quote within one business day<span className="dot" /></p>
                             )}
                             <ul className="mt-7 divide-y divide-white/10 border-y border-white/10 text-[15px]">
                                 <li className="flex justify-between gap-4 py-3"><span className="text-glacier-2">Level</span>{t.name}</li>

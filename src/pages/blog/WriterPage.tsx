@@ -143,7 +143,7 @@ export default function WriterPage() {
         <div className="min-h-screen bg-off pb-32 text-navy">
             <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6">
                 <a href="/blog" className="text-sm font-semibold">← Back to the blog</a>
-                <p className="rounded-full bg-lemon-soft px-4 py-2 text-sm">Only on this computer. Visitors never see this screen.</p>
+                <p className="t-body rounded-full bg-lemon-soft px-4 py-2">Only on this computer. Visitors never see this screen.</p>
             </div>
 
             <div className="wrap grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
@@ -159,7 +159,7 @@ export default function WriterPage() {
 
                 <div>
                     <div className="flex flex-wrap items-end justify-between gap-5">
-                        <h1 className="text-[clamp(38px,4.4vw,72px)] font-light leading-none tracking-[-0.05em]">{form.editing ? "Edit post" : "Write a post"}<span className="dot" /></h1>
+                        <h1 className="t-heading">{form.editing ? "Edit post" : "Write a post"}<span className="dot" /></h1>
                         <div className="flex gap-2">{(["write", "preview"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`rounded-full px-6 py-3 text-sm font-semibold capitalize ${view === v ? "bg-navy text-off" : "bg-white hover:bg-glacier"}`}>{v}</button>)}</div>
                     </div>
 
@@ -210,7 +210,7 @@ export default function WriterPage() {
                     ) : (
                         <div className="mt-8 space-y-12">
                             <div className="max-w-[440px]"><p className={`${label} mb-3`}>On the blog</p><div inert><PostCard post={post} /></div></div>
-                            <div className="max-w-[760px]"><p className={`${label} mb-3`}>The article</p><h2 className="mb-8 text-[clamp(36px,4.4vw,72px)] font-light leading-none tracking-[-0.05em]">{post.title}</h2><Markdown blocks={blocks} /></div>
+                            <div className="max-w-[760px]"><p className={`${label} mb-3`}>The article</p><h2 className="t-heading mb-8">{post.title}</h2><Markdown blocks={blocks} /></div>
                         </div>
                     )}
                 </div>
@@ -218,7 +218,7 @@ export default function WriterPage() {
 
             <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-navy/10 bg-off/95 py-4 backdrop-blur">
                 <div className="wrap flex flex-wrap items-center justify-between gap-4">
-                    <p className="min-h-[1.5em] max-w-[60ch] text-[15px] font-medium" role="status">{error ? <span className="text-red-700">{error}</span> : msg ? <>✓ {msg} {form.editing && <a className="underline underline-offset-4" href={`/blog/${form.editing}`}>See the post</a>}</> : `${post.minutes} min read`}</p>
+                    <p className="t-body min-h-[1.5em] max-w-[60ch]" role="status">{error ? <span className="text-red-700">{error}</span> : msg ? <>✓ {msg} {form.editing && <a className="underline underline-offset-4" href={`/blog/${form.editing}`}>See the post</a>}</> : `${post.minutes} min read`}</p>
                     <div className="flex gap-3">
                         <button type="button" disabled={busy} onClick={() => void save(true)} className="rounded-full px-6 py-3 text-sm font-semibold shadow-[inset_0_0_0_1.5px_currentColor] disabled:opacity-50">Save as draft</button>
                         <button type="button" disabled={busy} onClick={() => void save(false)} className="rounded-full bg-lemon px-7 py-3 text-sm font-semibold disabled:opacity-50">{busy ? "Saving…" : "Save post"}</button>

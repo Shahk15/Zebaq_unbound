@@ -24,23 +24,23 @@ export function FindYourFit({ onApply }: { onApply: (role: string) => void }) {
             <div className="wrap grid gap-12 py-[clamp(80px,9vw,150px)] lg:grid-cols-[1fr_1.15fr] lg:items-center">
                 <div>
                     <p className="eyebrow before:!bg-navy before:!shadow-none" data-reveal>Find your fit</p>
-                    <h2 className="t-l mt-6 max-w-[11ch]"><Split text="Three taps. One role" /><span className="dot !bg-navy" /></h2>
-                    <p className="mt-6 max-w-md text-lg leading-relaxed" data-reveal>A little nudge, not a test. You can apply for any role you like.</p>
+                    <h2 className="t-heading mt-6 max-w-[11ch]"><Split text="Three taps. One role" /><span className="dot !bg-navy" /></h2>
+                    <p className="t-body mt-6 max-w-md" data-reveal>A little nudge, not a test. You can apply for any role you like.</p>
                 </div>
                 <div className="min-h-[420px] rounded-[32px] bg-ink p-[clamp(24px,3vw,48px)] text-off" aria-live="polite">
                     <div className="flex gap-2" aria-hidden="true">{QUIZ.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i < step ? "bg-lemon" : "bg-white/15"}`} />)}</div>
                     {step < QUIZ.length ? (
                         <div key={step} className="svc-pop mt-8">
-                            <h3 className="text-[clamp(28px,2.6vw,46px)] leading-[1.04]">{QUIZ[step].q}</h3>
+                            <h3 className="t-h3">{QUIZ[step].q}</h3>
                             <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
                                 {QUIZ[step].a.map(([t, r]) => <button key={t} type="button" onClick={() => setPicks((p) => [...p, r])} className="rounded-2xl bg-white/10 px-5 py-5 text-left text-[17px] font-medium transition-colors duration-300 hover:bg-lemon hover:text-navy">{t}</button>)}
                             </div>
                         </div>
                     ) : (
                         <div className="svc-pop mt-8">
-                            <p className="text-glacier-2">You might love</p>
-                            <h3 className="mt-3 text-[clamp(36px,3.8vw,66px)] leading-none">{role?.title ?? "Something of your own"}</h3>
-                            <p className="mt-5 max-w-md text-lg leading-relaxed text-glacier-2">{role?.summary ?? "Tell us what you would like to do."}</p>
+                            <p className="t-body text-glacier-2">You might love</p>
+                            <h3 className="t-h3 mt-3">{role?.title ?? "Something of your own"}</h3>
+                            <p className="t-body mt-5 max-w-md text-glacier-2">{role?.summary ?? "Tell us what you would like to do."}</p>
                             <div className="mt-8 flex flex-wrap gap-3">
                                 <button type="button" onClick={() => onApply(role?.title ?? OPEN_APPLICATION)} className="pill pill-lemon">Apply for this role<span className="pill-ic"><Arrow size={16} /></span></button>
                                 <button type="button" onClick={() => setPicks([])} className="rounded-full px-6 py-3 text-sm font-semibold shadow-[inset_0_0_0_1.5px_currentColor]">Try again</button>
@@ -69,8 +69,8 @@ export function HiringSteps() {
                     {STEPS.map((s, i) => (
                         <li key={s.t} className="border-t border-white/15 pt-6">
                             <span className="grid h-10 w-10 place-items-center rounded-full bg-lemon font-bold text-navy">{i + 1}</span>
-                            <h3 className="mt-6 text-[clamp(24px,2.1vw,36px)]">{s.t}</h3>
-                            <p className="mt-3 max-w-[28ch] leading-relaxed text-glacier-3">{s.d}</p>
+                            <h3 className="t-h3 mt-6">{s.t}</h3>
+                            <p className="t-body mt-3 max-w-[28ch] text-glacier-3">{s.d}</p>
                         </li>
                     ))}
                 </ol>
@@ -120,11 +120,11 @@ export function ApplyDialog({ role, onClose }: { role: string | null; onClose: (
             {role && (
                 <div className="p-[clamp(22px,3vw,44px)]">
                     <div className="flex items-start justify-between gap-6">
-                        <div><p className="eyebrow text-navy-2">Apply</p><h2 id="apply-title" className="mt-4 text-[clamp(32px,3.4vw,54px)] leading-[1.02]">{role === OPEN_APPLICATION ? "Tell us your story" : role}<span className="dot" /></h2></div>
+                        <div><p className="eyebrow text-navy-2">Apply</p><h2 id="apply-title" className="t-heading mt-4">{role === OPEN_APPLICATION ? "Tell us your story" : role}<span className="dot" /></h2></div>
                         <button type="button" onClick={close} aria-label="Close" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy text-2xl font-light text-off transition-colors hover:bg-lemon hover:text-navy">×</button>
                     </div>
                     {stage === "done" ? (
-                        <div className="svc-pop mt-8"><p className="text-[clamp(24px,2.2vw,34px)] font-medium leading-[1.1] tracking-[-0.03em]" style={{ fontFamily: "var(--font-display)" }}>{ENDPOINT ? "Thank you. We have your application." : "Almost there: attach your CV and press send in your email app."}</p></div>
+                        <div className="svc-pop mt-8"><p className="t-body">{ENDPOINT ? "Thank you. We have your application." : "Almost there: attach your CV and press send in your email app."}</p></div>
                     ) : (
                         <form onSubmit={submit} className="mt-7 grid gap-4 sm:grid-cols-2">
                             <label className="block sm:col-span-2"><span className="text-sm font-medium text-navy-2">Role</span><select name="role" defaultValue={role} className={field}>{[...OPEN_ROLES.map((r) => r.title), OPEN_APPLICATION].map((r) => <option key={r}>{r}</option>)}</select></label>
@@ -134,7 +134,7 @@ export function ApplyDialog({ role, onClose }: { role: string | null; onClose: (
                             <label className="block"><span className="text-sm font-medium text-navy-2">Portfolio or LinkedIn</span><input name="portfolio" type="url" placeholder="https://" className={field} /></label>
                             <label className="block sm:col-span-2"><span className="text-sm font-medium text-navy-2">Something you are proud of</span><textarea name="about" rows={4} required className={field} /></label>
                             <input type="text" name="company_url_hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                            {stage === "error" && <p className="text-sm text-red-700 sm:col-span-2" role="alert">Something went wrong. Please email {SITE.email}.</p>}
+                            {stage === "error" && <p className="t-body text-red-700 sm:col-span-2" role="alert">Something went wrong. Please email {SITE.email}.</p>}
                             <button disabled={stage === "sending"} className="pill pill-navy w-full justify-between disabled:opacity-60 sm:col-span-2">{stage === "sending" ? "Sending…" : "Send my application"}<span className="pill-ic"><Arrow size={16} /></span></button>
                         </form>
                     )}

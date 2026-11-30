@@ -103,11 +103,11 @@ export default function Videos() {
         <div className="wrap flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow text-glacier-3" data-reveal>Video testimonials</p>
-            <h2 className="t-xl mt-8"><Split text="Hear it from them" dot /></h2>
+            <h2 className="t-heading mt-8"><Split text="Hear it from them" dot /></h2>
           </div>
           <div className="max-w-sm" data-reveal>
-            <p className="text-lg leading-relaxed text-glacier-3">Real clients, unscripted. Captions on every clip.</p>
-            <p className="mt-4 text-sm text-glacier-3">Drag the reel · hover a clip to preview it</p>
+            <p className="t-body text-glacier-3">Real clients, unscripted. Captions on every clip.</p>
+            <p className="t-body mt-4 text-glacier-3">Drag the reel · hover a clip to preview it</p>
           </div>
         </div>
         <div className="mt-16" data-reveal>

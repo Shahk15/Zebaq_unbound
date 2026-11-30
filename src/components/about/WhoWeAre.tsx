@@ -64,8 +64,8 @@ export default function WhoWeAre({ data }: { data: WhoContent }) {
 
                 {/* Same size as the hero heading, two lines */}
                 <h2
-                    className="text-[clamp(44px,8vw,150px)] font-normal leading-[1] tracking-[-0.05em]"
-                    style={{ fontFamily: "var(--font-display)" }}
+                    className="t-heading"
+
                 >
                     <Split text={data.line1} />
                     <br />
@@ -74,7 +74,7 @@ export default function WhoWeAre({ data }: { data: WhoContent }) {
 
                 {/* Subhead: full width under the heading */}
                 <p
-                    className="mt-[clamp(28px,4vw,56px)] text-pretty text-[clamp(20px,2vw,32px)] leading-[1.45] tracking-[-0.01em] text-navy"
+                    className="t-body mt-[clamp(28px,4vw,56px)] text-pretty text-navy"
                     data-reveal
                 >
                     {data.lead}

@@ -21,7 +21,7 @@ const sections = [
 
 function SectionHeading({ number, children }: { number: string; children: React.ReactNode }) {
     return (
-        <h2 className="mb-7 text-[38px] font-medium leading-[1.02] tracking-[-0.045em] text-navy md:text-[48px]">
+        <h2 className="t-heading mb-7 text-navy">
             <span className="mr-2 text-[13px] font-semibold tracking-[0.12em] text-navy/40">{number} / </span>
             {children}
         </h2>
@@ -117,10 +117,10 @@ export default function TermsPage() {
                     <div className="grain absolute inset-0" />
                     <div className="wrap relative pb-16 pt-36 md:pb-20 md:pt-44">
                         <p className="eyebrow text-[14px] text-glacier-3" data-reveal>Legal / Policy</p>
-                        <h1 className="mt-7 max-w-6xl text-[64px] font-medium leading-[0.92] tracking-[-0.055em] md:text-[112px] lg:text-[136px]">
+                        <h1 className="t-heading mt-7 max-w-6xl">
                             Terms of Service<span className="dot dark-ring" />
                         </h1>
-                        <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-glacier-2 md:text-[23px]" data-reveal>
+                        <p className="t-body mt-8 max-w-2xl text-glacier-2" data-reveal>
                             Please review the terms that apply when you use our website and services.
                         </p>
 
@@ -133,8 +133,8 @@ export default function TermsPage() {
                                 <div key={title} className="relative bg-white/[0.025] px-7 py-8 transition-all duration-300 hover:-translate-y-1 hover:bg-lemon/10" data-reveal>
                                     <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-lemon/50 to-transparent" />
                                     <p className="text-[14px] font-semibold uppercase tracking-[0.14em] text-lemon">{title}</p>
-                                    <p className="mt-4 text-[20px] font-semibold text-off">{subtitle}</p>
-                                    <p className="mt-3 text-[15px] leading-relaxed text-glacier-3">{copy}</p>
+                                    <p className="t-body mt-4 text-off">{subtitle}</p>
+                                    <p className="t-body mt-3 text-glacier-3">{copy}</p>
                                 </div>
                             ))}
                         </div>
@@ -167,7 +167,7 @@ export default function TermsPage() {
 
                             <a href="https://calendly.com/zebaq/30min" target="_blank" rel="noreferrer" className="mt-4 hidden rounded-2xl bg-navy p-5 text-off lg:block">
                                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-lemon">Need clarity?</p>
-                                <p className="mt-2 text-[19px] font-medium leading-tight tracking-[-0.03em]">Ready for a consultation?</p>
+                                <p className="t-body mt-2">Ready for a consultation?</p>
                                 <p className="mt-3 text-xs leading-relaxed text-glacier-3">Schedule a free call with our team.</p>
                                 <span className="mt-5 flex items-center justify-between text-xs font-semibold">
                                     Book a call
@@ -178,27 +178,27 @@ export default function TermsPage() {
 
                         <article className="min-w-0">
                             <Section id="terms" number="01" title="Terms of Service">
-                                <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                <p className="t-body text-navy/75">
                                     Please read these terms of service (&quot;terms&quot;, &quot;terms of service&quot;) carefully before using zebaqweb.com website (the &quot;service&quot;) operated by Zebaq. (&quot;us&quot;, &quot;we&quot;, &quot;our&quot;).
                                 </p>
                             </Section>
 
                             <Section id="conditions" number="02" title="Conditions of Use">
-                                <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                <p className="t-body text-navy/75">
                                     We will provide their services to you, which are subject to the conditions stated below in this document. Every time you visit this website, use its services or make a purchase, you accept the following conditions. This is why we urge you to read them carefully.
                                 </p>
                             </Section>
 
                             <Section id="copyright" number="03" title="Copyright">
                                 <div className="rounded-xl border-l-2 border-lemon-deep bg-navy/[0.035] px-6 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-lemon hover:bg-lemon/15 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
-                                    <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                    <p className="t-body text-navy/75">
                                         Content published on this website (digital downloads, images, texts, graphics, logos) is the property of Zebaq Pvt Ltd. and/or its content creators and protected by international copyright laws. The entire compilation of the content found on this website is the exclusive property of Zebaq Pvt Ltd., with copyright authorship for this compilation by Zebaq Pvt Ltd.
                                     </p>
                                 </div>
                             </Section>
 
                             <Section id="communications" number="04" title="Communications">
-                                <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                <p className="t-body text-navy/75">
                                     The entire communication with us is electronic. Every time you send us an email or visit our website, you are going to be communicating with us. You hereby consent to receive communications from us. If you subscribe to the news on our website, you are going to receive regular emails from us. We will continue to communicate with you by posting news and notices on our website and by sending you emails. You also agree that all notices, disclosures, agreements and other communications we provide to you electronically meet the legal requirements that such communications be in writing.
                                 </p>
                             </Section>
@@ -206,22 +206,22 @@ export default function TermsPage() {
                             <Section id="law" number="05" title="Applicable Law">
                                 <div className="flex items-start gap-4 rounded-xl border border-navy/10 px-5 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:bg-lemon/15 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
                                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-navy text-lemon"><Scale size={20} /></div>
-                                    <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                    <p className="t-body text-navy/75">
                                         By visiting this website, you agree that the laws of <span className="font-semibold text-navy">New Delhi</span>, without regard to principles of conflict laws, will govern these terms of service, or any dispute of any sort that might come between Zebaq Pvt Ltd. and you, or its business partners and associates.
                                     </p>
                                 </div>
                             </Section>
 
                             <Section id="disputes" number="06" title="Disputes">
-                                <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                <p className="t-body text-navy/75">
                                     Any dispute related in any way to your visit to this website or to products you purchase from us shall be arbitrated by state or federal court New Delhi and you consent to exclusive jurisdiction and venue of such courts.
                                 </p>
                             </Section>
 
                             <Section id="comments" number="07" title="Comment, Reviews and Emails">
                                 <div className="space-y-5 text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
-                                    <p>Visitors may post content as long as it is not obscene, illegal, defamatory, threatening, infringing of intellectual property rights, invasive of privacy or injurious in any other way to third parties. Content has to be free of software viruses, political campaign, and commercial solicitation.</p>
-                                    <p>We reserve all rights (but not the obligation) to remove and/or edit such content. When you post your content, you grant Zebaq Pvt Ltd. <span className="font-semibold text-navy">non-exclusive, royalty-free and irrevocable right</span> to use, reproduce, publish, modify such content throughout the world in any media.</p>
+                                    <p className="t-body">Visitors may post content as long as it is not obscene, illegal, defamatory, threatening, infringing of intellectual property rights, invasive of privacy or injurious in any other way to third parties. Content has to be free of software viruses, political campaign, and commercial solicitation.</p>
+                                    <p className="t-body">We reserve all rights (but not the obligation) to remove and/or edit such content. When you post your content, you grant Zebaq Pvt Ltd. <span className="font-semibold text-navy">non-exclusive, royalty-free and irrevocable right</span> to use, reproduce, publish, modify such content throughout the world in any media.</p>
                                 </div>
                             </Section>
 
@@ -232,12 +232,12 @@ export default function TermsPage() {
                                         ["Written Consent", "Required before downloading or modifying content"],
                                     ].map(([title, copy]) => (
                                         <div key={title} className="rounded-xl border border-navy/10 bg-white/70 px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:bg-lemon/20 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
-                                            <p className="text-[15px] font-semibold text-navy">{title}</p>
-                                            <p className="mt-2 text-[13px] leading-relaxed text-navy/55">{copy}</p>
+                                            <p className="t-body text-navy">{title}</p>
+                                            <p className="t-body mt-2 text-navy/55">{copy}</p>
                                         </div>
                                     ))}
                                 </div>
-                                <p className="mt-6 text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                <p className="t-body mt-6 text-navy/75">
                                     We grant you a limited license to access and make personal use of this website. You are not allowed to download or modify it. This may be done only with written consent from us.
                                 </p>
                             </Section>
@@ -245,7 +245,7 @@ export default function TermsPage() {
                             <Section id="account" number="09" title="User Account">
                                 <div className="flex items-start gap-4 rounded-xl border border-navy/10 px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:bg-lemon/15 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
                                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-navy text-lemon"><ShieldCheck size={20} /></div>
-                                    <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
+                                    <p className="t-body text-navy/75">
                                         If you are an owner of an account on this website, you are solely responsible for maintaining the confidentiality of your private user details (username and password). You are responsible for all activities that occur under your account or password. We reserve all rights to terminate accounts, edit or remove content and cancel orders in their sole discretion.
                                     </p>
                                 </div>
@@ -266,12 +266,12 @@ export default function TermsPage() {
                         </div>
                         <div className="relative z-10 mx-auto max-w-4xl">
                             <p className="eyebrow justify-center text-navy/60">For marketing &amp; development agencies</p>
-                            <h2 className="mt-7 text-[42px] font-medium leading-[0.98] tracking-[-0.055em] text-navy sm:text-[54px] md:text-[72px]">
+                            <h2 className="t-heading mt-7 text-navy">
                                 Ready to Accelerate Your
                                 <br />
                                 Business <span className="text-lemon-deep">Growth</span><span className="dot dark-ring" />
                             </h2>
-                            <p className="mx-auto mt-8 max-w-3xl text-[17px] leading-[1.7] text-navy/65 md:text-[21px]">
+                            <p className="t-body mx-auto mt-8 max-w-3xl text-navy/65">
                                 Your business has incredible potential—let&apos;s unlock it together. Schedule a call with our team, and
                                 we&apos;ll work with you to build a tailored growth plan that aligns with your goals and vision.
                             </p>

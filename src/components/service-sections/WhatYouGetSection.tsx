@@ -61,7 +61,7 @@ export default function WhatYouGetSection({ data }: { data: WhatYouGetContent })
         <section ref={root} data-dark className="relative z-10 overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-ink text-off">
             <div className="wrap section">
                 <p className="eyebrow text-glacier-3" data-reveal>{data.eyebrow}</p>
-                <h2 className="t-xl mt-8 max-w-[14ch]">
+                <h2 className="t-heading mt-8 max-w-[14ch]">
                     <Split text={data.title} dot />
                 </h2>
 
@@ -69,8 +69,8 @@ export default function WhatYouGetSection({ data }: { data: WhatYouGetContent })
                     {data.items.map((it) => (
                         <article key={it.title} className="ds-item border-t border-white/10 py-8 pr-4">
                             <span className="block h-1.5 w-1.5 bg-lemon" />
-                            <h3 className="mt-6 text-xl font-medium tracking-[-0.02em]">{it.title}</h3>
-                            <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-glacier-3">{it.text}</p>
+                            <h3 className="t-h3 mt-6">{it.title}</h3>
+                            <p className="t-body mt-3 max-w-[36ch] text-glacier-3">{it.text}</p>
                         </article>
                     ))}
                 </div>
@@ -78,7 +78,7 @@ export default function WhatYouGetSection({ data }: { data: WhatYouGetContent })
                 {/* Timeline */}
                 <div className="dt-wrap mt-[clamp(72px,10vw,150px)]">
                     <p className="eyebrow text-glacier-3" data-reveal>{data.timeline.eyebrow}</p>
-                    <p className="mt-6 max-w-2xl text-lg leading-relaxed text-glacier-2" data-reveal>{data.timeline.text}</p>
+                    <p className="t-body mt-6 max-w-2xl text-glacier-2" data-reveal>{data.timeline.text}</p>
 
                     <div className="relative mt-[clamp(40px,6vw,80px)]">
                         {/* Track + fill (desktop) */}
@@ -91,12 +91,12 @@ export default function WhatYouGetSection({ data }: { data: WhatYouGetContent })
                                 <div key={s.title} data-on="false" className="dt-step group">
                                     <span className="relative z-10 block h-[15px] w-[15px] rounded-full border border-white/30 bg-ink transition-colors duration-500 group-data-[on=true]:border-lemon group-data-[on=true]:bg-lemon" />
                                     <h4
-                                        className="mt-8 text-[clamp(26px,2.8vw,46px)] font-medium leading-[1.02] tracking-[-0.04em] text-off/25 transition-colors duration-500 group-data-[on=true]:text-off"
-                                        style={{ fontFamily: "var(--font-display)" }}
+                                        className="t-h4 mt-8 text-off/25 transition-colors duration-500 group-data-[on=true]:text-off"
+
                                     >
                                         {s.title}
                                     </h4>
-                                    <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-glacier-3/60 transition-colors duration-500 group-data-[on=true]:text-glacier-3">
+                                    <p className="t-body mt-4 max-w-[28ch] text-glacier-3/60 transition-colors duration-500 group-data-[on=true]:text-glacier-3">
                                         {s.text}
                                     </p>
                                 </div>

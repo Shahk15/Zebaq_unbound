@@ -14,7 +14,7 @@ const sections = [
 
 function SectionHeading({ number, children }: { number: string; children: React.ReactNode }) {
     return (
-        <h2 className="mb-7 text-[38px] font-medium leading-[1.02] tracking-[-0.045em] text-navy md:text-[48px]">
+        <h2 className="t-heading mb-7 text-navy">
             <span className="mr-2 text-[13px] font-semibold tracking-[0.12em] text-navy/40">{number} / </span>
             {children}
         </h2>
@@ -110,10 +110,10 @@ export default function RefundPolicyPage() {
                     <div className="grain absolute inset-0" />
                     <div className="wrap relative pb-16 pt-36 md:pb-20 md:pt-44">
                         <p className="eyebrow text-[14px] text-glacier-3" data-reveal>Legal / Policy</p>
-                        <h1 className="mt-7 max-w-6xl text-[64px] font-medium leading-[0.92] tracking-[-0.055em] md:text-[112px] lg:text-[136px]">
+                        <h1 className="t-heading mt-7 max-w-6xl">
                             Refund Policy<span className="dot dark-ring" />
                         </h1>
-                        <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-glacier-2 md:text-[23px]" data-reveal>
+                        <p className="t-body mt-8 max-w-2xl text-glacier-2" data-reveal>
                             Understand how refunds and cancellations work for our web services, before you subscribe.
                         </p>
 
@@ -126,8 +126,8 @@ export default function RefundPolicyPage() {
                                 <div key={title} className="relative bg-white/[0.025] px-7 py-8 transition-all duration-300 hover:-translate-y-1 hover:bg-lemon/10" data-reveal>
                                     <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-lemon/50 to-transparent" />
                                     <p className="text-[14px] font-semibold uppercase tracking-[0.14em] text-lemon">{title}</p>
-                                    <p className="mt-4 text-[20px] font-semibold text-off">{subtitle}</p>
-                                    <p className="mt-3 text-[15px] leading-relaxed text-glacier-3">{copy}</p>
+                                    <p className="t-body mt-4 text-off">{subtitle}</p>
+                                    <p className="t-body mt-3 text-glacier-3">{copy}</p>
                                 </div>
                             ))}
                         </div>
@@ -160,7 +160,7 @@ export default function RefundPolicyPage() {
 
                             <a href="https://calendly.com/zebaq/30min" target="_blank" rel="noreferrer" className="mt-4 hidden rounded-2xl bg-navy p-5 text-off lg:block">
                                 <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-lemon">Need clarity?</p>
-                                <p className="mt-2 text-[19px] font-medium leading-tight tracking-[-0.03em]">Ready for a consultation?</p>
+                                <p className="t-body mt-2">Ready for a consultation?</p>
                                 <p className="mt-3 text-xs leading-relaxed text-glacier-3">Schedule a free call with our team.</p>
                                 <span className="mt-5 flex items-center justify-between text-xs font-semibold">
                                     Book a call
@@ -172,12 +172,12 @@ export default function RefundPolicyPage() {
                         <article className="min-w-0">
                             <Section id="refund" number="01" title="Refund Policy for Web Services">
                                 <div className="space-y-5 text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
-                                    <p>Thanks for subscribing to our web services at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/">zebaq</a> operated by Zebaq Pvt Ltd.</p>
-                                    <p>We at Zebaq, feel that all clients have the right to test our service and judge for themselves. With that in mind, we offer new clients a <span className="font-semibold text-navy">money back guarantee for the first month</span> only if they don&apos;t see any improvements in first month itself.</p>
-                                    <p>However this refund policy becomes <span className="font-semibold text-navy">void if subscribed package is a discounted package or opted with offer</span>.</p>
-                                    <p>With the dynamism of digital market it&apos;s quite sceptical to give a quantified outcome, but with fresh technical strategy in place we can guarantee of improvement and expect our clients to understand the same.</p>
-                                    <p>A continuation of campaign to second month makes us believe that client is pretty much convinced and satisfied with the work progress. This makes the <span className="font-semibold text-navy">refund policy void in 2nd month</span> of campaign progress. &quot;It is the right of every client to have long-term, risk-free business relationship with us. That is why we stand by our words.</p>
-                                    <p>For more details on refund policy and service coverage, please check our <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/terms-and-conditions">Terms and Conditions page.</a></p>
+                                    <p className="t-body">Thanks for subscribing to our web services at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/">zebaq</a> operated by Zebaq Pvt Ltd.</p>
+                                    <p className="t-body">We at Zebaq, feel that all clients have the right to test our service and judge for themselves. With that in mind, we offer new clients a <span className="font-semibold text-navy">money back guarantee for the first month</span> only if they don&apos;t see any improvements in first month itself.</p>
+                                    <p className="t-body">However this refund policy becomes <span className="font-semibold text-navy">void if subscribed package is a discounted package or opted with offer</span>.</p>
+                                    <p className="t-body">With the dynamism of digital market it&apos;s quite sceptical to give a quantified outcome, but with fresh technical strategy in place we can guarantee of improvement and expect our clients to understand the same.</p>
+                                    <p className="t-body">A continuation of campaign to second month makes us believe that client is pretty much convinced and satisfied with the work progress. This makes the <span className="font-semibold text-navy">refund policy void in 2nd month</span> of campaign progress. &quot;It is the right of every client to have long-term, risk-free business relationship with us. That is why we stand by our words.</p>
+                                    <p className="t-body">For more details on refund policy and service coverage, please check our <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/terms-and-conditions">Terms and Conditions page.</a></p>
                                 </div>
                                 <div className="mt-8 grid gap-3 md:grid-cols-3">
                                     {[
@@ -186,8 +186,8 @@ export default function RefundPolicyPage() {
                                         ["Void from", "The 2nd month of the campaign"],
                                     ].map(([title, copy]) => (
                                         <div key={title} className="rounded-xl border border-navy/10 bg-white/70 px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:bg-lemon/20 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
-                                            <p className="text-[15px] font-semibold text-navy">{title}</p>
-                                            <p className="mt-2 text-[13px] leading-relaxed text-navy/55">{copy}</p>
+                                            <p className="t-body text-navy">{title}</p>
+                                            <p className="t-body mt-2 text-navy/55">{copy}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -195,12 +195,12 @@ export default function RefundPolicyPage() {
 
                             <Section id="cancellation" number="02" title="Cancellation Policy">
                                 <div className="space-y-5 text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
-                                    <p>A subscriber can place the cancellation order for a particular service <span className="font-semibold text-navy">within 7-10 days of service agreement</span> via prescribed cancellation form available on our website.</p>
-                                    <p><span className="font-semibold text-navy">No cancellation is possible</span> for the services offered with promotional discounts on special occasions. Independence Day, Christmas and New Year. These are limited edition offers and hence any range of refund would not be possible.</p>
-                                    <p>In no case, ZEBAQ will entertain cancellation requests made for services such as <span className="font-semibold text-navy">domain name registration and domain name transfer</span>.</p>
-                                    <p>To terminate any Subscription of the Service by the Client or Zebaq need to give <span className="font-semibold text-navy">prior One month Notice</span>.</p>
-                                    <p><span className="font-semibold text-navy">Fee once paid will not be refunded in any case</span> even if the cancellation is posted within 12 hours.</p>
-                                    <p>A service stands cancel if next payment is not received within 7 working days. After cancellation refunds take <span className="font-semibold text-navy">5-7 business days</span> to reflect in your bank account. For more details on refund policy and service coverage, please check our <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/terms-and-conditions">Terms and Conditions page.</a></p>
+                                    <p className="t-body">A subscriber can place the cancellation order for a particular service <span className="font-semibold text-navy">within 7-10 days of service agreement</span> via prescribed cancellation form available on our website.</p>
+                                    <p className="t-body"><span className="font-semibold text-navy">No cancellation is possible</span> for the services offered with promotional discounts on special occasions. Independence Day, Christmas and New Year. These are limited edition offers and hence any range of refund would not be possible.</p>
+                                    <p className="t-body">In no case, ZEBAQ will entertain cancellation requests made for services such as <span className="font-semibold text-navy">domain name registration and domain name transfer</span>.</p>
+                                    <p className="t-body">To terminate any Subscription of the Service by the Client or Zebaq need to give <span className="font-semibold text-navy">prior One month Notice</span>.</p>
+                                    <p className="t-body"><span className="font-semibold text-navy">Fee once paid will not be refunded in any case</span> even if the cancellation is posted within 12 hours.</p>
+                                    <p className="t-body">A service stands cancel if next payment is not received within 7 working days. After cancellation refunds take <span className="font-semibold text-navy">5-7 business days</span> to reflect in your bank account. For more details on refund policy and service coverage, please check our <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="https://zebaqweb.com/terms-and-conditions">Terms and Conditions page.</a></p>
                                 </div>
                                 <div className="mt-8 grid gap-3 md:grid-cols-3">
                                     {[
@@ -210,7 +210,7 @@ export default function RefundPolicyPage() {
                                     ].map(([Icon, title, copy]) => (
                                         <div key={String(title)} className="rounded-xl border border-navy/10 bg-white/70 px-4 py-7 text-center transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:bg-lemon/20 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
                                             <Icon className="mx-auto text-navy/70" size={23} strokeWidth={1.5} />
-                                            <p className="mt-4 text-[14px] font-semibold text-navy">{String(title)}</p>
+                                            <p className="t-body mt-4 text-navy">{String(title)}</p>
                                             <p className="mt-2 text-[12px] leading-relaxed text-navy/45">{String(copy)}</p>
                                         </div>
                                     ))}
@@ -237,12 +237,12 @@ export default function RefundPolicyPage() {
                         </div>
                         <div className="relative z-10 mx-auto max-w-4xl">
                             <p className="eyebrow justify-center text-navy/60">For marketing &amp; development agencies</p>
-                            <h2 className="mt-7 text-[42px] font-medium leading-[0.98] tracking-[-0.055em] text-navy sm:text-[54px] md:text-[72px]">
+                            <h2 className="t-heading mt-7 text-navy">
                                 Ready to Accelerate Your
                                 <br />
                                 Business <span className="text-lemon-deep">Growth</span><span className="dot dark-ring" />
                             </h2>
-                            <p className="mx-auto mt-8 max-w-3xl text-[17px] leading-[1.7] text-navy/65 md:text-[21px]">
+                            <p className="t-body mx-auto mt-8 max-w-3xl text-navy/65">
                                 Your business has incredible potential—let&apos;s unlock it together. Schedule a call with our team, and
                                 we&apos;ll work with you to build a tailored growth plan that aligns with your goals and vision.
                             </p>

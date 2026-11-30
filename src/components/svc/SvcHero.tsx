@@ -52,10 +52,10 @@ export default function SvcHero({ data }: { data: ServicePageContent["hero"] }) 
             <div className="wrap relative grid items-center gap-10 pb-[clamp(40px,6vw,80px)] pt-[clamp(110px,15svh,150px)] lg:min-h-[100svh] lg:grid-cols-[1.02fr_1fr] lg:gap-[4vw]">
                 <div>
                     <p className="eyebrow sv-eyebrow text-navy-2">{data.eyebrow}</p>
-                    <h1 className="sv-title mt-7 text-[clamp(42px,min(5.5vw,10svh),104px)] font-light leading-[0.98] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+                    <h1 className="t-heading sv-title mt-7">
                         <Split text={data.line1} /> <Split text={data.line2} dot />
                     </h1>
-                    <p className="sv-sub mt-7 max-w-[520px] text-[clamp(16px,1.15vw,19px)] leading-[1.65] text-navy-2">{data.text}</p>
+                    <p className="t-body sv-sub mt-7 max-w-[520px] text-navy-2">{data.text}</p>
                     <NameField className="sv-name mt-8 max-w-[420px]" />
                     <div className="sv-cta mt-6 flex flex-wrap gap-3">
                         <Cta href="#demo" tone="navy">Show me how it works</Cta>

@@ -80,8 +80,8 @@ export default function ServicesHero() {
                 <p className="eyebrow sh-eyebrow mb-8 text-glacier-3">{HERO.eyebrow}</p>
 
                 <h1
-                    className="sh-title text-[clamp(46px,8.4vw,150px)] font-light leading-[0.96] tracking-[-0.045em]"
-                    style={{ fontFamily: "var(--font-display)" }}
+                    className="t-heading sh-title"
+
                 >
                     <Split text={HERO.line1} />
                     <br />
@@ -89,7 +89,7 @@ export default function ServicesHero() {
                 </h1>
 
                 <div className="mt-[clamp(28px,4vw,56px)] flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                    <p className="sh-sub max-w-[460px] text-[clamp(14px,1.1vw,17px)] leading-[1.7] text-glacier-3">{HERO.text}</p>
+                    <p className="t-body sh-sub max-w-[460px] text-glacier-3">{HERO.text}</p>
 
                     <div className="sh-cta flex flex-wrap gap-3">
                         <a

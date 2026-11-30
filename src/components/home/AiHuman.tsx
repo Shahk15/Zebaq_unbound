@@ -31,14 +31,14 @@ export default function AiHuman() {
       </div>
       <div className="wrap relative flex h-full flex-col justify-end pb-14">
         <p className="eyebrow text-glacier-2">How we work</p>
-        <h2 className="t-xl mt-6">
+        <h2 className="t-heading mt-6">
           {WHY.title.map((l, i) => (
             <span key={l} className={`ai-line block ${i === 1 ? "text-glacier-2" : ""}`}>
               {l.replace(/\.$/, "")}{i === 2 ? <Dot /> : "."}
             </span>
           ))}
         </h2>
-        <p className="ai-foot mt-8 max-w-xl text-lg leading-relaxed text-glacier-2">
+        <p className="t-body ai-foot mt-8 max-w-xl text-glacier-2">
           AI makes us faster and sharper. Experienced strategists decide what ships — and answer for the results.
         </p>
       </div>

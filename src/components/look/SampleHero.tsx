@@ -176,13 +176,13 @@ export default function SampleHero() {
             {/* words */}
             <div className="hx-copy absolute bottom-[clamp(20px,4svh,44px)] left-[clamp(16px,3.2vw,64px)] z-[6] max-w-[min(520px,42vw)] max-md:static max-md:mx-4 max-md:mt-6 max-md:max-w-none">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] ring-1 ring-navy/10"><span className="h-1.5 w-1.5 rounded-full bg-lemon-deep" />Social media marketing</span>
-                <h1 className="mt-4 text-[clamp(34px,3.6vw,64px)]" style={DISPLAY}>We turn scrolls into <span className="relative inline-block"><span className="absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.42em] -skew-x-6 rounded-[0.08em] bg-lemon" aria-hidden="true" /><span className="relative">customers</span></span><span className="text-lemon-deep">.</span></h1>
+                <h1 className="t-heading mt-4">We turn scrolls into <span className="relative inline-block"><span className="absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.42em] -skew-x-6 rounded-[0.08em] bg-lemon" aria-hidden="true" /><span className="relative">customers</span></span><span className="text-lemon-deep">.</span></h1>
             </div>
 
             {/* the two doors */}
             <div className="absolute bottom-[clamp(20px,4svh,44px)] right-[clamp(16px,3.2vw,64px)] z-[6] flex w-[min(400px,30vw)] flex-col gap-3 max-md:static max-md:m-4 max-md:mt-6 max-md:w-auto">
                 <div className="hx-card rounded-[22px] bg-lemon p-[clamp(18px,1.8vw,28px)] text-navy shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">
-                    <p className="text-[clamp(17px,1.35vw,22px)] font-medium leading-snug">Got a brief? Tell us what you're building. We'll take it from there.</p>
+                    <p className="t-body">Got a brief? Tell us what you're building. We'll take it from there.</p>
                     <a href="#contact" className="group mt-5 flex items-center justify-between rounded-full bg-navy py-2 pl-6 pr-2 text-[15px] font-semibold text-off transition-colors hover:bg-ink">Start a project<span className="grid h-10 w-10 place-items-center rounded-full bg-lemon text-navy transition-transform duration-500 group-hover:rotate-45"><Arrow size={16} /></span></a>
                 </div>
                 <a href="/careers" className="hx-card group flex items-center justify-between gap-4 rounded-[22px] bg-ink p-[clamp(18px,1.8vw,26px)] text-off shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">

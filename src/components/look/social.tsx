@@ -42,7 +42,7 @@ export function Reels() {
             <div className="wrap mb-10 text-center max-md:pt-4">
                 <Tag>Content</Tag>
                 <Big pre="Content people" hot="stop" post="for" className="mx-auto mt-6 max-w-[14ch]" />
-                <p className="mx-auto mt-5 max-w-md text-navy-2">Example formats. Your real reels go here.</p>
+                <p className="t-body mx-auto mt-5 max-w-md text-navy-2">Example formats. Your real reels go here.</p>
             </div>
             <div className="max-md:overflow-x-auto max-md:pb-10">
                 <div ref={track} className="flex w-max items-center gap-5 px-[clamp(16px,3.2vw,64px)] md:pl-[30vw]">

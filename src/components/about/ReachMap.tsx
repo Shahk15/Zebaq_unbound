@@ -244,7 +244,7 @@ export default function ReachMap({ data }: { data: MapContent }) {
                 <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
                     <div>
                         <p className="eyebrow text-glacier-3" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8">
+                        <h2 className="t-heading mt-8">
                             <Split text={data.line1} />
                             <br />
                             <Split text={data.line2} />

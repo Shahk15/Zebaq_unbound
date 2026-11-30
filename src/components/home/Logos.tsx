@@ -127,7 +127,7 @@ export default function Logos() {
               Clients & industries
             </p>
 
-            <h2 className="t-xl mt-8">
+            <h2 className="t-heading mt-8">
               <Split text={LOGOS_TITLE.replace(/\.$/, "")} dot />
             </h2>
           </div>
@@ -135,15 +135,12 @@ export default function Logos() {
           <div className="flex gap-12 lg:justify-end" data-reveal>
             {[industries, countries].filter(Boolean).map((s) => (
               <div key={s!.label}>
-                <p
-                  className="text-[clamp(48px,5vw,84px)] font-medium leading-none tracking-[-0.05em]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
+                <p className="t-h3" style={{ fontFamily: "var(--font-display)" }}>
                   {s!.value}
                   <span className="text-lemon">{s!.suffix}</span>
                 </p>
 
-                <p className="mt-2 text-sm text-glacier-3">
+                <p className="t-body mt-2 text-glacier-3">
                   {s!.label}
                   <Verify on={s!.verify} />
                 </p>
@@ -172,14 +169,14 @@ export default function Logos() {
             <Verify on={INDUSTRIES_VERIFY} />
           </p>
 
-          <p className="hidden text-sm text-glacier-3 md:block">
+          <p className="t-body hidden text-glacier-3 md:block">
             Drag to explore · hover to pause
           </p>
         </div>
 
         <div
-          className="mt-10 space-y-3 text-[clamp(44px,7vw,116px)] font-medium leading-[1.05] tracking-[-0.05em]"
-          style={{ fontFamily: "var(--font-display)" }}
+          className="mt-10 space-y-3 font-medium leading-[1.05] tracking-[-0.05em]"
+          style={{ fontFamily: "var(--font-display)", fontSize: "var(--type-heading-size)" }}
         >
           <div className="tb-ind-row">
             <AutoCarousel

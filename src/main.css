@@ -1,0 +1,62 @@
+:root {
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --type-heading-size: clamp(34px, 9.1vw, 44px);
+  --type-h3-size: clamp(24px, 6.3vw, 28px);
+  --type-h4-size: clamp(19px, 5.1vw, 22px);
+  --type-body-size: clamp(15px, 4vw, 16px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --type-heading-size: clamp(48px, 6.25vw, 64px);
+    --type-h3-size: clamp(28px, 3.52vw, 34px);
+    --type-h4-size: clamp(20px, 2.35vw, 24px);
+    --type-body-size: clamp(16px, 1.3vw, 17px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --type-heading-size: clamp(74px, calc(5vw + 10px), 98px);
+    --type-h3-size: clamp(32px, 2.2vw, 42px);
+    --type-h4-size: clamp(22px, 1.45vw, 28px);
+    --type-body-size: clamp(16px, 1.125vw, 18px);
+  }
+}
+
+.t-heading,
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-heading-size);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.t-h3,
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--type-h3-size);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.t-h4,
+h4 {
+  font-family: var(--font-display);
+  font-size: var(--type-h4-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}

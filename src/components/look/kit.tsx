@@ -8,7 +8,7 @@ import { TESTIMONIALS } from "../../data/shared/testimonials";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-import { DISPLAY, G } from "./style";
+import { G } from "./style";
 
 // Shared pieces for the new-style service page samples
 
@@ -30,7 +30,7 @@ export function Hot({ children, dark }: { children: ReactNode; dark?: boolean })
 /** Headline with one word lit */
 export function Big({ pre, hot, post, className = "", dark }: { pre: string; hot: string; post?: string; className?: string; dark?: boolean }) {
     return (
-        <h2 className={`text-[clamp(42px,6.2vw,112px)] ${className}`} style={DISPLAY}>
+        <h2 className={`t-heading ${className}`}>
             {pre} <Hot dark={dark}>{hot}</Hot>
             {post && <> {post}</>}
             <span className="text-lemon-deep">.</span>
@@ -49,7 +49,7 @@ export function Doors({ className = "" }: { className?: string }) {
     return (
         <div className={`flex flex-col gap-3 ${className}`}>
             <div className="hx-card rounded-[22px] bg-lemon p-[clamp(18px,1.8vw,28px)] text-navy shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">
-                <p className="text-[clamp(17px,1.35vw,22px)] font-medium leading-snug">Got a brief? Tell us what you're building. We'll take it from there.</p>
+                <p className="t-body">Got a brief? Tell us what you're building. We'll take it from there.</p>
                 <a href="#contact" className="group mt-5 flex items-center justify-between rounded-full bg-navy py-2 pl-6 pr-2 text-[15px] font-semibold text-off transition-colors hover:bg-ink">Start a project<span className="grid h-10 w-10 place-items-center rounded-full bg-lemon text-navy transition-transform duration-500 group-hover:rotate-45"><Arrow size={16} /></span></a>
             </div>
             <a href="/careers" className="hx-card group flex items-center justify-between gap-4 rounded-[22px] bg-ink p-[clamp(18px,1.8vw,26px)] text-off shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">
@@ -70,7 +70,7 @@ export function Founder({ topic }: { topic: string }) {
                 <div className="flex flex-col items-start justify-between gap-6 rounded-[32px] bg-lemon p-5 pr-6 text-navy lg:flex-row lg:items-center lg:rounded-full" data-reveal>
                     <div className="flex items-center gap-4">
                         <span className="flex shrink-0 -space-x-4">{[a, b].map((m) => <img key={m.name} src={m.photo} alt={m.name} className="h-16 w-16 rounded-full object-cover ring-4 ring-white" />)}</span>
-                        <p className="text-[clamp(17px,1.4vw,22px)] leading-snug">Hey 👋 we are <b>{a.name}</b> and <b>{b.name}</b>, founders of ZEBAQ.<br /><span className="text-navy/70">Let's talk about {topic}. You will hear back from one of us.</span></p>
+                        <p className="t-body">Hey 👋 we are <b>{a.name}</b> and <b>{b.name}</b>, founders of ZEBAQ.<br /><span className="text-navy/70">Let's talk about {topic}. You will hear back from one of us.</span></p>
                     </div>
                     <div className="flex flex-wrap gap-2"><Pill>Talk to {first(a.name)}</Pill><Pill tone="white">Talk to {first(b.name)}</Pill></div>
                 </div>
@@ -119,8 +119,8 @@ export function Closing({ pre, hot, post = "", sub, primary = "Start a project" 
                     <img src={G("rocket")} alt="" aria-hidden="true" className="cl-rocket absolute right-[8%] top-[14%] w-[clamp(70px,9vw,150px)]" />
                     <img src={G("red-heart")} alt="" aria-hidden="true" className="svc-bob absolute bottom-[16%] left-[7%] w-[clamp(56px,6vw,100px)] -rotate-12" style={{ animationDelay: "-2s" }} />
                     <Tag dark>Ready?</Tag>
-                    <h2 className="relative mx-auto mt-6 max-w-[15ch] text-[clamp(44px,6.6vw,120px)]" style={DISPLAY}>{pre} <span className="text-lemon">{hot}</span>{post}</h2>
-                    <p className="relative mx-auto mt-6 max-w-md text-lg text-glacier-2">{sub}</p>
+                    <h2 className="t-heading relative mx-auto mt-6 max-w-[15ch]">{pre} <span className="text-lemon">{hot}</span>{post}</h2>
+                    <p className="t-body relative mx-auto mt-6 max-w-md text-glacier-2">{sub}</p>
                     <div className="relative mt-9 flex flex-wrap justify-center gap-3"><Pill tone="lemon">{primary}</Pill><Pill href="/careers" tone="white">Join the team</Pill></div>
                 </div>
             </div>

@@ -93,8 +93,8 @@ function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
                 {/* Text + arrow */}
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-[clamp(22px,2.2vw,34px)]">
                     <div className="min-w-0">
-                        <h3 className="text-[clamp(28px,2.6vw,42px)] tracking-[-0.045em]">{c.title}</h3>
-                        <p className={`mt-3 max-w-[34ch] text-[15px] leading-[1.6] ${dark ? "text-off/70" : "text-navy-2"}`}>
+                        <h3 className="t-h3">{c.title}</h3>
+                        <p className={`t-body mt-3 max-w-[34ch] ${dark ? "text-off/70" : "text-navy-2"}`}>
                             {c.text}
                         </p>
                     </div>
@@ -348,7 +348,7 @@ export default function FeaturedProjects() {
                         {FEATURED.label}
                     </p>
 
-                    <h2 className="t-xl mt-6">
+                    <h2 className="t-heading mt-6">
                         <Split text={FEATURED.heading} dot />
                     </h2>
                 </div>

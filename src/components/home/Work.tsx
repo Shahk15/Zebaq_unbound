@@ -54,8 +54,8 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
 
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-[clamp(22px,2.2vw,34px)]">
           <div className="min-w-0">
-            <h3 className="text-[clamp(26px,2.4vw,40px)] leading-[1.1] tracking-[-0.03em]">{c.title}</h3>
-            <p className={`mt-3 max-w-[34ch] text-[15px] leading-[1.6] ${dark ? "text-off/70" : "text-navy-2"}`}>{c.text}</p>
+            <h3 className="t-h3">{c.title}</h3>
+            <p className={`t-body mt-3 max-w-[34ch] ${dark ? "text-off/70" : "text-navy-2"}`}>{c.text}</p>
           </div>
           <span
             className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border transition-colors duration-300 group-hover:border-lemon group-hover:bg-lemon group-hover:text-navy ${dark ? "border-off/40 text-off" : "border-navy/25 text-navy"
@@ -174,11 +174,11 @@ export default function Work() {
       <div className="wrap flex flex-col justify-between gap-8 pb-6 pt-[clamp(90px,12vw,150px)] md:flex-row md:items-end">
         <div>
           <p className="eyebrow" data-reveal>Featured work & results</p>
-          <h2 className="t-xl mt-8">
+          <h2 className="t-heading mt-8">
             <Split text="See what we’ve built for businesses like yours" dot />
           </h2>
         </div>
-        <p className="max-w-xs text-lg leading-relaxed text-navy-2" data-reveal>
+        <p className="t-body max-w-xs text-navy-2" data-reveal>
           The challenge, what we changed, and the outcome we can verify.
         </p>
       </div>

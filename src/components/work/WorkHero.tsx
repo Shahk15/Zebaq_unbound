@@ -101,12 +101,12 @@ export default function WorkHero() {
             <div className="wh-copy wrap relative z-10 grid gap-10 pt-[clamp(96px,13svh,150px)] lg:grid-cols-[1.35fr_1fr] lg:items-end">
                 <div>
                     <p className="eyebrow wh-eyebrow mb-[clamp(14px,2.6svh,32px)]">{PAGE_COPY.eyebrow}</p>
-                    <h1 className="wh-title text-[clamp(46px,min(8vw,14.5svh),140px)] font-light leading-[0.94] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+                    <h1 className="t-heading wh-title">
                         <Split text={PAGE_COPY.titleLine1} />
                         <br />
                         <Split text={PAGE_COPY.titleLine2} dot />
                     </h1>
-                    <p className="wh-sub mt-[clamp(14px,2.4svh,32px)] max-w-[460px] text-[clamp(15px,1.1vw,18px)] leading-[1.7] text-navy-2">{PAGE_COPY.sub}</p>
+                    <p className="t-body wh-sub mt-[clamp(14px,2.4svh,32px)] max-w-[460px] text-navy-2">{PAGE_COPY.sub}</p>
                 </div>
 
                 <div className="flex flex-col gap-[clamp(18px,3svh,32px)] lg:items-end lg:text-right">

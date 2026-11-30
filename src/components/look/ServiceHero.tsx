@@ -25,8 +25,8 @@ const PROP_SPOTS: [string, string, string, number][] = [["88%", "-10%", "clamp(7
 function WebCards() {
     return [
         <div key="code" className="rounded-2xl bg-ink p-4 font-mono text-[11px] leading-relaxed text-glacier-2 shadow-xl"><p><span className="text-lemon">&lt;Hero</span></p><p className="pl-3">title=<span className="text-[#9fe2a4]">"Made for you"</span></p><p className="pl-3">cta=<span className="text-[#9fe2a4]">"Shop now"</span></p><p><span className="text-lemon">/&gt;</span></p></div>,
-        <div key="brand" className={CARD}><p className="text-[11px] font-semibold text-navy-2">Brand colours</p><div className="mt-2 flex gap-1.5">{["#0a1f44", "#f5ea3b", "#cfe1ee", "#f7f6f1"].map((c) => <span key={c} className="h-8 flex-1 rounded-md ring-1 ring-navy/10" style={{ background: c }} />)}</div><p className="mt-3 text-[22px] leading-none" style={DISPLAY}>Aa</p></div>,
-        <div key="paid" className={CARD}><p className="flex items-center gap-2 text-[12px] font-semibold"><Logo slug="stripe" size={16} />Order received</p><p className="mt-2 text-[24px] leading-none" style={DISPLAY}>Paid</p><p className="mt-1 text-[11px] text-navy-2">Confirmation sent to customer</p></div>,
+        <div key="brand" className={CARD}><p className="text-[11px] font-semibold text-navy-2">Brand colours</p><div className="mt-2 flex gap-1.5">{["#0a1f44", "#f5ea3b", "#cfe1ee", "#f7f6f1"].map((c) => <span key={c} className="h-8 flex-1 rounded-md ring-1 ring-navy/10" style={{ background: c }} />)}</div><p className="mt-3" style={DISPLAY}>Aa</p></div>,
+        <div key="paid" className={CARD}><p className="flex items-center gap-2 text-[12px] font-semibold"><Logo slug="stripe" size={16} />Order received</p><p className="mt-2" style={DISPLAY}>Paid</p><p className="mt-1 text-[11px] text-navy-2">Confirmation sent to customer</p></div>,
     ];
 }
 
@@ -98,9 +98,9 @@ export default function ServiceHero({ look, hero }: { look: ServiceLook; hero: S
     return (
         <section ref={root} data-hero className="relative h-[100svh] min-h-[680px] overflow-hidden bg-[linear-gradient(180deg,#f4f3ef,#e8e7e2)] text-navy max-md:h-auto max-md:min-h-0 max-md:pb-6">
             <div className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(10,31,68,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(10,31,68,.06)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(70%_70%_at_50%_40%,#000,transparent)]" />
-            <h1 className="wh-title relative z-[1] px-4 pt-[clamp(100px,13svh,140px)] text-center" style={DISPLAY}>
-                <span className="block overflow-hidden"><span className="wh-line block text-[clamp(22px,3.8vw,64px)] font-semibold tracking-[-0.03em]">{h.small}</span></span>
-                <span className="block overflow-hidden pb-[0.05em]"><span className="wh-line block whitespace-nowrap" style={{ fontSize: `clamp(34px, min(12.6vw, 19svh, ${(112 / h.big.length).toFixed(2)}vw), 240px)` }}>{pre}<Hot>{h.hot}</Hot>{post.replace(/\.$/, "")}<span className="text-lemon-deep">.</span></span></span>
+            <h1 className="t-heading wh-title relative z-[1] px-4 pt-[clamp(100px,13svh,140px)] text-center">
+                    <span className="block overflow-hidden"><span className="wh-line block">{h.small}</span></span>
+                    <span className="block overflow-hidden pb-[0.05em]"><span className="wh-line block whitespace-nowrap">{pre}<Hot>{h.hot}</Hot>{post.replace(/\.$/, "")}<span className="text-lemon-deep">.</span></span></span>
             </h1>
 
             <div ref={stage} className="relative z-[2] mx-auto mt-[clamp(14px,2.4svh,30px)] w-[min(980px,56vw,calc((100svh-380px)*1.55))] max-md:mt-6 max-md:w-[92vw]">
@@ -113,7 +113,7 @@ export default function ServiceHero({ look, hero }: { look: ServiceLook; hero: S
             </div>
 
             <div className="absolute bottom-[clamp(20px,4svh,44px)] left-[clamp(16px,3.2vw,64px)] z-[6] max-w-[min(320px,19vw)] max-md:static max-md:mx-4 max-md:mt-10 max-md:max-w-none">
-                <p className="wh-fade text-[clamp(15px,1.1vw,18px)] leading-relaxed text-navy-2">{hero.text}</p>
+                <p className="t-body wh-fade text-navy-2">{hero.text}</p>
             </div>
             <Doors className="absolute bottom-[clamp(20px,4svh,44px)] right-[clamp(16px,3.2vw,64px)] z-[6] w-[min(380px,26vw)] max-md:static max-md:m-4 max-md:mt-6 max-md:w-auto" />
         </section>

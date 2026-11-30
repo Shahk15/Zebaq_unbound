@@ -67,8 +67,6 @@ export default function LeadForm() {
   };
 
   const reset = () => { setStage("quiz"); setStep(0); setAnswers([]); };
-  const H = "text-[clamp(26px,2.6vw,38px)] leading-[1.05] tracking-[-0.04em]";
-
   return (
     <div className="relative rounded-[32px] bg-off p-7 text-navy shadow-[0_60px_120px_-40px_rgba(0,0,0,.6)] md:p-10">
       <div className="flex items-center justify-between text-sm text-navy-2">
@@ -81,7 +79,7 @@ export default function LeadForm() {
 
       {stage === "quiz" && (
         <div key={step} className="mt-8 animate-[fadein_.5s_ease]">
-          <h3 className={H}>{DIAGNOSTIC[step].q}</h3>
+          <h3 className="t-h3">{DIAGNOSTIC[step].q}</h3>
           <div className="mt-8 grid gap-2.5">
             {DIAGNOSTIC[step].options.map((o, i) => (
               <button key={o} onClick={() => choose(o)} className={`group flex items-center gap-5 rounded-2xl px-5 py-4 text-left text-[17px] font-medium transition-all duration-300 hover:bg-lemon ${answers[step] === o ? "bg-lemon" : "bg-glacier"}`}>
@@ -97,8 +95,8 @@ export default function LeadForm() {
 
       {stage === "insight" && (
         <div className="mt-8 animate-[fadein_.5s_ease]">
-          <h3 className={H}>{insight.title}</h3>
-          <p className="mt-4 text-lg leading-relaxed text-navy-2">{insight.body}</p>
+          <h3 className="t-h3">{insight.title}</h3>
+          <p className="t-body mt-4 text-navy-2">{insight.body}</p>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-navy-2">Where we'd look first</p>
           <ul className="mt-3 divide-y divide-navy/10 border-y border-navy/10">
             {recommended.map((s) => <li key={s.n} className="flex items-center justify-between py-3.5 text-lg">{s.short}<span className="text-sm text-navy-2">{s.n}</span></li>)}
@@ -112,7 +110,7 @@ export default function LeadForm() {
 
       {stage === "contact" && (
         <form onSubmit={submit} className="mt-8 animate-[fadein_.5s_ease]">
-          <h3 className={H}>Where should we reach you?</h3>
+          <h3 className="t-h3">Where should we reach you?</h3>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <Field name="name" label="Your name" required autoComplete="name" />
             <Field name="email" label="Work email" type="email" required autoComplete="email" />
@@ -120,17 +118,17 @@ export default function LeadForm() {
             <Field name="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
           </div>
           <input type="text" name="company_url_hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-          {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
+          {error && <p className="t-body mt-4 text-red-700">{error}</p>}
           <button disabled={sending} className="pill pill-navy mt-7 w-full justify-between disabled:opacity-60">
             {sending ? "Sending…" : "Book a Strategy Call"} <span className="pill-ic"><Arrow size={16} /></span>
           </button>
-          <p className="mt-4 text-center text-sm text-navy-2">No spam. No pressure. Reply within one business day.</p>
+          <p className="t-body mt-4 text-center text-navy-2">No spam. No pressure. Reply within one business day.</p>
         </form>
       )}
 
       {stage === "done" && (
         <div className="mt-8 animate-[fadein_.5s_ease]">
-          <h3 className={H}>Thank you. Here's what happens next.</h3>
+          <h3 className="t-h3">Thank you. Here's what happens next.</h3>
           <ol className="mt-7 space-y-4">
             {["A strategist reviews your answers and current website.", "Within one business day you get a short note on priority gaps.", "If it's useful, we book a 30-minute call. If not, you keep the insight."].map((t, i) => (
               <li key={t} className="flex gap-4 text-lg"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lemon text-sm font-bold">{i + 1}</span>{t}</li>

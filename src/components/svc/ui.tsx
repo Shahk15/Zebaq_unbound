@@ -19,11 +19,11 @@ export function Heading({ eyebrow, title, text, dark, action }: { eyebrow: strin
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
                 <p className={`eyebrow ${dark ? "text-glacier-3" : "text-navy-2"}`} data-reveal>{eyebrow}</p>
-                <h2 className="t-l mt-6 max-w-[16ch]"><Split text={title} dot /></h2>
+                <h2 className="t-heading mt-6 max-w-[16ch]"><Split text={title} dot /></h2>
             </div>
             {(text || action) && (
                 <div className="max-w-md shrink-0 space-y-6">
-                    {text && <p className={`text-lg leading-relaxed ${dark ? "text-glacier-2" : "text-navy-2"}`} data-reveal>{text}</p>}
+                    {text && <p className={`t-body ${dark ? "text-glacier-2" : "text-navy-2"}`} data-reveal>{text}</p>}
                     {action && <div data-reveal>{action}</div>}
                 </div>
             )}
@@ -132,5 +132,5 @@ export function Photo({ name, className = "", alt = "" }: { name: string; classN
 }
 
 export function Note({ children, dark, className = "" }: { children: ReactNode; dark?: boolean; className?: string }) {
-    return <p className={`text-[13px] leading-snug ${dark ? "text-glacier-3" : "text-navy-2"} ${className}`}>{children}</p>;
+    return <p className={`t-body ${dark ? "text-glacier-3" : "text-navy-2"} ${className}`}>{children}</p>;
 }

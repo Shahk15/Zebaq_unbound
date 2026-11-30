@@ -78,8 +78,8 @@ export default function AboutHero({ data }: { data: AboutHeroContent }) {
                     <p className="eyebrow ah-eyebrow mb-8 text-navy-2">{data.eyebrow}</p>
 
                     <h1
-                        className="ah-title text-[clamp(44px,8vw,150px)] font-normal leading-[1] tracking-[-0.05em]"
-                        style={{ fontFamily: "var(--font-display)" }}
+                        className="t-heading ah-title"
+
                     >
                         <Split text={data.line1} />
                         <br />
@@ -89,7 +89,7 @@ export default function AboutHero({ data }: { data: AboutHeroContent }) {
 
                 {/* Sub text on the left, buttons on the right (same arrangement as the Services hero) */}
                 <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                    <p className="ah-sub max-w-[460px] text-[clamp(14px,1.1vw,17px)] leading-[1.7] text-navy-2">{data.text}</p>
+                    <p className="t-body ah-sub max-w-[460px] text-navy-2">{data.text}</p>
 
                     <div className="ah-cta flex flex-wrap gap-3">
                         {/* primary: ink pill, lemon icon. On hover the pill turns lemon and the icon flips to ink */}
