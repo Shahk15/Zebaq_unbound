@@ -26,7 +26,7 @@ type Row = {
     cta?: boolean;
 };
 
-// Ten services, then one closing call-to-action row
+// Every service, then one closing call-to-action row
 const ROWS: Row[] = [
     ...SERVICE_CARDS.map((s) => ({
         key: s.slug,

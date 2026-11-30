@@ -217,3 +217,14 @@
 .has-cursor .book-dialog, .has-cursor .book-dialog input { cursor: auto; }
 .has-cursor .book-dialog a, .has-cursor .book-dialog button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .book-dialog[open] { animation: none; } }
+
+/* 404: the marble trembles now and then until it is mended */
+@keyframes nf-crumble { 0%, 92%, 100% { transform: none; } 94% { transform: translate(-3px, 1px) rotate(-.4deg); } 96% { transform: translate(3px, -1px) rotate(.4deg); } 98% { transform: translate(-1px, 1px); } }
+.nf-crumble { animation: nf-crumble 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nf-crumble { animation: none; } }
+
+/* sample page: reviews roll upward, pause on hover */
+@keyframes sw-up { to { transform: translateY(-50%); } }
+.sw-reviews { animation: sw-up 28s linear infinite; }
+.sw-reviews:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .sw-reviews { animation: none; } }

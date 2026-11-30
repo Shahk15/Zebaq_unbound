@@ -20,7 +20,7 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
         ],
         addons: [{ label: "Second language", price: 250 }, { label: "Local SEO and maps", price: 200 }, { label: "Review programme", price: 180 }],
     },
-    "b2b-prospecting-outreach": {
+    "lead-acquisition-system": {
         per: "month",
         tiers: [
             { name: "Starter", for: "Prove the audience", base: 500, includes: ["Decision-maker research", "One channel", "Monthly report"] },
@@ -137,5 +137,18 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
             { id: "channels", label: "Channels handled", min: 1, max: 10, step: 1, def: 3, unit: "channels", rate: 90 },
         ],
         addons: [{ label: "Weekends", price: 350 }, { label: "Phone answering", price: 450 }, { label: "Second language", price: 300 }],
+    },
+    "micro-saas-development": {
+        per: "month",
+        tiers: [
+            { name: "Starter", for: "One location getting organised", base: 79, includes: ["Core modules for your industry", "Setup and training", "Email support"] },
+            { name: "Growth", for: "A busy business that wants it all", base: 179, includes: ["Everything in Starter", "Reminders and payments", "Priority support"] },
+            { name: "Multi-site", for: "Several locations or teams", base: 349, includes: ["Everything in Growth", "Multiple locations", "Custom reports"] },
+        ],
+        controls: [
+            { id: "users", label: "Staff accounts", min: 1, max: 50, step: 1, def: 3, unit: "users", rate: 8 },
+            { id: "sites", label: "Locations", min: 1, max: 10, step: 1, def: 1, unit: "locations", rate: 60 },
+        ],
+        addons: [{ label: "Your own domain and branding", price: 30 }, { label: "WhatsApp messaging", price: 40 }, { label: "Data import from your old system", price: 150 }],
     },
 };

@@ -142,7 +142,7 @@ export function Proof({ data }: { data: ServicePageContent["proof"] }) {
                 <Heading eyebrow="Real projects" title={data.title} action={<Cta href="/work" tone="navy">See all our work</Cta>} />
                 <div className="mt-[clamp(36px,4.5vw,72px)] grid gap-5 md:grid-cols-3" data-cascade>
                     {items.map((w) => (
-                        <div key={w.slug}><a href="/work" data-cursor="View" className="group block h-full rounded-[28px] p-5 transition-transform duration-500 hover:-translate-y-2" style={{ backgroundColor: w.surface }}>
+                        <div key={w.slug}><a href={w.href} data-transition-title={w.title} data-cursor="View" className="group block h-full rounded-[28px] p-5 transition-transform duration-500 hover:-translate-y-2" style={{ backgroundColor: w.surface }}>
                             <span className="block overflow-hidden rounded-[16px] bg-white shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">
                                 <span className="flex gap-1.5 px-3 py-2"><i className="h-2 w-2 rounded-full bg-navy/15" /><i className="h-2 w-2 rounded-full bg-navy/15" /><i className="h-2 w-2 rounded-full bg-navy/15" /></span>
                                 <img src={w.image} alt={`${w.title} website`} loading="lazy" className="aspect-[2.09] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -214,7 +214,7 @@ export function NextServices({ slug }: { slug: string }) {
             <div className="wrap">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <p className="eyebrow text-navy-2">Works well with</p>
-                    <a href="/services" className="text-sm font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4">All ten services</a>
+                    <a href="/services" className="text-sm font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4">All services</a>
                 </div>
                 <div className="mt-7 grid gap-4 md:grid-cols-3">
                     {next.map((s) => (

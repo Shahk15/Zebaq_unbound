@@ -16,6 +16,7 @@ const TITLES: Record<string, string> = {
     "/team": "Our Team",
     "/blog": "Blog",
     "/blogs": "Blogs",
+    "/blog-writer": "Write",
     "/case-studies": "Case Studies",
     "/refund-policy": "Refund Policy",
     "/terms-and-conditions": "Terms & Conditions",
@@ -108,11 +109,19 @@ export default function PageTransition() {
             window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
         };
 
+        // The new page may start its intro. From here on nothing waits for the curtain any more,
+        // so a page that arrives a moment later (slow connection) starts by itself.
+        const ready = () => {
+            if (!document.documentElement.dataset.pt) return;
+            delete document.documentElement.dataset.pt;
+            window.dispatchEvent(new Event("page:ready"));
+        };
+
         // Shared tail: name leaves upward, curtain lifts and the new page is revealed
         const lift = (tl: gsap.core.Timeline, chars: NodeListOf<HTMLElement>) => {
             tl.to(chars, { yPercent: -115, duration: 0.5, ease: "power3.in", stagger: 0.02 }, "+=0.25")
                 .to(panel, { y: () => off(), duration: 0.95, ease: "power4.inOut" }, "-=0.2")
-                .add(() => window.dispatchEvent(new Event("page:ready")), "-=0.55");
+                .add(ready, "-=0.55");
         };
 
         // Curtain for a link click
@@ -156,7 +165,22 @@ export default function PageTransition() {
             root.style.visibility = "visible";
             root.style.pointerEvents = "auto";
 
+            // Opened in a background tab: no curtain to play to an empty room
+            if (document.hidden) {
+                ready();
+                finish();
+                return;
+            }
             const tl = gsap.timeline({ onComplete: finish });
+            // Direct visits should feel quick
+            tl.timeScale(1.9);
+            // Whatever happens (slow computer, blocked animation), the page shows
+            window.setTimeout(() => {
+                if (!busy.current) return;
+                tl.kill();
+                ready();
+                finish();
+            }, 2600);
             tl.to(chars, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.04 }, 0.15)
                 .add(() => {
                     // Layout may have shifted after fonts and images; settle it while covered

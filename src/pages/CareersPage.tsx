@@ -6,8 +6,10 @@ import Header from "../components/layout/Header";
 import DotWave from "../components/common/DotWave";
 import { Arrow, Split } from "../components/common/ui";
 import { useSiteMotion } from "../hooks/useSiteMotion";
-import { CAREERS_EMAIL, CAREERS_FAQ, CAREERS_HERO, CAREER_VALUES, OPEN_ROLES } from "../data/careers";
+import { CAREERS_FAQ, CAREERS_HERO, CAREER_VALUES, OPEN_ROLES } from "../data/careers";
 import { TEAM } from "../data/shared/team";
+import { ApplyDialog, FindYourFit, HiringSteps, OPEN_APPLICATION } from "../components/careers/CareersExtras";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,8 +17,10 @@ export default function CareersPage() {
     const root = useRef<HTMLDivElement>(null);
     const [openRole, setOpenRole] = useState(0);
     const [openFaq, setOpenFaq] = useState(0);
+    const [applyTo, setApplyTo] = useState<string | null>(null);
 
     useSiteMotion(root);
+    usePageMeta("Careers | ZEBAQ", "Join a curious team building useful work for companies around the world. See open roles at ZEBAQ.");
 
     useEffect(() => {
         const prev = document.body.style.backgroundColor;
@@ -80,7 +84,7 @@ export default function CareersPage() {
     );
 
     return (
-        <div ref={root} className="bg-off">
+        <div ref={root} className="deep-split bg-off">
             <Header />
             <main>
                 <section
@@ -174,6 +178,8 @@ export default function CareersPage() {
                     </div>
                 </section>
 
+                <FindYourFit onApply={setApplyTo} />
+
                 <section id="open-roles" className="relative z-10 overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-ink text-off">
                     <div className="wrap section">
                         <p className="eyebrow text-glacier-3" data-reveal>Open roles</p>
@@ -221,10 +227,10 @@ export default function CareersPage() {
                                                             </div>
                                                         )}
                                                     </div>
-                                                    <a href={CAREERS_EMAIL} className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-lemon py-3 pl-5 pr-3 text-sm font-medium text-navy">
+                                                    <button type="button" onClick={() => setApplyTo(role.title)} className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-lemon py-3 pl-5 pr-3 text-sm font-medium text-navy">
                                                         Apply now
                                                         <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-off transition-transform duration-500 group-hover:rotate-45"><Arrow size={15} /></span>
-                                                    </a>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -234,6 +240,7 @@ export default function CareersPage() {
                         </div>
                     </div>
                 </section>
+                <HiringSteps />
 
                 <section className="relative z-10 overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-off text-navy">
                     <div className="wrap section grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
@@ -268,13 +275,14 @@ export default function CareersPage() {
                             <p className="eyebrow text-navy-2" data-reveal>Don&apos;t see your role?</p>
                             <h2 className="t-xl mt-8 max-w-[12ch]"><Split text="Send us your story" dot /></h2>
                         </div>
-                        <a href={CAREERS_EMAIL} className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-ink py-2 pl-6 pr-2 text-sm font-medium text-off transition-colors duration-300 hover:bg-lemon hover:text-navy">
-                            Apply by email
+                        <button type="button" onClick={() => setApplyTo(OPEN_APPLICATION)} className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-ink py-2 pl-6 pr-2 text-sm font-medium text-off transition-colors duration-300 hover:bg-lemon hover:text-navy">
+                            Introduce yourself
                             <span className="grid h-10 w-10 place-items-center rounded-full bg-lemon text-navy transition-transform duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-off"><Arrow size={16} /></span>
-                        </a>
+                        </button>
                     </div>
                 </section>
             </main>
+            <ApplyDialog role={applyTo} onClose={() => setApplyTo(null)} />
         </div>
     );
 }

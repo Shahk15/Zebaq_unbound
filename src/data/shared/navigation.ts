@@ -52,18 +52,18 @@ export const NAV: NavItem[] = [
         children: [
             { label: "Company", description: "Learn more about who we are.", href: "/about", icon: "company" },
             { label: "Our Team", description: "Meet the people behind Zebaq.", href: "/team", icon: "team" },
-            { label: "Careers", description: "Join us and grow with us.", href: "/career", icon: "careers" },
+            { label: "Careers", description: "Join us and grow with us.", href: "/careers", icon: "careers" },
         ],
     },
     {
         key: "resources",
         label: "Resources",
-        href: "/insights",
+        href: "/blog",
         icon: "blog",
         kind: "links",
         children: [
-            { label: "Blogs", description: "Ideas and playbooks on growth, AI and web.", href: "/insights", icon: "blog" },
-            { label: "Case Studies", description: "Real projects and the results they drove.", href: "/work", icon: "case" },
+            { label: "Blogs", description: "Ideas and playbooks on growth, AI and web.", href: "/blog", icon: "blog" },
+            { label: "Case Studies", description: "Find a business like yours, and what we built.", href: "/case-studies", icon: "case" },
         ],
     },
 ];
@@ -81,7 +81,7 @@ export const SOCIALS = [
 // One icon per service (matched by slug)
 const SERVICE_ICONS: Record<string, IconName> = {
     "ai-search-visibility": "search",
-    "b2b-prospecting-outreach": "send",
+    "lead-acquisition-system": "send",
     "web-development": "code",
     "performance-marketing": "trend",
     "social-media-marketing": "share",
@@ -90,6 +90,7 @@ const SERVICE_ICONS: Record<string, IconName> = {
     "dedicated-talent": "team",
     "conversion-optimization": "funnel",
     "managed-operations": "headset",
+    "micro-saas-development": "code",
 };
 
 export type ServiceLink = {

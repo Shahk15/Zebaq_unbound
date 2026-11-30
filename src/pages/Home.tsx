@@ -84,7 +84,7 @@ export default function Home({ play }: HomeProps) {
 
         const serviceCopy: Record<string, Partial<(typeof SERVICES)[number]>> = {
             "ai-search-visibility": { short: "AI Search Visibility", name: "AI Search Visibility (SEO, AEO & GEO)", outcome: "Improve the pages, business information and product content customers find on Google and AI search." },
-            "b2b-prospecting-outreach": { short: "B2B Lead Generation", name: "B2B Lead Generation", outcome: "Research decision-makers, run LinkedIn and email outreach and hand qualified conversations to sales." },
+            "lead-acquisition-system": { short: "Lead Acquisition System", name: "Lead Acquisition System", outcome: "Research decision-makers, run LinkedIn and email outreach and hand qualified conversations to sales." },
             "social-media-marketing": { short: "Social Media Management", name: "Social Media Management", outcome: "Plan content, publish posts and reels, manage community interactions and report on what drives action." },
             "automation-ai-agents": { short: "AI Automation & Agents", name: "AI Automation & Agents", outcome: "Qualify enquiries, route leads and automate routine follow-up across your CRM, web chat and supported messaging channels." },
             "web-development": { short: "Web Development", name: "Web Development", outcome: "Build service websites, ecommerce stores and landing pages around the next action you want visitors to take." },
@@ -98,7 +98,7 @@ export default function Home({ play }: HomeProps) {
         Object.entries(serviceCopy).forEach(([slug, copy]) => Object.assign(bySlug.get(slug)!, copy));
         const order = [
             "ai-search-visibility",
-            "b2b-prospecting-outreach",
+            "lead-acquisition-system",
             "social-media-marketing",
             "automation-ai-agents",
             "web-development",
@@ -107,8 +107,9 @@ export default function Home({ play }: HomeProps) {
             "dedicated-talent",
             "conversion-optimization",
             "managed-operations",
+            "micro-saas-development",
         ];
-        const reordered = order.map((slug) => bySlug.get(slug)!);
+        const reordered = [...order.map((slug) => bySlug.get(slug)!).filter(Boolean), ...SERVICES.filter((item) => !order.includes(item.slug))];
         reordered.forEach((item, index) => { item.n = String(index + 1).padStart(2, "0"); });
         SERVICES.splice(0, SERVICES.length, ...reordered);
 
