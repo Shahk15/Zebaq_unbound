@@ -22,6 +22,11 @@ function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => vo
   const hasFile = Boolean(v.src);
   const playable = hasFile || Boolean(v.youtube && youtubeId(v.youtube));
 
+  // Card picture: custom poster, then YouTube thumbnail, then fallback image
+  const ytId = !hasFile && v.youtube ? youtubeId(v.youtube) : "";
+  const fallback = FALLBACK[i % FALLBACK.length];
+  const thumb = ytId ? `https://i.ytimg.com/vi/${ytId}/oar2.jpg` : fallback;
+
   // Hover preview: only with a mouse, and only for video files
   const startPreview = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -45,10 +50,17 @@ function VideoCard({ v, i, onOpen }: { v: VideoItem; i: number; onOpen: () => vo
       className={`group relative aspect-[4/5] w-[min(78vw,380px)] overflow-hidden rounded-[28px] bg-navy text-left ${i % 2 ? "mt-10" : ""}`}
     >
       <img
-        src={v.poster || FALLBACK[i % FALLBACK.length]}
+        src={v.poster || thumb}
         alt=""
         draggable={false}
         loading="lazy"
+        onLoad={(e) => {
+          // YouTube sends a tiny 120px placeholder when a thumbnail is missing
+          const el = e.currentTarget;
+          if (ytId && el.src.includes("oar2") && el.naturalWidth <= 120) {
+            el.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+          }
+        }}
         className="absolute inset-0 h-full w-full scale-105 object-cover opacity-60 grayscale transition duration-[1.2s] group-hover:scale-100 group-hover:opacity-85 group-hover:grayscale-0"
       />
 
@@ -107,7 +119,7 @@ export default function Videos() {
           </div>
           <div className="max-w-sm" data-reveal>
             <p className="t-body text-glacier-3">Real clients, unscripted. Captions on every clip.</p>
-            <p className="t-body mt-4 text-glacier-3">Drag the reel · hover a clip to preview it</p>
+            <p className="t-body mt-4 text-glacier-3">Drag the reel · click a clip to play it</p>
           </div>
         </div>
         <div className="mt-16" data-reveal>
@@ -124,6 +136,7 @@ export default function Videos() {
 function Lightbox({ v, onClose }: { v: VideoItem; onClose: () => void }) {
   const vid = useRef<HTMLVideoElement>(null);
   const yt = v.src ? "" : youtubeId(v.youtube ?? "");
+  const isShort = Boolean(v.youtube?.includes("/shorts/"));
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -159,7 +172,11 @@ function Lightbox({ v, onClose }: { v: VideoItem; onClose: () => void }) {
             title={v.caption}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
-            className="aspect-video w-full rounded-[24px]"
+            className={
+              isShort
+                ? "mx-auto block aspect-[9/16] h-[85vh] max-w-full rounded-[24px]"
+                : "aspect-video w-full rounded-[24px]"
+            }
           />
         )}
       </div>

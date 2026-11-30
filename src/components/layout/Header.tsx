@@ -122,7 +122,7 @@ export default function Header({ play = true }: HeaderProps) {
         : "";
 
   return (
-    <div ref={rootRef}>
+    <div id="top" ref={rootRef}>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-[70]">
         {/* relative: dropdown panels are positioned against this bar */}
         <div

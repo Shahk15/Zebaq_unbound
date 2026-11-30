@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Cursor, Loader, ScrollProgress, SectionIndex } from "./components/common/fx";
+import BackToTop from "./components/common/BackToTop";
 import SmoothScroll from "./components/layout/SmoothScroll";
 import Footer from "./components/layout/Footer";
 import PageTransition from "./components/common/PageTransition";
@@ -89,6 +90,7 @@ export default function App() {
       {showLoader && <Loader onReveal={reveal} onDone={done} />}
       <Cursor />
       <ScrollProgress />
+      <BackToTop />
       <PageTransition />
       <BookingDialog />
 

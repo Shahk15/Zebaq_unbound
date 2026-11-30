@@ -122,7 +122,8 @@ export default function WhiteLabel() {
                     )}
                     {w}
                   </span>
-                </span>{" "}
+                </span>
+                {isAgencyTitle && i === 0 ? <br /> : i < words.length - 1 ? " " : null}
               </Fragment>
             ))}
             </h2>
