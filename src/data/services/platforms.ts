@@ -3,7 +3,7 @@
 export const PLATFORM_NAMES: Record<string, { name: string; mono?: boolean }> = {
     instagram: { name: "Instagram" }, facebook: { name: "Facebook" }, tiktok: { name: "TikTok" }, youtube: { name: "YouTube" },
     linkedin: { name: "LinkedIn" }, pinterest: { name: "Pinterest" }, x: { name: "X" }, threads: { name: "Threads" },
-    whatsapp: { name: "WhatsApp" }, messenger: { name: "Messenger" }, meta: { name: "Meta Ads" }, googleads: { name: "Google Ads" },
+    whatsapp: { name: "WhatsApp" }, snapchat: { name: "Snapchat" }, reddit: { name: "Reddit" }, messenger: { name: "Messenger" }, meta: { name: "Meta Ads" }, googleads: { name: "Google Ads" },
     google: { name: "Google" }, googleanalytics: { name: "Google Analytics" }, googlemaps: { name: "Google Maps" }, googlemeet: { name: "Google Meet" },
     googlegemini: { name: "Gemini" }, openai: { name: "ChatGPT" }, perplexity: { name: "Perplexity" }, microsoftbing: { name: "Bing" },
     hubspot: { name: "HubSpot" }, salesforce: { name: "Salesforce" }, zapier: { name: "Zapier" }, make: { name: "Make" },
