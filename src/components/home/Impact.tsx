@@ -125,21 +125,21 @@ function ImpactMetric({
       />
 
       <div className="relative grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center gap-x-5 py-[clamp(18px,2.6vh,30px)] md:gap-x-7">
-        <p
+        <div
           className="flex items-baseline whitespace-nowrap text-[clamp(48px,5vw,84px)] font-bold leading-none tracking-[-0.01em] tabular-nums text-navy"
           style={{ fontFamily: "var(--font-display)" }}
         >
           <Odometer value={value} />
           <span className="ml-1 text-[0.8em] font-bold text-lemon-deep">{suffix}</span>
-        </p>
+        </div>
 
         {/* lemon vertical divider */}
         <div className="min-w-0 border-l-2 border-lemon-deep pl-5 md:pl-6">
-          <h3 className="text-[clamp(16px,1.45vw,22px)] font-semibold leading-[1.2] tracking-[-0.025em] text-navy">
+          <p className="text-[clamp(16px,1.45vw,22px)] font-semibold leading-[1.2] tracking-[-0.025em] text-navy">
             {label}
-          </h3>
+          </p>
 
-          <p className="mt-1.5 max-w-[34ch] text-[13px] leading-[1.6] text-navy-2">{text}</p>
+          <p className="t-body mt-1.5 max-w-[34ch] text-navy-2">{text}</p>
         </div>
       </div>
     </li>
@@ -410,14 +410,14 @@ export default function Impact() {
           </p>
 
           <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="t-xl">
+            <h2 className="t-heading">
               <Split text="Local insight" dot />
               <br />
               <Split text="Global reach" dot />
             </h2>
 
             <p
-              className="max-w-[310px] text-[15px] leading-[1.7] text-navy-2 md:pb-2"
+              className="t-body max-w-[310px] text-navy-2 md:pb-2"
               data-reveal
             >
               Verified businesses across international markets rely on us for digital experiences,

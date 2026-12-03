@@ -74,13 +74,13 @@ export default function BookingDialog() {
                     <div className="sticky top-0 z-10 flex items-start justify-between gap-6 bg-off px-[clamp(22px,3vw,40px)] pb-4 pt-[clamp(20px,2.4vw,32px)]">
                         <div>
                             <p className="eyebrow text-navy-2">Schedule a call or meeting</p>
-                            <h2 id="booking-title" className="mt-4 text-[clamp(30px,3.4vw,50px)] leading-[1.02]">Let&apos;s talk about your growth<span className="dot" /></h2>
+                            <h2 id="booking-title" className="t-heading mt-4">Let&apos;s talk about your growth<span className="dot" /></h2>
                         </div>
                         <button type="button" onClick={() => ref.current?.close()} aria-label="Close booking" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy text-2xl font-light text-off transition-colors hover:bg-lemon hover:text-navy">×</button>
                     </div>
                     <div className="px-[clamp(22px,3vw,40px)] pb-[clamp(24px,3vw,40px)]">
                         <BookingCard slug={SERVICES.find((s) => pathname === `/services/${s.slug}`)?.slug} openCalendar />
-                        <p className="mt-5 text-[15px] text-navy-2">Prefer email? <a className="font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+                        <p className="t-body mt-5 text-navy-2">Prefer email? <a className="font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
                     </div>
                 </div>
             )}

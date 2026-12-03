@@ -26,7 +26,7 @@ type Row = {
     cta?: boolean;
 };
 
-// Ten services, then one closing call-to-action row
+// Every service, then one closing call-to-action row
 const ROWS: Row[] = [
     ...SERVICE_CARDS.map((s) => ({
         key: s.slug,
@@ -297,7 +297,7 @@ export default function ServicesList() {
             {/* ===== Heading: normal flow, scrolls away before the list pins ===== */}
             <div className="svc-head px-[4.4vw] pb-[clamp(48px,9vh,110px)] pt-[clamp(96px,14vh,150px)]">
                 <p className="eyebrow text-navy-2">{GRID.label}</p>
-                <h2 className="t-xl mt-6">
+                <h2 className="t-heading mt-6">
                     <Split text={GRID.line1} />
                     <br />
                     <Split text={GRID.line2} dot />
@@ -340,7 +340,7 @@ export default function ServicesList() {
 
                                     {/* Title & Caption */}
                                     <div>
-                                        <h3 className="relative text-[clamp(22px,2.4vw,40px)] font-medium leading-[1.1] tracking-[-0.03em] text-navy/85 transition-all duration-[400ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] before:absolute before:-left-[0.55em] before:top-[0.46em] before:h-[0.22em] before:w-[0.22em] before:rounded-full before:bg-lemon-deep before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] group-hover/row:translate-x-[0.6em] group-hover/row:text-ink group-hover/row:before:opacity-100 group-focus-visible:translate-x-[0.6em] group-focus-visible:text-ink group-focus-visible:before:opacity-100 group-[:not(:hover)]/track:group-data-[active=true]/row:translate-x-[0.6em] group-[:not(:hover)]/track:group-data-[active=true]/row:text-ink group-[:not(:hover)]/track:group-data-[active=true]/row:before:opacity-100">
+                                        <h3 className="t-h3 relative text-navy/85 transition-all duration-[400ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] before:absolute before:-left-[0.55em] before:top-[0.46em] before:h-[0.22em] before:w-[0.22em] before:rounded-full before:bg-lemon-deep before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] group-hover/row:translate-x-[0.6em] group-hover/row:text-ink group-hover/row:before:opacity-100 group-focus-visible:translate-x-[0.6em] group-focus-visible:text-ink group-focus-visible:before:opacity-100 group-[:not(:hover)]/track:group-data-[active=true]/row:translate-x-[0.6em] group-[:not(:hover)]/track:group-data-[active=true]/row:text-ink group-[:not(:hover)]/track:group-data-[active=true]/row:before:opacity-100">
                                             {r.title}
                                         </h3>
                                         <span className="mt-[0.9em] block text-xs uppercase tracking-[0.14em] text-navy-2/80 transition-colors duration-300 group-hover/row:text-navy group-focus-visible:text-navy group-[:not(:hover)]/track:group-data-[active=true]/row:text-navy">

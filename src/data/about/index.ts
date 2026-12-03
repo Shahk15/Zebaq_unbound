@@ -1,13 +1,10 @@
 import { SERVICES } from "../shared/services";
-import { SITE } from "../home/site";
 
 export type AboutHeroContent = {
-    eyebrow: string;
-    line1: string;
-    line2: string;
+    title: string;
     text: string;
-    primary: { label: string; href: string };
-    secondary: { label: string; href: string };
+    cta: { label: string; href: string };
+    image: { src: string; alt: string; width: number; height: number };
 };
 
 export type WhoContent = {
@@ -44,7 +41,6 @@ export type MissionContent = {
 export type ValuesContent = {
     eyebrow: string;
     title: string;
-    text: string;
     items: { n: string; title: string; text: string }[];
 };
 
@@ -55,12 +51,16 @@ export type JoinContent = {
 };
 
 export const ABOUT_HERO: AboutHeroContent = {
-    eyebrow: "About ZEBAQ",
-    line1: "A hands-on digital marketing",
-    line2: "and AI team",
-    text: "ZEBAQ brings search, outreach, social content, web development and automation together in one delivery team. We start with how your customers find, evaluate and buy from you, then agree what your team needs us to own.",
-    primary: { label: "Book a strategy call", href: SITE.bookingUrl },
-    secondary: { label: "Meet the team", href: "/team" },
+    title: "Your digital marketing and technology team",
+    text: "Based in Bhubaneswar, ZEBAQ helps service businesses, ecommerce brands and B2B teams get found, generate enquiries and improve how they follow up. We bring search, marketing, websites and automation together under one project lead.",
+    cta: { label: "Book a Strategy Call", href: "https://calendly.com/zebaq/30min" },
+    // Replace with the approved team photo
+    image: {
+        src: "/images/about/team.jpg",
+        alt: "The ZEBAQ team in the Bhubaneswar office",
+        width: 1200,
+        height: 1000,
+    },
 };
 
 export const WHO: WhoContent = {
@@ -126,16 +126,12 @@ export const MISSION: MissionContent = {
 };
 
 export const VALUES: ValuesContent = {
-    eyebrow: "Our values",
-    title: "How clients see our work",
-    text: "A named owner, an agreed scope, human review and reporting tied to the goal.",
+    eyebrow: "How we work",
+    title: "Three commitments",
     items: [
-        { n: "01", title: "Named ownership", text: "Every engagement has a clear point of contact and an agreed owner for delivery." },
-        { n: "02", title: "Scope before activity", text: "We define the work, timeline and success measures before delivery begins." },
-        { n: "03", title: "Human review", text: "Specialists review strategy, customer-facing copy and workflows before they ship." },
-        { n: "04", title: "Reporting tied to goals", text: "We show progress against enquiries, bookings, sales or the measure agreed for the work." },
-        { n: "05", title: "One accountable team", text: "Strategy, execution and quality stay coordinated instead of moving between disconnected vendors." },
-        { n: "06", title: "Clear next decisions", text: "Clients see what changed, what we learned and what should happen next." },
+        { n: "01", title: "Start with your goal", text: "We agree on the scope, timeline and what success looks like before work begins." },
+        { n: "02", title: "Give you a clear point of contact", text: "A named project lead coordinates the specialists and keeps you updated." },
+        { n: "03", title: "Show you what's working", text: "We review the work before it goes live and report on the measures we agreed, such as enquiries, bookings or sales." },
     ],
 };
 
@@ -143,7 +139,7 @@ export const JOIN: JoinContent = {
     eyebrow: "Be part of Zebaq",
     title: "Join us, or meet the people",
     cards: [
-        { n: "01", title: "Careers", text: "Build the work you would be proud to put your name on, with a team that cares how it is made.", cta: "See open roles", href: "/career", tone: "dark" },
+        { n: "01", title: "Careers", text: "Build the work you would be proud to put your name on, with a team that cares how it is made.", cta: "See open roles", href: "/careers", tone: "dark" },
         { n: "02", title: "Our Team", text: "The strategists, designers and engineers behind every project.", cta: "Meet the team", href: "/team", tone: "light" },
     ],
 };

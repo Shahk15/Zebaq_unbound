@@ -96,7 +96,7 @@ export default function WorkIndex() {
                 <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                     <div>
                         <p className="eyebrow" data-reveal>{PAGE_COPY.indexEyebrow}</p>
-                        <h2 className="mt-6 text-[clamp(44px,6vw,108px)] font-light leading-[0.95] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+                        <h2 className="t-heading mt-6">
                             <Split text={PAGE_COPY.indexTitle} dot />
                         </h2>
                     </div>

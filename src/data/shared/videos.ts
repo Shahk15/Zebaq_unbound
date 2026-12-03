@@ -1,9 +1,7 @@
 export type VideoItem = {
   name: string;
   company: string;
-  // YouTube link (watch, youtu.be or shorts) or just the 11 character video id.
   youtube?: string;
-  // Optional override for the YouTube thumbnail.
   poster?: string;
 };
 
@@ -38,4 +36,4 @@ export const VIDEOS: VideoItem[] = [
     company: "",
     youtube: "t9xw4Ky20zM",
   },
-];  
+];

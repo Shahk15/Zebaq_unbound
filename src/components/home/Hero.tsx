@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { HERO } from "../../data/home/hero";
@@ -8,11 +8,16 @@ import { MARKETS, STATS } from "../../data/home/impact";
 import { Dot, Pill, Verify } from "../common/ui";
 import { DotField } from "../common/fx";
 
+// words of the statement shown on the navy veil
+const TRUTH = "Your website gets visitors. Your social gets likes. Your ads get clicks. So why isn't revenue keeping up?".split(" ");
+// words of the answer that follows the statement
+const ANSWER = "The problem isn't the channel. It's the missing connection between them".split(" ");
+
 // 02 — Hero. Centred headline over a rearing marble horse mended with gold (kintsugi).
 // Cursor: horse turns toward you, marble gilds under the light, seams burn molten,
 // dot field bends away; click floods the horse with gold + sends a ripple.
 // Scroll (pinned): horse charges toward camera, the two words part, then the screen
-// fades to navy and carries you into the next (navy) section.
+// fades to navy and the statement lights up word by word.
 export default function Hero({ play }: { play: boolean }) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -97,14 +102,22 @@ export default function Hero({ play }: { play: boolean }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px)", () => {
-        gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "+=130%", scrub: 0.8, pin: true } })
+        gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "+=500%", scrub: 0.8, pin: true } })
           .to(".hz-horse-wrap", { scale: 1.6, yPercent: -6, ease: "none" }, 0)
           .to(".hz-left", { xPercent: -30, opacity: 0, ease: "none" }, 0)
           .to(".hz-right", { xPercent: 30, opacity: 0, ease: "none" }, 0)
           .to(".hz-tail, .hz-band", { y: -60, opacity: 0, ease: "none" }, 0)
           .to(".hz-field", { opacity: 0, ease: "none" }, 0)
           .fromTo(".hz-veil", { opacity: 0 }, { opacity: 1, ease: "power1.inOut" }, 0.4)
-          .from(".hz-veil-word", { yPercent: 60, opacity: 0, ease: "none" }, 0.75);
+          // question lights up word by word
+          .fromTo(".hz-word", { opacity: 0.14 }, { opacity: 1, ease: "none", duration: 0.2, stagger: 0.1 }, 0.9)
+          // hold, then the question lifts away
+          .to(".hz-question", { y: -60, opacity: 0, duration: 0.4, ease: "power1.in" }, "+=0.3")
+          // answer rises into the same spot and lights up
+          .fromTo(".hz-answer", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power1.out" })
+          .fromTo(".hz-answer-word", { opacity: 0.14 }, { opacity: 1, ease: "none", duration: 0.2, stagger: 0.1 })
+          // short hold before unpinning
+          .to({}, { duration: 0.4 });
       });
     },
     { scope: root },
@@ -142,7 +155,7 @@ export default function Hero({ play }: { play: boolean }) {
         {/* TOP ROW: CTAs on the left, stats on the right (fades out on scroll, as before) */}
         <div className="hz-band grid items-start gap-8 md:grid-cols-[1fr_auto]">
           <div className="max-w-[360px]">
-            <p className="hz-fade text-[clamp(15px,2.2vh,19px)] leading-relaxed text-navy">{HERO.sub}</p>
+            <p className="t-body hz-fade text-navy">{HERO.sub}</p>
             <div className="hz-fade mt-[2.5vh] flex flex-wrap gap-3">
               <Pill href={SITE.bookingUrl} variant="navy">{HERO.primary}</Pill>
               <Pill href="#services" variant="ghost" className="hidden text-navy xl:inline-flex">{HERO.secondary}</Pill>
@@ -163,7 +176,7 @@ export default function Hero({ play }: { play: boolean }) {
                   </div>
                 ))}
               </dl>
-              <p className="hz-fade mt-3 whitespace-nowrap text-[clamp(13px,2vh,15px)] text-navy-2">
+              <p className="t-body hz-fade mt-3 whitespace-nowrap text-navy-2">
                 Trusted across {MARKETS.slice(0, 5).map((m) => m.name).join(" · ")} and beyond.
               </p>
             </div>
@@ -174,30 +187,55 @@ export default function Hero({ play }: { play: boolean }) {
         <div className="mt-auto text-center">
           <p className="hz-tail hz-fade eyebrow mx-auto text-center">{HERO.eyebrow}</p>
 
-          <h1 className="mt-[1vh] text-center" aria-label={`${HERO.h1.join(" ")} ${HERO.h1Tail}`}>
-            <span className="flex flex-wrap justify-center gap-x-[0.24em] text-[clamp(56px,min(12vw,17.6vh),220px)] font-medium leading-[0.86] tracking-[-0.06em]" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="t-heading mt-[1vh] text-center" aria-label={`${HERO.h1.join(" ")} ${HERO.h1Tail}`}>
+            <span className="flex flex-col items-center [&_.sw]:mb-[-0.12em] [&_.sw]:pb-[0.12em]">
               <span className="hz-line hz-left" data-split><span className="sw"><span>AI-Driven<Dot /></span></span></span>
               <span className="hz-line hz-right" data-split><span className="sw"><span>Human-Led<Dot /></span></span></span>
             </span>
-            <span
-              className="hz-tail hz-fade mt-[1.8vh] block text-[clamp(18px,2.7vh,26px)] font-medium leading-[1.25] tracking-[-0.02em] text-navy"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Solutions. Strategies. Built around{" "}
-              <span className="relative isolate whitespace-nowrap font-semibold">
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.06em] -z-10 h-[0.34em] bg-lemon" />
-                your business
-              </span>
-            </span>
           </h1>
+          <p className="t-body hz-tail hz-fade mt-[1.8vh] text-navy">
+            Solutions. Strategies. Built around{" "}
+            <span className="relative isolate whitespace-nowrap font-semibold">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-[0.06em] -z-10 h-[0.34em] bg-lemon" />
+              your business
+            </span>
+          </p>
         </div>
       </div>
 
-      {/* full-screen navy fade that carries you into the next section */}
-      <div className="hz-veil pointer-events-none absolute inset-0 z-20 grid place-items-center bg-ink" style={{ opacity: 0 }}>
-        <p className="hz-veil-word text-center text-[clamp(28px,4vw,56px)] font-medium tracking-[-0.04em] text-off" style={{ fontFamily: "var(--font-display)" }}>
-          Trusted by brands <span className="text-lemon">across industries</span>
-        </p>
+      {/* full-screen navy veil: question first, then the answer in the same spot */}
+      <div className="hz-veil pointer-events-none absolute inset-0 z-20 flex items-center bg-ink" style={{ opacity: 0 }}>
+        <div className="wrap grid w-full items-center">
+          <div className="hz-question [grid-area:1/1]">
+            <p className="eyebrow text-off">The uncomfortable truth</p>
+            <p
+              className="t-heading mt-[5vh] text-off"
+
+            >
+              {TRUTH.map((w, i) => (
+                <Fragment key={i}>
+                  <span className={`hz-word inline-block ${w === "revenue" ? "text-lemon" : ""}`}>{w}</span>{" "}
+                  {w.endsWith(".") && <br />}
+                </Fragment>
+              ))}
+            </p>
+          </div>
+
+          <p
+            className="t-heading hz-answer text-off [grid-area:1/1]"
+            style={{ opacity: 0 }}
+          >
+            {ANSWER.map((w, i) => (
+              <Fragment key={i}>
+                <span className={`hz-answer-word inline-block ${w === "missing" || w === "connection" ? "text-lemon" : ""}`}>
+                  {w}
+                  {i === ANSWER.length - 1 && <span className="text-lemon">.</span>}
+                </span>{" "}
+                {w.endsWith(".") && <br />}
+              </Fragment>
+            ))}
+          </p>
+        </div>
       </div>
     </section>
   );

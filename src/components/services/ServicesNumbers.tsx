@@ -41,13 +41,13 @@ function StatCard({ s }: { s: Stat }) {
 
                         <div>
                             <p
-                                className="text-[clamp(44px,5.2vw,92px)] font-medium leading-none tracking-[-0.05em] text-navy"
-                                style={{ fontFamily: "var(--font-display)" }}
+                                className="t-body text-navy"
+
                             >
                                 <span className="sn-num" data-to={s.value}>{s.value}</span>
                                 {s.suffix}
                             </p>
-                            <p className="mt-3 text-[clamp(14px,1.1vw,17px)] leading-[1.35] text-navy">{s.label}</p>
+                            <p className="t-body mt-3 text-navy">{s.label}</p>
                         </div>
                     </div>
 
@@ -75,7 +75,7 @@ function StatCard({ s }: { s: Stat }) {
                                 {s.value}
                                 {s.suffix} {s.label}
                             </p>
-                            <p className="mt-3 max-w-[28ch] text-[clamp(14px,1.1vw,16px)] leading-[1.55] text-off">{s.note}</p>
+                            <p className="t-body mt-3 max-w-[28ch] text-off">{s.note}</p>
                         </div>
                     </div>
                 </div>
@@ -139,13 +139,13 @@ export default function ServicesNumbers() {
                 <div className="sn-head flex flex-col justify-between gap-8 md:flex-row md:items-end">
                     <div>
                         <p className="eyebrow text-navy-2">{NUMBERS.label}</p>
-                        <h2 className="t-xl mt-6">
+                        <h2 className="t-heading mt-6">
                             <Split text={NUMBERS.heading} dot />
                         </h2>
                     </div>
 
                     <div className="flex flex-col items-start gap-6 md:items-end md:text-right">
-                        <p className="max-w-[340px] text-[15px] leading-[1.65] text-navy-2">{NUMBERS.text}</p>
+                        <p className="t-body max-w-[340px] text-navy-2">{NUMBERS.text}</p>
                         <a
                             href={NUMBERS.cta.href}
                             className="group inline-flex w-fit items-center gap-4 rounded-full bg-ink py-2 pl-6 pr-2 text-sm font-medium text-off transition-colors duration-300 hover:bg-lemon hover:text-navy"

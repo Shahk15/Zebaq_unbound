@@ -24,7 +24,7 @@ export const CASES: CaseStudy[] = [
     slug: "utopia-lounge",
     title: "Utopia Lounge Atlanta",
     text: "A premium restaurant and nightlife website designed to showcase dining, cocktails, and reservations.",
-    href: "/work/utopia-lounge",
+    href: "/case-studies/utopia-lounge-atlanta",
     media: {
       type: "image",
       src: "/v2/utopia%2014.png",
@@ -35,7 +35,7 @@ export const CASES: CaseStudy[] = [
     slug: "medusa-atl",
     title: "Medusa ATL",
     text: "A luxury restaurant, bar, and lounge website featuring bold gold branding and an immersive visual experience.",
-    href: "/work/medusa-atl",
+    href: "/case-studies/medusa-atl",
     media: {
       type: "image",
       src: "/v2/mock%20up%209.png",
@@ -46,7 +46,7 @@ export const CASES: CaseStudy[] = [
     slug: "a-best-insurance",
     title: "A-Best Insurance",
     text: "A professional insurance website highlighting affordable coverage for cars, homes, businesses, and taxis.",
-    href: "/work/a-best-insurance",
+    href: "/case-studies/a-best-insurance",
     media: {
       type: "image",
       src: "/v2/mock%20up%2015.png",
@@ -57,7 +57,7 @@ export const CASES: CaseStudy[] = [
     slug: "chicos-choice-dogs",
     title: "Chico's Choice Dogs",
     text: "A clean e-commerce experience showcasing natural dog treats and pet products.",
-    href: "/work/chicos-choice-dogs",
+    href: "/case-studies/chicos-choice-dogs",
     media: {
       type: "image",
       src: "/v2/mock%20up%2010.png",
@@ -68,7 +68,7 @@ export const CASES: CaseStudy[] = [
     slug: "destination-360",
     title: "Destination 360",
     text: "A hospitality experience showcasing sustainable stays and destination discovery.",
-    href: "/work/destination-360",
+    href: "/case-studies/destination-360",
     theme: "dark",
     media: {
       type: "image",
@@ -80,7 +80,7 @@ export const CASES: CaseStudy[] = [
     slug: "royal-blessings",
     title: "Royal Blessings",
     text: "An elegant e-commerce experience for jewelry and occasion collections.",
-    href: "/work/royal-blessings",
+    href: "/case-studies/royal-blessings",
     theme: "light",
     media: {
       type: "image",
@@ -92,7 +92,7 @@ export const CASES: CaseStudy[] = [
     slug: "palm-residential",
     title: "Palm Residential",
     text: "A mobile-first residential experience for home services, repairs, and projects.",
-    href: "/work/palm-residential",
+    href: "/case-studies/palm-residential",
     theme: "light",
     media: {
       type: "image",

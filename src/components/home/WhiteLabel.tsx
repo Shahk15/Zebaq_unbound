@@ -12,6 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export default function WhiteLabel() {
   const sectionRef = useRef<HTMLElement>(null);
   const words = WHITE_LABEL.title.split(" ");
+  const isAgencyTitle = WHITE_LABEL.title.toLowerCase() === "white-label digital marketing for agencies";
 
   useGSAP(
     () => {
@@ -92,7 +93,7 @@ export default function WhiteLabel() {
       className="on-light bg-off pb-[clamp(48px,5vw,80px)] pt-[clamp(4px,1vw,16px)]"
     >
       <div className="wrap">
-        <div className="wl-panel relative overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-glacier px-[clamp(24px,5vw,96px)] py-[clamp(44px,5vw,80px)] text-center will-change-transform">          {/* Decorative solid circles, no glow */}
+        <div className={`wl-panel relative overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-glacier px-[clamp(24px,5vw,96px)] py-[clamp(44px,5vw,80px)] text-center will-change-transform ${isAgencyTitle ? "min-[1440px]:-mx-[clamp(36px,calc(5vw_-_36px),60px)] min-[1440px]:px-0" : ""}`}>
           <div
             aria-hidden="true"
             className="wl-c1 pointer-events-none absolute -left-[12%] -top-[40%] aspect-square w-[46%] rounded-full bg-glacier-2/70"
@@ -102,12 +103,13 @@ export default function WhiteLabel() {
             className="wl-c2 pointer-events-none absolute -bottom-[45%] -right-[10%] aspect-square w-[42%] rounded-full bg-white/50"
           />
 
-          <div className="relative mx-auto flex max-w-[1100px] flex-col items-center">
+          <div className={`relative mx-auto flex w-full max-w-[1400px] flex-col items-center ${isAgencyTitle ? "min-[1440px]:max-w-none" : ""}`}>
             <div className="wl-fade">
               <p className="eyebrow text-navy-2">For marketing & development agencies</p>
             </div>
 
-            <h2 className="mx-auto mt-5 max-w-[22ch] text-[clamp(32px,4.2vw,68px)] leading-[0.98] tracking-[-0.05em] text-navy">              {words.map((w, i) => (
+            <h2 className={`t-heading mx-auto mt-5 text-navy ${isAgencyTitle ? "w-full max-w-none min-[1440px]:whitespace-nowrap" : "max-w-[22ch]"}`}>
+              {words.map((w, i) => (
               <Fragment key={i}>
                 <span className="sw">
                   <span className="wl-w relative">
@@ -120,12 +122,13 @@ export default function WhiteLabel() {
                     )}
                     {w}
                   </span>
-                </span>{" "}
+                </span>
+                {isAgencyTitle && i === 0 ? <br /> : i < words.length - 1 ? " " : null}
               </Fragment>
             ))}
             </h2>
 
-            <p className="wl-fade mt-5 max-w-[34ch] text-[clamp(17px,1.5vw,22px)] leading-[1.6] text-navy-2">
+            <p className="t-body wl-fade mt-5 max-w-[70ch] text-navy-2">
               {WHITE_LABEL.d}
             </p>
 

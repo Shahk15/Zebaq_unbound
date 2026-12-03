@@ -5,7 +5,7 @@ export type Float = { logo: string; title: string; sub: string };
 export type ServicePageContent = {
     slug: string;
     /** key of the interactive demo, see components/svc/demos */
-    demo: "ai" | "b2b" | "store" | "ads" | "social" | "video" | "agent" | "team" | "funnel" | "desk";
+    demo: "ai" | "b2b" | "store" | "ads" | "social" | "video" | "agent" | "team" | "funnel" | "desk" | "saas";
     hero: { eyebrow: string; line1: string; line2: string; text: string; photo: string; floats: Float[] };
     platforms: string[];
     demoCopy: { eyebrow: string; title: string; text: string; cta: string };

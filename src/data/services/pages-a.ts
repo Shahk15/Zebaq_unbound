@@ -40,14 +40,14 @@ export const PAGES_A: ServicePageContent[] = [
             ],
         },
         get: ai.whatYouGet,
-        proof: { title: "Verified search projects and audited examples", slugs: ["nirvanix-health", "palm-residential", "a_best_insurance"] },
+        proof: { title: "Verified search projects and audited examples", slugs: ["nirvanix-health", "palm-residential", "a-best-insurance"] },
         faq: [
             { q: "Can you guarantee a ChatGPT mention?", a: "Search systems decide which sources they show. We improve your site’s eligibility and clarity, then track what we can observe." },
             { q: "How do you report progress?", a: "We compare agreed priority queries, indexed pages, organic leads and measurable AI referrals against a baseline." },
         ],
     },
     {
-        slug: "b2b-prospecting-outreach",
+        slug: "lead-acquisition-system",
         demo: "b2b",
         hero: {
             eyebrow: "LinkedIn · Email · Appointments",
@@ -218,7 +218,7 @@ export const PAGES_A: ServicePageContent[] = [
                 ],
             },
         },
-        proof: { title: "Brands ready to be promoted", slugs: ["proton-sports-apparel", "dfw-limo-service", "lunar_ligting"] },
+        proof: { title: "Brands ready to be promoted", slugs: ["proton-sports-apparel", "dfw-limo-service", "lunar-lighting"] },
         faq: [
             { q: "Is ad spend included?", a: "No. You pay Google or Meta directly, so you always own the account and see the spend." },
             { q: "What budget do we need?", a: "Enough to learn from. We suggest a starting figure on the call, based on your market and click costs." },

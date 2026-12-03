@@ -53,7 +53,7 @@ export const SERVICE_CARDS: ServiceCardData[] = (
 
 export const HERO = {
     eyebrow: "Services",
-    line1: "Ten services.",
+    line1: "Eleven services.",
     line2: "One system that grows you",
 
     text: "Strategy, design, development and growth under one roof. Pick the discipline you need today, and connect the rest as you scale.",
@@ -76,7 +76,7 @@ export const HERO = {
 export const GRID = {
     label: "Our Services",
 
-    line1: "Ten disciplines.",
+    line1: "Eleven disciplines.",
     line2: "One growth system",
 
     cta: {

@@ -37,8 +37,8 @@ export default function WhatWeCoverSection({ data }: { data: WhatWeCoverContent 
             <div className="wrap section">
                 <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
                 <p
-                    className="dcv-text mt-10 text-[clamp(40px,7vw,124px)] font-medium leading-[1.06] tracking-[-0.05em]"
-                    style={{ fontFamily: "var(--font-display)" }}
+                    className="t-body dcv-text mt-10"
+
                 >
                     {data.items.map((t, i) => (
                         <span key={t} className="dcv-word">

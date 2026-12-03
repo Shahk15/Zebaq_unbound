@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { FAQ } from "./src/data/shared/faq.ts";
 import { SERVICES } from "./src/data/shared/services.ts";
 import { SITE } from "./src/data/home/site.ts";
+import { blog } from "./vite-blog.ts";
 
 // Writes JSON-LD (Organization, Services, FAQ) straight into index.html so
 // search engines and AI crawlers that don't run JavaScript still read it.
@@ -55,5 +56,5 @@ function schema(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), schema()],
+  plugins: [react(), tailwindcss(), schema(), blog()],
 });

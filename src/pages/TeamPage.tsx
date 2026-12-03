@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -7,6 +7,16 @@ import { Split } from "../components/common/ui";
 import { DotField } from "../components/common/fx";
 import { LEADERS, LEADER_GROUP, TEAM, TEAM_GROUP, TEAM_HERO } from "../data/shared/team";
 import type { Member } from "../data/shared/team";
+import { Cta } from "../components/svc/ui";
+import { usePageMeta } from "../hooks/usePageMeta";
+
+// "What do you need?" lights up the people who would work on it
+const NEEDS: { label: string; match: RegExp }[] = [
+    { label: "A website or app", match: /developer/i },
+    { label: "To be found on Google and AI", match: /seo/i },
+    { label: "More leads", match: /lead gen/i },
+    { label: "Design and social content", match: /design/i },
+];
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -70,7 +80,7 @@ function GroupHead({ label, title }: { label: string; title: string }) {
         <div className="tm-gh">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <p className="tm-gh-eyebrow eyebrow">{label}</p>
-                <h2 className="t-m max-w-[20ch] md:text-right">
+                <h2 className="t-heading max-w-[20ch] md:text-right">
                     <Split text={title} />
                 </h2>
             </div>
@@ -90,9 +100,9 @@ function LeaderCard({ m }: { m: Member }) {
                 <Portrait m={m} className="rounded-[24px]" imgClass={IMG_HOVER} />
                 <div className="flex items-center justify-between gap-4 px-2.5 pb-2 pt-5">
                     <div className="min-w-0">
-                        <h3 className="text-[clamp(22px,2.1vw,32px)] leading-tight">{m.name}</h3>
-                        <p className="mt-2 text-[14px] leading-snug text-navy-2">{m.role}</p>
-                        {m.bio && <p className="mt-3 max-w-[38ch] text-[13px] leading-relaxed text-navy-2">{m.bio}</p>}
+                        <h3 className="t-h3">{m.name}</h3>
+                        <p className="t-body mt-2 text-navy-2">{m.role}</p>
+                        {m.bio && <p className="t-body mt-3 max-w-[38ch] text-navy-2">{m.bio}</p>}
                     </div>
                     <LinkedInLogo href={m.linkedin} name={m.name} size={38} />
                 </div>
@@ -102,16 +112,16 @@ function LeaderCard({ m }: { m: Member }) {
 }
 
 // Team member card: compact so five fit in one row
-function MemberCard({ m }: { m: Member }) {
+function MemberCard({ m, state }: { m: Member; state: "on" | "off" | "" }) {
     return (
         <li className="tm-card group" data-cursor="hover">
-            <div className="h-full rounded-[24px] border border-navy/10 bg-white p-2 md:p-2.5">
+            <div className={`h-full rounded-[24px] border p-2 transition-all duration-500 md:p-2.5 ${state === "on" ? "-translate-y-2 border-lemon-deep bg-lemon" : state === "off" ? "border-navy/10 bg-white opacity-30" : "border-navy/10 bg-white"}`}>
                 <Portrait m={m} className="tm-photo rounded-[18px]" imgClass={IMG_HOVER} />
                 <div className="flex items-center justify-between gap-2 px-1.5 pb-1.5 pt-3.5">
                     <div className="min-w-0">
-                        <h3 className="text-[clamp(16px,1.25vw,20px)] leading-tight">{m.name}</h3>
-                        <p className="mt-1 text-[12.5px] leading-snug text-navy-2">{m.role}</p>
-                        {m.bio && <p className="mt-2 hidden max-w-[28ch] text-[11.5px] leading-snug text-navy-2 lg:block">{m.bio}</p>}
+                        <h3 className="t-h3">{m.name}</h3>
+                        <p className="t-body mt-1 text-navy-2">{m.role}</p>
+                        {m.bio && <p className="t-body mt-2 hidden max-w-[28ch] text-navy-2 lg:block">{m.bio}</p>}
                     </div>
                     <LinkedInLogo href={m.linkedin} name={m.name} size={30} />
                 </div>
@@ -122,6 +132,8 @@ function MemberCard({ m }: { m: Member }) {
 
 export default function TeamPage() {
     const rootRef = useRef<HTMLDivElement>(null);
+    const [need, setNeed] = useState<number | null>(null);
+    usePageMeta("Our Team | ZEBAQ", "Meet the strategists, builders and growth specialists behind ZEBAQ.");
 
     useEffect(() => {
         const previousTitle = document.title;
@@ -298,7 +310,7 @@ export default function TeamPage() {
     );
 
     return (
-        <div ref={rootRef}>
+        <div ref={rootRef} className="deep-split">
             <Header />
 
             <main>
@@ -315,7 +327,7 @@ export default function TeamPage() {
 
                     <div className="tm-hero-inner relative z-10 flex flex-col items-center">
                         <p className="eyebrow tm-fade">{TEAM_HERO.eyebrow}</p>
-                        <h1 className="t-xl mt-8">
+                        <h1 className="t-heading mt-8">
                             <span className="block">
                                 <Split text={TEAM_HERO.line1} />
                             </span>
@@ -323,7 +335,7 @@ export default function TeamPage() {
                                 <Split text={TEAM_HERO.line2} dot />
                             </span>
                         </h1>
-                        <p className="tm-fade mt-8 max-w-xl text-lg leading-relaxed text-navy-2">{TEAM_HERO.text}</p>
+                        <p className="t-body tm-fade mt-8 max-w-xl text-navy-2">{TEAM_HERO.text}</p>
                     </div>
 
                     <a
@@ -354,11 +366,19 @@ export default function TeamPage() {
                         {/* Team members: five per row from 1280px up */}
                         <div className="mt-[clamp(70px,9vw,140px)]">
                             <GroupHead label={TEAM_GROUP.label} title={TEAM_GROUP.title} />
+                            <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="What do you need?">
+                                <span className="mr-2 text-[15px] font-medium">I need</span>
+                                {NEEDS.map((n, i) => <button key={n.label} type="button" aria-pressed={need === i} onClick={() => setNeed(need === i ? null : i)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${need === i ? "bg-navy text-off" : "bg-white hover:bg-glacier"}`}>{n.label}</button>)}
+                            </div>
                             <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-5">
                                 {TEAM.map((m, i) => (
-                                    <MemberCard key={`${m.role}-${i}`} m={m} />
+                                    <MemberCard key={`${m.role}-${i}`} m={m} state={need === null ? "" : NEEDS[need].match.test(m.role) ? "on" : "off"} />
                                 ))}
                             </ul>
+                        </div>
+                        <div className="mt-[clamp(60px,8vw,120px)] flex flex-col items-start justify-between gap-7 rounded-[32px] bg-ink p-[clamp(28px,4vw,64px)] text-off md:flex-row md:items-center">
+                            <p className="t-body max-w-[18ch]">Talk to the people who would do the work<span className="dot" /></p>
+                            <div className="flex flex-wrap gap-3"><Cta href="#contact">Book a call</Cta><Cta href="/careers" tone="ghost">Join the team</Cta></div>
                         </div>
                     </div>
                 </section>

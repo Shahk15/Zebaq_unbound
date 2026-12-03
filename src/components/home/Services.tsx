@@ -43,9 +43,9 @@ export default function Services({ embedded = false }: { embedded?: boolean }) {
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
               <p className="eyebrow text-glacier-3" data-reveal>10 core services</p>
-              <h2 className="t-xl mt-8"><Split text="Ten disciplines." /><br /><Split text="One growth system" dot /></h2>
+              <h2 className="t-heading mt-8"><Split text="Ten disciplines." /><br /><Split text="One growth system" dot /></h2>
             </div>
-            <p className="max-w-sm text-lg leading-relaxed text-glacier-3" data-reveal>
+            <p className="t-body max-w-sm text-glacier-3" data-reveal>
               More marketing doesn't always mean more customers. Every engagement starts with the outcome you need — pick one discipline, or connect them all.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function Services({ embedded = false }: { embedded?: boolean }) {
                   <span className="pointer-events-none absolute inset-y-0 -left-[100vw] -right-[100vw] origin-bottom scale-y-0 bg-white/[0.04] transition-transform duration-500 group-hover:scale-y-100" />
                   <span className="relative self-start pt-2 text-sm text-glacier-3 transition-colors group-hover:text-lemon md:self-center md:pt-0">{sv.n}</span>
                   <span className="relative">
-                    <span className="block text-[clamp(30px,4.6vw,76px)] font-medium leading-none tracking-[-0.05em] transition-all duration-500 group-hover:translate-x-3 group-hover:text-lemon" style={{ fontFamily: "var(--font-display)" }}>
+                    <span className="block font-medium leading-none tracking-[-0.05em] transition-all duration-500 group-hover:translate-x-3 group-hover:text-lemon" style={{ fontFamily: "var(--font-display)", fontSize: "var(--type-h3-size)" }}>
                       {sv.short}
                     </span>
                     <span className="mt-3 block text-sm uppercase tracking-[0.14em] text-glacier-3">{sv.name}</span>
@@ -104,14 +104,14 @@ export default function Services({ embedded = false }: { embedded?: boolean }) {
             })}
           </ul>
         </div>
-        <p className="mt-6 text-sm text-glacier-3">Click any discipline for what's included.</p>
+        <p className="t-body mt-6 text-glacier-3">Click any discipline for what's included.</p>
       </div>
 
       {/* cursor-follow outcome card (desktop) */}
       <div ref={card} className={`pointer-events-none absolute left-0 top-0 z-10 hidden w-[320px] rounded-[22px] bg-lemon p-6 text-navy shadow-2xl transition-[opacity,scale] duration-300 lg:block ${s ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}>
         <p className="text-xs font-semibold uppercase tracking-[0.14em]">Built to deliver · {s?.n}</p>
-        <p className="mt-3 text-xl font-semibold leading-snug tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{s?.outcome}</p>
-        <p className="mt-4 text-sm leading-snug text-navy/75">{s?.bullets[0]}</p>
+        <p className="t-body mt-3">{s?.outcome}</p>
+        <p className="t-body mt-4 text-navy/75">{s?.bullets[0]}</p>
       </div>
 
       <ServiceDrawer service={open} onClose={() => setOpen(null)} />
@@ -143,9 +143,9 @@ function ServiceDrawer({ service, onClose }: { service: Service | null; onClose:
           <span className="text-sm text-navy-2">Service {service.n} / 10</span>
           <button onClick={onClose} className="grid h-12 w-12 place-items-center rounded-full shadow-[inset_0_0_0_1px_rgba(10,31,68,.25)] hover:bg-lemon" aria-label="Close">✕</button>
         </div>
-        <h3 className="dr-item mt-16 text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-[-0.05em]">{service.short}<span className="dot" /></h3>
+        <h3 className="t-h3 dr-item mt-16">{service.short}<span className="dot" /></h3>
         <p className="dr-item mt-4 text-sm uppercase tracking-[0.14em] text-navy-2">{service.name}</p>
-        <p className="dr-item mt-10 text-2xl leading-snug" style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}>{service.outcome}</p>
+        <p className="t-body dr-item mt-10">{service.outcome}</p>
         <ul className="mt-10 border-b border-navy/10">
           {service.bullets.map((b) => (
             <li key={b} className="dr-item flex gap-4 border-t border-navy/10 py-5 text-lg">
@@ -153,7 +153,7 @@ function ServiceDrawer({ service, onClose }: { service: Service | null; onClose:
             </li>
           ))}
         </ul>
-        {service.verifyNote && import.meta.env.DEV && <p className="mt-4 text-sm text-red-700">{service.verifyNote}<Verify on /></p>}
+        {service.verifyNote && import.meta.env.DEV && <p className="t-body mt-4 text-red-700">{service.verifyNote}<Verify on /></p>}
         <div className="dr-item mt-auto flex flex-wrap gap-3 pt-12">
           <Pill
             variant="navy"

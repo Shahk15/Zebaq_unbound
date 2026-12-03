@@ -37,7 +37,7 @@ export default function JoinCards({ data }: { data: JoinContent }) {
         <section ref={root} className="relative z-10 overflow-hidden rounded-t-[clamp(28px,4vw,56px)] bg-off text-navy">
             <div className="wrap section">
                 <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
-                <h2 className="t-xl mt-8 max-w-[14ch]">
+                <h2 className="t-heading mt-8 max-w-[14ch]">
                     <Split text={data.title} dot />
                 </h2>
 
@@ -77,8 +77,8 @@ export default function JoinCards({ data }: { data: JoinContent }) {
                                 </span>
 
                                 <div className={`relative max-w-[30ch] transition-colors duration-500 ${dark ? "group-hover:text-navy" : ""}`}>
-                                    <h3 className="text-[clamp(32px,3.6vw,56px)] font-medium leading-none tracking-[-0.05em]">{c.title}</h3>
-                                    <p className="mt-4 text-[15px] leading-relaxed opacity-80">{c.text}</p>
+                                    <h3 className="t-h3">{c.title}</h3>
+                                    <p className="t-body mt-4 opacity-80">{c.text}</p>
                                     <p className="mt-6 text-sm font-medium uppercase tracking-[0.14em]">{c.cta}</p>
                                 </div>
 

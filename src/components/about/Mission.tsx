@@ -47,10 +47,7 @@ export default function Mission({ data }: { data: MissionContent }) {
             <div className="wrap section">
                 <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
 
-                <p
-                    className="ms-text mt-10 max-w-[22ch] text-[clamp(36px,6.2vw,108px)] font-medium leading-[1.06] tracking-[-0.05em] md:max-w-[26ch]"
-                    style={{ fontFamily: "var(--font-display)" }}
-                >
+                <h2 className="t-heading ms-text mt-10 max-w-[22ch] md:max-w-[26ch]">
                     {words.map((x, i) => (
                         <Fragment key={i}>
                             <span
@@ -61,9 +58,9 @@ export default function Mission({ data }: { data: MissionContent }) {
                             </span>{" "}
                         </Fragment>
                     ))}
-                </p>
+                </h2>
 
-                <p className="mt-[clamp(40px,6vw,88px)] text-[clamp(20px,2vw,32px)] tracking-[-0.03em] text-navy-2" style={{ fontFamily: "var(--font-display)" }}>
+                <p className="t-body mt-[clamp(40px,6vw,88px)] text-navy-2">
                     <Split text={data.tagline} />
                 </p>
             </div>

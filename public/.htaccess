@@ -1,0 +1,4 @@
+# Apache hosting (cPanel): every page is a real folder, anything else shows the site's own 404 page
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html

@@ -55,13 +55,13 @@ export default function Compare() {
         <div className="order-2 lg:order-1"><Frame side="left" /></div>
         <div className="order-1 text-center lg:order-2">
           <p className="eyebrow" data-reveal>Why ZEBAQ</p>
-          <h2 className="t-l mt-6"><Split text="Why brands choose us" dot /></h2>
+          <h2 className="t-heading mt-6"><Split text="Why brands choose us" dot /></h2>
           <ol className="cmp-list mx-auto mt-12 max-w-md">
             {WHY.points.map((p, i) => (
               <li key={p.t} className="cmp-pt border-t border-navy/10 py-5 text-center">
                 <p className="text-xs font-semibold text-navy-2">0{i + 1}</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">{p.t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-navy-2">{p.d}</p>
+                <h3 className="t-h3 mt-2">{p.t}</h3>
+                <p className="t-body mt-2 text-navy-2">{p.d}</p>
               </li>
             ))}
           </ol>

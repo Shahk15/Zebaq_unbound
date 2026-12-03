@@ -9,7 +9,7 @@ export const PLATFORM_NAMES: Record<string, { name: string; mono?: boolean }> = 
     hubspot: { name: "HubSpot" }, salesforce: { name: "Salesforce" }, zapier: { name: "Zapier" }, make: { name: "Make" },
     n8n: { name: "n8n", mono: true }, gohighlevel: { name: "GoHighLevel", mono: true }, capcut: { name: "CapCut", mono: true },
     shopify: { name: "Shopify" }, woocommerce: { name: "WooCommerce" }, wordpress: { name: "WordPress" }, webflow: { name: "Webflow" },
-    react: { name: "React" }, nextdotjs: { name: "Next.js" }, stripe: { name: "Stripe" }, paypal: { name: "PayPal" }, cloudflare: { name: "Cloudflare" },
+    react: { name: "React" }, nodedotjs: { name: "Node.js" }, postgresql: { name: "PostgreSQL" }, vercel: { name: "Vercel" }, googlecloud: { name: "Google Cloud" }, googlecalendar: { name: "Google Calendar" }, nextdotjs: { name: "Next.js" }, stripe: { name: "Stripe" }, paypal: { name: "PayPal" }, cloudflare: { name: "Cloudflare" },
     adobepremierepro: { name: "Premiere Pro" }, adobeaftereffects: { name: "After Effects" }, adobephotoshop: { name: "Photoshop" },
     davinciresolve: { name: "DaVinci Resolve" }, figma: { name: "Figma" }, canva: { name: "Canva" }, greensock: { name: "GSAP" },
     hotjar: { name: "Hotjar" }, googletagmanager: { name: "Tag Manager" }, googlesearchconsole: { name: "Search Console" }, semrush: { name: "Semrush" },

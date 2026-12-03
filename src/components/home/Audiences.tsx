@@ -17,8 +17,8 @@ export default function Audiences() {
       </div>
       <div className="relative">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy-2 group-hover:text-lemon">{a.flagship}</p>
-        <h3 className="mt-4 text-[clamp(32px,3vw,48px)] tracking-[-0.045em]">{a.t}</h3>
-        <p className="mt-4 leading-relaxed text-navy-2 group-hover:text-glacier-2">{a.d}</p>
+        <h3 className="t-h3 mt-4">{a.t}</h3>
+        <p className="t-body mt-4 text-navy-2 group-hover:text-glacier-2">{a.d}</p>
         <div className="mt-6 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
       </div>
     </a>
@@ -31,11 +31,11 @@ export default function Audiences() {
       <div className="wrap flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <p className="eyebrow" data-reveal>Who we help</p>
-          <h2 className="t-xl mt-8 max-w-[12ch]"><Split text="Built for people who want customers" dot /></h2>
+          <h2 className="t-heading mt-8 max-w-[12ch]"><Split text="Built for people who want customers" dot /></h2>
         </div>
         <div className="max-w-sm" data-reveal>
-          <p className="text-lg leading-relaxed text-navy-2">Business owners, B2B companies, consultants and coaches — across the USA, UK, Europe, the Middle East, India and Australia.</p>
-          <p className="mt-4 text-sm text-navy-2">Drag the cards · hover to slow down</p>
+          <p className="t-body text-navy-2">Business owners, B2B companies, consultants and coaches — across the USA, UK, Europe, the Middle East, India and Australia.</p>
+          <p className="t-body mt-4 text-navy-2">Drag the cards · hover to slow down</p>
         </div>
       </div>
       <div className="mt-16" data-reveal>

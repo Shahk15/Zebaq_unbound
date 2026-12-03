@@ -75,10 +75,10 @@ export default function Process() {
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
             <p className="eyebrow text-glacier-3" data-reveal>Our process</p>
-            <h2 className="t-xl mt-8"><Split text="What happens" /><br /><Split text="after you book" dot /></h2>
+            <h2 className="t-heading mt-8"><Split text="What happens" /><br /><Split text="after you book" dot /></h2>
           </div>
           <div className="max-w-sm" data-reveal>
-            <p className="text-lg leading-relaxed text-glacier-3">No mystery and no hard sell. You know exactly where you stand after every step.</p>
+            <p className="t-body text-glacier-3">No mystery and no hard sell. You know exactly where you stand after every step.</p>
             <Pill href={SITE.bookingUrl} variant="lemon" className="mt-8">Book a Strategy Call</Pill>
           </div>
         </div>
@@ -94,9 +94,9 @@ export default function Process() {
           <ol className="grid gap-12 md:mt-12 md:grid-cols-4 md:gap-8">
             {PROCESS.map((p, i) => (
               <li key={p.t} className="pr-step">
-                <p className="text-sm text-glacier-3">Step 0{i + 1}</p>
-                <h3 className="mt-4 text-4xl tracking-tight">{p.t}</h3>
-                <p className="mt-4 max-w-[30ch] leading-relaxed text-glacier-3">{p.d}</p>
+                <p className="t-body text-glacier-3">Step 0{i + 1}</p>
+                <h3 className="t-h3 mt-4">{p.t}</h3>
+                <p className="t-body mt-4 max-w-[30ch] text-glacier-3">{p.d}</p>
               </li>
             ))}
           </ol>

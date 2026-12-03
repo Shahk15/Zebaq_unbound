@@ -36,14 +36,14 @@ export default function AboutSection({ data }: { data: AboutContent }) {
                 <div className="flex flex-col justify-between gap-12 md:flex-row md:items-start">
                     <div>
                         <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8 max-w-[12ch]">
+                        <h2 className="t-heading mt-8 max-w-[12ch]">
                             <Split text={data.title} dot />
                         </h2>
                     </div>
 
                     <div className="max-w-xl space-y-5 text-lg leading-relaxed text-navy-2">
                         {data.text.map((t, i) => (
-                            <p key={i} data-reveal className={i === data.text.length - 1 ? "font-medium text-navy" : ""}>
+                            <p key={i} data-reveal className={`t-body ${i === data.text.length - 1 ? "text-navy" : ""}`}>
                                 {t}
                             </p>
                         ))}
@@ -57,8 +57,8 @@ export default function AboutSection({ data }: { data: AboutContent }) {
                             className="da-card group border-b border-navy/10 p-7 transition-colors duration-500 hover:bg-glacier md:border-r md:last:border-r-0 lg:min-h-[260px]"
                         >
                             <span className="text-sm text-navy-2 transition-colors group-hover:text-lemon-deep">{c.n}</span>
-                            <h3 className="mt-10 text-[clamp(20px,1.6vw,26px)] font-medium tracking-[-0.03em]">{c.title}</h3>
-                            <p className="mt-4 text-[15px] leading-relaxed text-navy-2">{c.text}</p>
+                            <h3 className="t-h3 mt-10">{c.title}</h3>
+                            <p className="t-body mt-4 text-navy-2">{c.text}</p>
                         </article>
                     ))}
                 </div>

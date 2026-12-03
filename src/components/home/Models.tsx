@@ -11,7 +11,7 @@ export default function Models() {
     >
       <div className="wrap">
         <p className="eyebrow" data-reveal>Flexible engagement</p>
-        <h2 className="t-xl mt-8"><Split text="Choose the support your team needs" dot /></h2>
+        <h2 className="t-heading mt-8"><Split text="Choose the support your team needs" dot /></h2>
         <div className="mt-24 grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-flip>
           {MODELS.map((m, i) => (
             <div
@@ -38,8 +38,8 @@ export default function Models() {
               </div>
 
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight">{m.t}</h3>
-                <p className="mt-3 leading-relaxed text-navy-2 transition-colors duration-500 group-hover:text-navy">{m.d}</p>
+                <h3 className="t-h3">{m.t}</h3>
+                <p className="t-body mt-3 text-navy-2 transition-colors duration-500 group-hover:text-navy">{m.d}</p>
 
                 {/* CTA on every card */}
                 <a

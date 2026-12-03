@@ -46,8 +46,8 @@ function VideoCard({
       </button>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-medium text-off">{title}</h3>
-          <p className="mt-1 text-sm text-glacier-3">Client video testimonial</p>
+          <h3 className="t-h4 text-off">{title}</h3>
+          <p className="t-body mt-1 text-glacier-3">Client video testimonial</p>
         </div>
         <button
           type="button"
@@ -72,9 +72,9 @@ export default function Videos() {
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
               <p className="eyebrow text-glacier-3" data-reveal>Video testimonials</p>
-              <h2 className="t-xl mt-8"><Split text="Hear it from them" dot /></h2>
+              <h2 className="t-heading mt-8"><Split text="Hear it from them" dot /></h2>
             </div>
-            <p className="max-w-sm text-lg leading-relaxed text-glacier-3" data-reveal>
+            <p className="t-body max-w-sm text-glacier-3" data-reveal>
               Tap a video to play. Choose CC to turn captions on when available.
             </p>
           </div>

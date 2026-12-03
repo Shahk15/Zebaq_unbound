@@ -101,13 +101,13 @@ export default function GrowthGraphSection({ data }: { data: GraphContent }) {
                 <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
                     <div>
                         <p className="eyebrow text-glacier-3" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8">
+                        <h2 className="t-heading mt-8">
                             <Split text={data.title} dot />
                         </h2>
                     </div>
 
                     <div className="md:text-right">
-                        <p className="flex items-baseline gap-2 md:justify-end" style={{ fontFamily: "var(--font-display)" }}>
+                        <p className="t-body flex items-baseline gap-2 md:justify-end">
                             <span ref={valRef} className="text-[clamp(56px,8vw,128px)] font-light leading-none tracking-[-0.05em] text-lemon">0</span>
                             <span className="text-[clamp(20px,2vw,32px)] text-glacier-3">{data.meter.suffix}</span>
                         </p>
@@ -164,9 +164,9 @@ export default function GrowthGraphSection({ data }: { data: GraphContent }) {
                             data-on="false"
                             className="dc-phase group border-t border-white/15 pt-5 opacity-40 transition-[opacity,border-color] duration-500 data-[on=true]:border-lemon data-[on=true]:opacity-100"
                         >
-                            <p className="text-lg font-medium transition-colors duration-500 group-data-[on=true]:text-lemon">{ph.title}</p>
+                            <p className="t-body transition-colors duration-500 group-data-[on=true]:text-lemon">{ph.title}</p>
                             <p className="mt-1 text-xs uppercase tracking-[0.14em] text-glacier-3">{ph.range}</p>
-                            <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-glacier-3">{ph.text}</p>
+                            <p className="t-body mt-3 max-w-[34ch] text-glacier-3">{ph.text}</p>
                         </div>
                     ))}
                 </div>

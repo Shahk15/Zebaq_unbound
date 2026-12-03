@@ -60,11 +60,11 @@ export default function WhoForSection({ data }: { data: WhoForContent }) {
                 <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
                     <div>
                         <p className="eyebrow text-navy-2" data-reveal>{data.eyebrow}</p>
-                        <h2 className="t-xl mt-8 max-w-[14ch]">
+                        <h2 className="t-heading mt-8 max-w-[14ch]">
                             <Split text={data.title} dot />
                         </h2>
                     </div>
-                    <p className="max-w-sm text-lg leading-relaxed text-navy-2" data-reveal>{data.text}</p>
+                    <p className="t-body max-w-sm text-navy-2" data-reveal>{data.text}</p>
                 </div>
 
                 <div className="df-grid mt-[clamp(48px,7vw,96px)] grid gap-5 lg:grid-cols-2">

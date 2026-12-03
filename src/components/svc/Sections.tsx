@@ -58,8 +58,8 @@ function BenefitText({ it, n }: { it: { t: string; d: string }; n: string }) {
         <>
             <span className="text-sm tabular-nums opacity-60">{n}</span>
             <div className="mt-10">
-                <h3 className="text-[clamp(26px,2.2vw,40px)] leading-[1.04]">{it.t}</h3>
-                <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed opacity-80">{it.d}</p>
+                <h3 className="t-h3">{it.t}</h3>
+                <p className="t-body mt-4 max-w-[42ch] opacity-80">{it.d}</p>
             </div>
         </>
     );
@@ -117,11 +117,11 @@ export function Scenes({ data }: { data: ServicePageContent["scenes"] }) {
                                 <span className="sr-only">{s.who}</span>
                             </button>
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-[clamp(20px,2.2vw,36px)]">
-                                <h3 className="text-[clamp(24px,2.3vw,42px)] leading-[1.02]">{s.who}</h3>
+                                <h3 className="t-h3">{s.who}</h3>
                                 <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${on === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                                     <div className="overflow-hidden lg:min-w-[380px]">
-                                        <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-glacier-2"><span className="font-semibold text-white">Today: </span>{s.before}</p>
-                                        <p className="mt-2 max-w-[44ch] text-[17px] leading-relaxed"><span className="font-semibold text-lemon">With us: </span>{s.after}</p>
+                                        <p className="t-body mt-4 max-w-[44ch] text-glacier-2"><span className="font-semibold text-white">Today: </span>{s.before}</p>
+                                        <p className="t-body mt-2 max-w-[44ch]"><span className="font-semibold text-lemon">With us: </span>{s.after}</p>
                                         <a href="#book" tabIndex={on === i ? 0 : -1} className={`pill pill-lemon mt-6 ${on === i ? "pointer-events-auto" : ""}`}>That&apos;s my business<span className="pill-ic"><Arrow size={16} /></span></a>
                                     </div>
                                 </div>
@@ -143,7 +143,7 @@ export function Proof({ data }: { data: ServicePageContent["proof"] }) {
                 <Heading eyebrow="Real projects" title={data.title} action={<Cta href="/work" tone="navy">See all our work</Cta>} />
                 <div className="mt-[clamp(36px,4.5vw,72px)] grid gap-5 md:grid-cols-3" data-cascade>
                     {items.map((w) => (
-                        <div key={w.slug}><a href="/work" data-cursor="View" className="group block h-full rounded-[28px] p-5 transition-transform duration-500 hover:-translate-y-2" style={{ backgroundColor: w.surface }}>
+                        <div key={w.slug}><a href={w.href} data-transition-title={w.title} data-cursor="View" className="group block h-full rounded-[28px] p-5 transition-transform duration-500 hover:-translate-y-2" style={{ backgroundColor: w.surface }}>
                             <span className="block overflow-hidden rounded-[16px] bg-white shadow-[0_30px_50px_-30px_rgba(10,31,68,.6)]">
                                 <span className="flex gap-1.5 px-3 py-2"><i className="h-2 w-2 rounded-full bg-navy/15" /><i className="h-2 w-2 rounded-full bg-navy/15" /><i className="h-2 w-2 rounded-full bg-navy/15" /></span>
                                 <img src={w.image} alt={`${w.title} website`} loading="lazy" className="aspect-[2.09] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -184,8 +184,8 @@ export function SvcFaq({ items }: { items: ServicePageContent["faq"] }) {
             <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
                 <div>
                     <p className="eyebrow text-navy-2" data-reveal>Good to know</p>
-                    <h2 className="t-m mt-6 max-w-[12ch]">Questions, answered<span className="dot" /></h2>
-                    <p className="mt-6 max-w-sm text-lg text-navy-2">Something else on your mind? Ask it on the call.</p>
+                    <h2 className="t-heading mt-6 max-w-[12ch]">Questions, answered<span className="dot" /></h2>
+                    <p className="t-body mt-6 max-w-sm text-navy-2">Something else on your mind? Ask it on the call.</p>
                     <div className="mt-7"><Cta tone="navy">Ask us directly</Cta></div>
                 </div>
                 <ul className="border-b border-navy/10">
@@ -196,7 +196,7 @@ export function SvcFaq({ items }: { items: ServicePageContent["faq"] }) {
                                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl font-light transition-all duration-500 ${open === i ? "rotate-45 bg-lemon" : "bg-glacier"}`}>+</span>
                             </button>
                             <div className={`grid transition-[grid-template-rows] duration-500 ${open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                                <div className="overflow-hidden"><p className="max-w-2xl pb-7 text-[17px] leading-relaxed text-navy-2">{f.a}</p></div>
+                                <div className="overflow-hidden"><p className="t-body max-w-2xl pb-7 text-navy-2">{f.a}</p></div>
                             </div>
                         </li>
                     ))}
@@ -215,7 +215,7 @@ export function NextServices({ slug }: { slug: string }) {
             <div className="wrap">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <p className="eyebrow text-navy-2">Works well with</p>
-                    <a href="/services" className="text-sm font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4">All ten services</a>
+                    <a href="/services" className="text-sm font-semibold underline decoration-lemon-deep decoration-2 underline-offset-4">All services</a>
                 </div>
                 <div className="mt-7 grid gap-4 md:grid-cols-3">
                     {next.map((s) => (

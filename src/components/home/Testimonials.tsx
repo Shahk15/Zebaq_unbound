@@ -10,9 +10,9 @@ export default function Testimonials() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow" data-reveal>Client stories</p>
-            <h2 className="t-xl mt-8"><Split text="Selected Google Reviews" dot /></h2>
+            <h2 className="t-heading mt-8"><Split text="Selected Google Reviews" dot /></h2>
           </div>
-          <p className="max-w-sm text-lg leading-relaxed text-navy-2" data-reveal>
+          <p className="t-body max-w-sm text-navy-2" data-reveal>
             What our clients say about working with ZEBAQ
           </p>
         </div>
@@ -28,18 +28,16 @@ export default function Testimonials() {
               className="flex h-full w-[min(84vw,380px)] shrink-0 snap-start flex-col rounded-[24px] bg-off p-7 text-navy shadow-[0_8px_32px_rgba(10,31,68,.06)] md:col-span-2 md:w-auto"
               style={index >= 3 ? { gridColumnStart: index === 3 ? 2 : 4 } : undefined}
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-navy-2">
-                  <img src="/images/platforms/google.svg" alt="" className="h-5 w-5" />
-                  Google Review
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-navy-2">
+                <img src="/images/platforms/google.svg" alt="" className="h-5 w-5" />
+                Google Review
+              </span>
               <div className="mt-5 text-lg leading-none text-lemon-deep" role="img" aria-label={`${review.rating} out of 5 stars`}>
                 {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
               </div>
-              <h3 className="mt-5 text-xl font-semibold tracking-tight">{review.name}</h3>
+              <h3 className="t-h4 mt-5">{review.name}</h3>
               {review.context && <p className="mt-1 text-sm text-navy-2">{review.context}</p>}
-              <p className="mt-5 leading-relaxed text-navy-2">{review.summary}</p>
+              <p className="t-body mt-5 text-navy-2">{review.summary}</p>
               <blockquote className="mt-auto border-l-4 border-lemon bg-lemon/15 p-4 font-medium leading-relaxed">
                 “{review.excerpt}”
               </blockquote>

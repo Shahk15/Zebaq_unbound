@@ -1,4 +1,3 @@
-
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,7 +16,10 @@ const CHOREO_VH = 240;
 const COVER_VH = 100;
 const STEP = 0.9;
 
-export default function Why() {
+// Space kept below the active item on short screens, in px
+const BOTTOM_GAP = 32;
+
+export default function Why({ copyReady }: { copyReady: boolean }) {
   const root = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
@@ -114,6 +116,9 @@ export default function Why() {
             return;
           }
 
+          // Lock the pinned part to one screen so overflow can be measured
+          pinEl.style.height = "100svh";
+
           // Empty space below the pinned part
           const spacer = spacerRef.current;
 
@@ -192,25 +197,44 @@ export default function Why() {
             },
           });
 
+          const content = q(".why-content")[0] as HTMLElement;
+
+          // How far the content must move up so this item is fully visible.
+          // offsetTop ignores transforms, so the starting y: 140 does not affect it.
+          const getShift = (item?: HTMLElement) => {
+            if (!item) return 0;
+
+            const bottom =
+              content.offsetTop + item.offsetTop + item.offsetHeight;
+
+            // pinEl can be taller than the screen, so cap it to the viewport height
+            const visible = Math.min(pinEl.clientHeight, window.innerHeight);
+
+            return Math.min(0, visible - bottom - BOTTOM_GAP);
+          };
+
           // Reasons rise one by one
           items.forEach((item, i) => {
-            tl.to(
-              item,
-              {
-                y: 0,
-                opacity: 1,
-                duration: 1,
-              },
-              i * STEP
-            ).to(
-              item.querySelector(".why-line"),
-              {
-                scaleX: 1,
-                duration: 0.9,
-                ease: "power2.inOut",
-              },
-              i * STEP
-            );
+            const at = i * STEP;
+
+            tl.to(item, { y: 0, opacity: 1, duration: 1 }, at)
+              .to(
+                item.querySelector(".why-line"),
+                { scaleX: 1, duration: 0.9, ease: "power2.inOut" },
+                at
+              )
+              // Slide the whole center column up only when needed
+              .fromTo(
+                content,
+                { y: () => getShift(items[i - 1]) },
+                {
+                  y: () => getShift(item),
+                  duration: STEP,
+                  ease: "power2.inOut",
+                  immediateRender: false,
+                },
+                at
+              );
           });
 
           // Statues slowly rise and lean toward the center
@@ -255,6 +279,7 @@ export default function Why() {
           );
 
           return () => {
+            pinEl.style.height = "";
             if (spacer) spacer.style.height = "";
           };
         }
@@ -262,7 +287,8 @@ export default function Why() {
 
       return () => mm.revert();
     },
-    { scope: root }
+    // Rebuild the animation after Home.tsx swaps in the new copy
+    { scope: root, dependencies: [copyReady], revertOnUpdate: true }
   );
 
   return (
@@ -276,7 +302,7 @@ export default function Why() {
     >
       <div
         ref={pinRef}
-        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:h-[100svh] min-[821px]:min-h-[560px]"
+        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink min-[821px]:min-h-[560px]"
       >
         {/* Soft blue glow */}
         <div
@@ -286,22 +312,14 @@ export default function Why() {
 
         {/* ===== Statues ===== */}
         <div className="relative z-0 grid grid-cols-2 gap-3 px-[4.4vw] pt-24 min-[821px]:contents">
-
           {/* Left: cracked statue */}
-          <figure
-            className="why-statue-l relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:left-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]"
-          >
+          <figure className="why-statue-l relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:left-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]">
             <div className="mb-3 min-[821px]:absolute min-[821px]:left-[4.4vw] min-[821px]:top-[clamp(92px,12vh,128px)] min-[821px]:z-10 min-[821px]:mb-0 min-[821px]:max-w-[min(19vw,340px)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lemon">
                 [ {WHY_SIDES.left.tag} ]
               </p>
 
-              <p
-                className="mt-2 text-[clamp(16px,1.7vw,26px)] leading-tight text-off"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {WHY_SIDES.left.line}
-              </p>
+              <p className="t-body mt-2 text-off">{WHY_SIDES.left.line}</p>
             </div>
 
             <div className="why-img-l relative mx-auto aspect-[2/3] h-[38svh] min-[821px]:absolute min-[821px]:bottom-[-14%] min-[821px]:left-[-4vw] min-[821px]:mx-0 min-[821px]:h-[min(92%,50vw)]">
@@ -315,20 +333,13 @@ export default function Why() {
           </figure>
 
           {/* Right: perfect statue */}
-          <figure
-            className="why-statue-r relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:right-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]"
-          >
+          <figure className="why-statue-r relative m-0 min-[821px]:absolute min-[821px]:inset-y-0 min-[821px]:right-0 min-[821px]:w-[min(44vw,720px)] [@media(min-width:821px)_and_(max-width:1100px)]:w-[35vw]">
             <div className="mb-3 text-right min-[821px]:absolute min-[821px]:right-[4.4vw] min-[821px]:top-[clamp(92px,12vh,128px)] min-[821px]:z-10 min-[821px]:mb-0 min-[821px]:max-w-[min(19vw,340px)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lemon">
                 [ {WHY_SIDES.right.tag} ]
               </p>
 
-              <p
-                className="mt-2 text-[clamp(16px,1.7vw,26px)] leading-tight text-off"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {WHY_SIDES.right.line}
-              </p>
+              <p className="t-body mt-2 text-off">{WHY_SIDES.right.line}</p>
             </div>
 
             <div className="why-img-r relative mx-auto aspect-[2/3] h-[38svh] min-[821px]:absolute min-[821px]:bottom-[-14%] min-[821px]:right-[-4vw] min-[821px]:mx-0 min-[821px]:h-[min(92%,50vw)]">
@@ -349,21 +360,18 @@ export default function Why() {
         />
 
         {/* ===== Center: heading and four reasons ===== */}
-        <div
-          className=" mt-5 relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7"
-        >
+        <div className="why-content relative z-10 mx-auto mt-5 flex w-full max-w-[400px] flex-1 flex-col items-center justify-center px-6 py-14 text-center min-[821px]:py-0 [@media(min-width:821px)_and_(max-height:700px)]:justify-start [@media(min-width:821px)_and_(max-height:700px)]:pt-7">
+          <h2 className="sr-only">Why Zebaq</h2>
           <p className="eyebrow text-glacier-3" data-reveal>
             Why Zebaq
           </p>
 
-          <h2
-            className="mt-5 text-[clamp(38px,4.4vw,68px)] font-medium leading-[1] tracking-[-0.045em] text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3 [@media(min-width:821px)_and_(max-height:700px)]:text-[clamp(36px,4vw,52px)]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
+          <h3 className="t-h3 mt-5 text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3">
             <Split text="One Team," />
-             <br />
-            <Split text="End-to-End" dot /> 
-          </h2>
+          </h3>
+          <h3 className="t-h3 text-off [@media(min-width:821px)_and_(max-height:700px)]:mt-3">
+            <Split text="End-To-End" dot />
+          </h3>
 
           <ol className="why-list mt-9 w-full [@media(min-width:821px)_and_(max-height:700px)]:mt-4">
             {WHY_ITEMS.map((item, i) => (
@@ -380,13 +388,9 @@ export default function Why() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="mt-2 text-[clamp(17px,1.4vw,21px)] font-medium text-off tracking-[0.05em]">
-                  {item.title}
-                </h3>
+                <h4 className="t-h4 mt-2 text-off">{item.title}</h4>
 
-                <p className="mt-1.5 text-[14px] leading-[1.55] text-glacier-3">
-                  {item.text}
-                </p>
+                <p className="t-body mt-1.5 text-glacier-3">{item.text}</p>
               </li>
             ))}
           </ol>

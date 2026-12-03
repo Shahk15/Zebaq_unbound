@@ -61,15 +61,15 @@ function DottedTitle({ text }: { text: string }) {
 function SlideCopy({ item, index, total }: { item: WorkItem; index: number; total: number }) {
     return (
         <div className="rl-copy flex flex-col">
-            <p className="flex items-baseline gap-3 text-sm text-navy/60">
+            <p className="t-body flex items-baseline gap-3 text-navy/60">
                 <span className="text-[clamp(40px,4.6vw,76px)] font-light leading-none tracking-[-0.06em] text-navy" style={{ fontFamily: "var(--font-display)" }}>{pad(index + 1)}</span>
                 <span>/ {pad(total)}</span>
             </p>
             <p className="mt-[clamp(16px,3svh,32px)] text-[11px] font-semibold uppercase tracking-[0.16em] text-navy/60">{item.sector}</p>
-            <h3 className="mt-3 text-[clamp(36px,min(4.2vw,8.4svh),78px)] font-medium leading-[0.98] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+            <h3 className="t-h3 mt-3">
                 <DottedTitle text={item.title} />
             </h3>
-            <p className="mt-5 max-w-[34ch] text-[clamp(15px,1.1vw,18px)] leading-relaxed text-navy/75">{item.summary}</p>
+            <p className="t-body mt-5 max-w-[34ch] text-navy/75">{item.summary}</p>
             <div className="mt-6 flex flex-wrap gap-2">
                 {item.tags.slice(0, 2).map((t) => <span key={t} className="chip bg-white/60 backdrop-blur">{t}</span>)}
                 <span className="chip bg-white/60 backdrop-blur">{item.year}</span>
@@ -196,7 +196,7 @@ export default function WorkReel() {
             <section id="reel" data-index="02" data-label="Selected work" className="bg-off py-[clamp(72px,12vw,140px)] text-navy">
                 <div className="wrap">
                     <p className="eyebrow" data-reveal>{PAGE_COPY.reelEyebrow}</p>
-                    <h2 className="t-l mt-6"><Split text={PAGE_COPY.reelTitle} dot /></h2>
+                    <h2 className="t-heading mt-6"><Split text={PAGE_COPY.reelTitle} dot /></h2>
                     <div className="mt-12 space-y-5">
                         {FEATURED.map((w, i) => (
                             <article key={w.slug} className="rounded-[28px] p-5 sm:p-8" style={{ backgroundColor: w.surface }} data-reveal>
@@ -216,10 +216,10 @@ export default function WorkReel() {
                 {/* intro panel; the first project waits at its right edge */}
                 <div className="flex w-[50vw] shrink-0 flex-col justify-center pr-[4vw]">
                     <p className="eyebrow">{PAGE_COPY.reelEyebrow}</p>
-                    <h2 className="mt-6 text-[clamp(48px,5.6vw,100px)] font-light leading-[0.98] tracking-[-0.05em]" style={{ fontFamily: "var(--font-display)" }}>
+                    <h2 className="t-heading mt-6">
                         <DottedTitle text={PAGE_COPY.reelTitle} />
                     </h2>
-                    <p className="mt-8 flex items-center gap-3 text-sm text-navy/70">
+                    <p className="t-body mt-8 flex items-center gap-3 text-navy/70">
                         <span className="inline-block h-px w-16 bg-navy/40" /> Keep scrolling · {total} featured projects
                     </p>
                 </div>
@@ -242,12 +242,12 @@ export default function WorkReel() {
             {/* HUD: counter + progress */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
                 <div className="wrap flex items-end justify-between pb-7 text-sm">
-                    <p className="flex items-baseline gap-3">
+                    <p className="t-body flex items-baseline gap-3">
                         <span key={active} className="animate-[fadein_.4s_ease] font-medium tabular-nums">{pad(active + 1)}</span>
                         <span className="text-navy/50">/ {pad(total)}</span>
                         <span key={`t${active}`} className="ml-3 animate-[fadein_.4s_ease] text-navy/70">{FEATURED[active].title}</span>
                     </p>
-                    <p className="text-navy/50">Scroll</p>
+                    <p className="t-body text-navy/50">Scroll</p>
                 </div>
                 <div className="h-[3px] w-full bg-navy/10">
                     <div className="rl-progress h-full origin-left scale-x-0 bg-navy" />
