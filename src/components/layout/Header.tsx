@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MessageCircle } from "lucide-react";
 import { NAV_CTA } from "../../data/shared/navigation";
+import { SITE } from "../../data/home/site";
 import { Pill } from "../common/ui";
 import Magnetic from "../common/Magnetic";
 import Navigation from "./Navigation";
@@ -164,7 +165,7 @@ export default function Header({ play = true }: HeaderProps) {
           <div className="flex items-center gap-3 justify-self-end md:gap-4">
             <div className="hm-item hidden lg:block">
               <Magnetic>
-                <Pill href="#contact" variant="navy">
+                <Pill href={SITE.bookingUrl} variant="navy">
                   {NAV_CTA}
                 </Pill>
               </Magnetic>

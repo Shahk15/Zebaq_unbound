@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { PROCESS } from "../../data/home/process";
+import { SITE } from "../../data/home/site";
 import { Pill, Split } from "../common/ui";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -78,7 +79,7 @@ export default function Process() {
           </div>
           <div className="max-w-sm" data-reveal>
             <p className="text-lg leading-relaxed text-glacier-3">No mystery and no hard sell. You know exactly where you stand after every step.</p>
-            <Pill href="#contact" variant="lemon" className="mt-8">Book a Strategy Call</Pill>
+            <Pill href={SITE.bookingUrl} variant="lemon" className="mt-8">Book a Strategy Call</Pill>
           </div>
         </div>
 

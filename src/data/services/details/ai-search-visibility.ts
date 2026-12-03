@@ -6,6 +6,7 @@ import type {
     WhatYouGetContent,
     WhatWeCoverContent,
 } from "../types";
+import { SITE } from "../../home/site";
 
 const content: {
     hero: HeroContent;
@@ -20,7 +21,7 @@ const content: {
         line1: "Customers now ask AI first.",
         line2: "We make sure it names you",
         text: "AI search visibility for brands that want to be cited, recommended and chosen inside ChatGPT, Gemini, Perplexity and Google AI Overviews. Built on strong SEO foundations, measured every month.",
-        primary: { label: "Book a strategy call", href: "/#contact" },
+        primary: { label: "Book a strategy call", href: SITE.bookingUrl },
         secondary: { label: "View case studies", href: "/work" },
         stats: [
             { value: "4", label: "AI platforms tracked", note: "ChatGPT, Gemini, Perplexity, AI Overviews" },

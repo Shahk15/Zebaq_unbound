@@ -1,6 +1,6 @@
 export const DIAGNOSTIC = [
   { q: "What's your biggest growth challenge right now?", options: ["Not enough qualified leads", "Website traffic isn't converting", "Low visibility on Google or AI search", "Leads aren't turning into customers"] },
-  { q: "Which best describes your business?", options: ["B2B company", "Service business", "Consultant or professional firm", "Marketing agency"] },
+  { q: "Which best describes your business?", options: ["B2B company", "Service business", "Consultant or professional firm", "Marketing agency", "Ecommerce", "Other"] },
   { q: "Which engagement model fits best?", options: ["Project-based", "Monthly managed", "Dedicated talent", "Not sure yet"] },
 ];
 

@@ -1,4 +1,5 @@
 import { SERVICES } from "../shared/services";
+import { SITE } from "../home/site";
 
 export type AboutHeroContent = {
     eyebrow: string;
@@ -58,7 +59,7 @@ export const ABOUT_HERO: AboutHeroContent = {
     line1: "A hands-on digital marketing",
     line2: "and AI team",
     text: "ZEBAQ brings search, outreach, social content, web development and automation together in one delivery team. We start with how your customers find, evaluate and buy from you, then agree what your team needs us to own.",
-    primary: { label: "Book a strategy call", href: "/contact" },
+    primary: { label: "Book a strategy call", href: SITE.bookingUrl },
     secondary: { label: "Meet the team", href: "/team" },
 };
 

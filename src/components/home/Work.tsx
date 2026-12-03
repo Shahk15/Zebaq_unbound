@@ -166,7 +166,7 @@ export default function Work() {
     <section
       ref={sectionRef}
       id="work"
-      data-index="07"
+      data-index="09"
       data-label="Featured Work & Results"
       className="on-light group/work relative z-10 bg-off text-navy"
     >

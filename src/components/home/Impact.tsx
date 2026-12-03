@@ -371,7 +371,7 @@ export default function Impact() {
     <section
       ref={sectionRef}
       data-over
-      data-index="04"
+      data-index="06"
       data-label="Impact & Global Reach"
       className="on-light relative overflow-hidden pb-[clamp(50px,6vw,90px)] pt-[clamp(75px,9vw,120px)]"
     >

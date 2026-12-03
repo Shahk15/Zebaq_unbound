@@ -23,8 +23,6 @@ import { HERO } from "../data/home/hero";
 import { SERVICES } from "../data/shared/services";
 import { AUDIENCES } from "../data/home/audiences";
 import { CASES } from "../data/home/cases";
-import { TESTIMONIALS } from "../data/shared/testimonials";
-import { VIDEOS } from "../data/shared/videos";
 import { TECH } from "../data/home/tech";
 import { WHY_ITEMS, WHY_SIDES } from "../data/home/why";
 import { MODELS } from "../data/home/models";
@@ -60,8 +58,6 @@ export default function Home({ play }: HomeProps) {
         const serviceOriginal = SERVICES.map((item) => ({ ...item, bullets: [...item.bullets], tags: [...item.tags] }));
         const audienceOriginal = AUDIENCES.map((item) => ({ ...item, tags: [...item.tags] }));
         const caseOriginal = CASES.map((item) => ({ ...item, media: item.media ? { ...item.media } : undefined }));
-        const testimonialOriginal = TESTIMONIALS.map((item) => ({ ...item }));
-        const videoOriginal = VIDEOS.map((item) => ({ ...item }));
         const techOriginal = TECH.map((item) => ({ ...item, items: [...item.items] }));
         const whySidesOriginal = { left: { ...WHY_SIDES.left }, right: { ...WHY_SIDES.right } };
         const whyItemsOriginal = WHY_ITEMS.map((item) => ({ ...item }));
@@ -152,32 +148,6 @@ export default function Home({ play }: HomeProps) {
             href: "/work/royal-blessings",
         });
 
-        TESTIMONIALS.forEach((item) => {
-            if (item.company === "Add company") item.company = "";
-        });
-
-        // Tip: rename these files without spaces (for example review-1.mp4) and compress them with faststart
-        VIDEOS.splice(0, VIDEOS.length,
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "Why we recommend ZEBAQ",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.33.mp4",
-            },
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "How ZEBAQ helped us",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.34.mp4",
-            },
-            {
-                name: "Client name",
-                company: "Company",
-                caption: "What changed after working together",
-                src: "/videos/work/Review/WhatsApp Video 2026-11-25 at 15.43.35.mp4",
-            },
-        );
-
         TECH.splice(0, TECH.length,
             { group: "CRM and sales", items: ["HubSpot", "GoHighLevel", "Salesforce", "ClickFunnels"] },
             { group: "AI and workflow automation", items: ["OpenAI", "Zapier", "Make", "n8n"] },
@@ -220,7 +190,6 @@ export default function Home({ play }: HomeProps) {
         });
         Object.assign(FINAL, {
             title: "Let’s decide what to work on first",
-            sub: "In 30 minutes, we’ll review your growth goal, where you’re losing opportunities and what we’d prioritize first.",
             cta: "Book a Strategy Call",
         });
         Object.assign(DIAGNOSTIC[0], {
@@ -280,7 +249,7 @@ export default function Home({ play }: HomeProps) {
                 servicesHeading.replaceChildren(split);
             }
 
-            const impactSection = root.current?.querySelector<HTMLElement>("section[data-index='04']");
+            const impactSection = root.current?.querySelector<HTMLElement>("section[data-index='06']");
             if (impactSection) {
                 const impactHeading = impactSection.querySelector("h2");
                 if (impactHeading) {
@@ -345,21 +314,6 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const testimonials = root.current?.querySelector<HTMLElement>("section[data-label='Written Testimonials']");
-            if (testimonials && !testimonials.querySelector("[data-home-doc-copy='testimonials']")) {
-                const heading = testimonials.querySelector("h2");
-                if (heading) {
-                    const copy = document.createElement("p");
-                    copy.dataset.homeDocCopy = "testimonials";
-                    copy.className = "mt-6 max-w-xl text-[17px] leading-relaxed text-navy-2";
-                    copy.textContent = "Hear from clients about how we work, what we delivered and what changed for their business.";
-                    heading.parentElement?.insertAdjacentElement("afterend", copy);
-                }
-                // The "company · service" line is now built inside Testimonials.tsx, so no DOM patching here
-            }
-
-            // The video section (data-index 09) stays visible. It is styled in the effect below.
-
             const tech = root.current?.querySelector<HTMLElement>("[data-index='10']");
             if (tech) {
                 const paragraph = tech.querySelector(".max-w-xs");
@@ -368,7 +322,7 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const impact = root.current?.querySelector<HTMLElement>("[data-index='04']");
+            const impact = root.current?.querySelector<HTMLElement>("[data-index='06']");
             if (impact) {
                 // Class names with brackets are matched through the class attribute, not as a class selector
                 const paragraph = impact.querySelector("[data-reveal][class*='max-w-[310px]']");
@@ -391,32 +345,6 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const contact = root.current?.querySelector<HTMLElement>("#contact");
-            if (contact && !contact.querySelector("[data-home-doc-copy='calendar']")) {
-                const left = contact.querySelector(".lg\\:sticky");
-                if (left) {
-                    const copy = document.createElement("p");
-                    copy.dataset.homeDocCopy = "calendar";
-                    copy.className = "mt-7 max-w-lg text-[17px] leading-relaxed text-glacier-2";
-                    copy.textContent = "In 30 minutes, we’ll review your growth goal, where you’re losing opportunities and what we’d prioritize first.";
-                    const email = left.querySelector("a");
-                    email?.insertAdjacentElement("beforebegin", copy);
-
-                    const brief = document.createElement("p");
-                    brief.className = "mt-4 max-w-lg text-[15px] leading-relaxed text-glacier-3";
-                    brief.textContent = "Prefer to send a brief? Tell us what you sell, who you want to reach and what you’d like to improve.";
-                    copy.insertAdjacentElement("afterend", brief);
-
-                    const calendar = document.createElement("a");
-                    calendar.href = "https://calendly.com/zebaq/30min";
-                    calendar.target = "_blank";
-                    calendar.rel = "noreferrer";
-                    calendar.className = "mt-7 inline-flex items-center rounded-full bg-lemon px-6 py-3 text-sm font-semibold text-navy";
-                    calendar.textContent = "Book a Strategy Call";
-                    brief.insertAdjacentElement("afterend", calendar);
-                }
-            }
-
             const footer = document.querySelector<HTMLElement>("footer");
             if (footer) {
                 replaceText("Digital experiences. Real growth.", "ZEBAQ digital marketing and AI services");
@@ -434,8 +362,6 @@ export default function Home({ play }: HomeProps) {
             SERVICES.splice(0, SERVICES.length, ...serviceOriginal);
             AUDIENCES.splice(0, AUDIENCES.length, ...audienceOriginal);
             CASES.splice(0, CASES.length, ...caseOriginal);
-            TESTIMONIALS.splice(0, TESTIMONIALS.length, ...testimonialOriginal);
-            VIDEOS.splice(0, VIDEOS.length, ...videoOriginal);
             TECH.splice(0, TECH.length, ...techOriginal);
             Object.assign(WHY_SIDES.left, whySidesOriginal.left);
             Object.assign(WHY_SIDES.right, whySidesOriginal.right);
@@ -451,26 +377,6 @@ export default function Home({ play }: HomeProps) {
 
     useEffect(() => {
         if (!copyReady) return;
-
-        const section = root.current?.querySelector<HTMLElement>("[data-index='09']");
-        if (!section) return;
-
-        section.querySelectorAll<HTMLImageElement>("button > img").forEach((image) => {
-            image.style.opacity = "0";
-        });
-
-        const cards = section.querySelectorAll<HTMLVideoElement>("button video");
-        cards.forEach((video) => {
-            video.muted = true;
-            video.loop = true;
-            video.playsInline = true;
-            video.preload = "auto";
-            video.style.opacity = "1";
-            video.style.objectFit = "contain";
-            video.style.objectPosition = "center";
-            video.style.background = "#071631";
-            video.play().catch(() => { });
-        });
 
         const refresh = window.requestAnimationFrame(() => {
             ScrollTrigger.refresh();
@@ -588,13 +494,13 @@ export default function Home({ play }: HomeProps) {
             <Header />
             <main>
                 <Hero play={play} />
+                <Videos />
+                <Testimonials />
                 <Logos />
                 <Impact />
                 <Services />
                 <Audiences />
                 <Work />
-                <Testimonials />
-                <Videos />
                 <Tech />
                 <Why />
                 <Models />

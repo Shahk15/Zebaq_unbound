@@ -5,12 +5,13 @@ import { useGSAP } from "@gsap/react";
 import { Split } from "../common/ui";
 import { AutoCarousel } from "../common/fx";
 import { FEATURED, PAGE_COPY, WORK_FILTERS, WORK_ITEMS, YEARS } from "../../data/work";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // CTA text and links for this hero (change here)
 const CTA = {
-    primary: { label: "Book a strategy call", href: "/#contact" },
+    primary: { label: "Book a strategy call", href: SITE.bookingUrl },
     secondary: { label: "See the projects", href: "#reel" },
 };
 

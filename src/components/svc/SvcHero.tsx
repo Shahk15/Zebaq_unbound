@@ -7,6 +7,7 @@ import { Cta, Logo, NameField } from "./ui";
 import { useBiz } from "./store";
 import { photo } from "./util";
 import type { ServicePageContent } from "../../data/services/page-types";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -59,7 +60,7 @@ export default function SvcHero({ data }: { data: ServicePageContent["hero"] }) 
                     <NameField className="sv-name mt-8 max-w-[420px]" />
                     <div className="sv-cta mt-6 flex flex-wrap gap-3">
                         <Cta href="#demo" tone="navy">Show me how it works</Cta>
-                        <Cta href="#book" tone="ghost">Book a Strategy Call</Cta>
+                        <Cta href={SITE.bookingUrl} tone="ghost">Book a Strategy Call</Cta>
                     </div>
                 </div>
 

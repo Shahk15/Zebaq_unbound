@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { NAV, SERVICE_LINKS } from "../../data/shared/navigation";
+import { SITE } from "../../data/home/site";
 import type { NavItem, NavKey } from "../../data/shared/navigation";
 import { Pill } from "../common/ui";
 import NavIcon, { ArrowRight } from "../common/NavIcon";
@@ -103,7 +104,7 @@ function ServicesPanel({ open, onNavigate }: PanelProps) {
                             <p className="mt-1 text-sm text-white/55">Tell us your goal and we will map the right services.</p>
                         </div>
                         <span onClick={onNavigate}>
-                            <Pill href="#contact" variant="lemon">
+                            <Pill href={SITE.bookingUrl} variant="lemon">
                                 Book a call
                             </Pill>
                         </span>

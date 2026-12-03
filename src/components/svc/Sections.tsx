@@ -11,6 +11,7 @@ import type { ServicePageContent } from "../../data/services/page-types";
 import { Cta, Heading, Logo, NameField, Note, Photo } from "./ui";
 import { useBiz } from "./store";
 import { photo } from "./util";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -169,7 +170,7 @@ export function CtaBand({ text, label }: { text: string; label: string }) {
         <section className="relative z-10 bg-lemon py-[clamp(28px,3vw,44px)] text-navy">
             <div className="wrap flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
                 <p className="max-w-[24ch] text-[clamp(26px,2.6vw,44px)] font-medium leading-[1.04] tracking-[-0.04em]" style={{ fontFamily: "var(--font-display)" }}>{text.replace("{biz}", biz)}</p>
-                <Cta tone="navy">{label}</Cta>
+                <Cta href={SITE.bookingUrl} tone="navy">{label}</Cta>
             </div>
         </section>
     );

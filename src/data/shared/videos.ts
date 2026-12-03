@@ -1,37 +1,41 @@
 export type VideoItem = {
   name: string;
   company: string;
-  caption: string;
-  // Video file: put it in public/videos/ and write "/videos/name.mp4", or use a full https:// link.
-  // This one also plays as a muted preview when the card is hovered.
-  src?: string;
-  // Or a YouTube link (watch, youtu.be or shorts) or just the 11 character video id.
+  // YouTube link (watch, youtu.be or shorts) or just the 11 character video id.
   youtube?: string;
-  // Card picture shown before hover (public/images/videos/name.jpg). Optional.
+  // Optional override for the YouTube thumbnail.
   poster?: string;
 };
 
-// Replace the placeholder entries with real clients.
 export const VIDEOS: VideoItem[] = [
   {
-    name: "Client name",
-    company: "Company",
-    caption: "How ZEBAQ helped us…",
-    src: "",
-    poster: "",
+    name: "Eric K. King",
+    company: "VetsWhatsNext",
+    youtube: "c7MZyXnzkag",
   },
   {
-    name: "Client name",
-    company: "Company",
-    caption: "What changed after working together…",
-    youtube: "",
-    poster: "",
+    name: "New Era Wipes Company",
+    company: "",
+    youtube: "MDlFwD2KOwU",
   },
   {
-    name: "Client name",
-    company: "Company",
-    caption: "Why we'd recommend ZEBAQ…",
-    src: "",
-    poster: "",
+    name: "Rick Morgan",
+    company: "Franchise Consultant",
+    youtube: "qOsQTT-ep2o",
+  },
+  {
+    name: "Bright Owl Tutoring",
+    company: "",
+    youtube: "EVUrfB7D2mc",
+  },
+  {
+    name: "Neil Israel",
+    company: "Sketchology USA",
+    youtube: "YaSTcnnwQso",
+  },
+  {
+    name: "Disha & Isha Home Decor",
+    company: "",
+    youtube: "t9xw4Ky20zM",
   },
 ];  

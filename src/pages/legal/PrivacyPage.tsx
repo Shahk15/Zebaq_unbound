@@ -236,7 +236,7 @@ export default function PrivacyPage() {
                                     <div className="rounded-xl border-l-2 border-lemon-deep bg-navy/[0.035] px-6 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-lemon hover:bg-lemon/15 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)]">
                                         <h3 className="mb-4 text-[20px] font-semibold text-navy md:text-[22px]">How do I withdraw my consent?</h3>
                                         <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
-                                            If after you opt-in, you change your mind, you may withdraw your consent for us to contact you, for the continued collection, use or disclosure of your information, at anytime, by contacting us at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="mailto:peppy.reply@zebaqweb.com">peppy.reply@zebaqweb.com</a> or mailing us at: HIG-147, Lumbini Vihar, Bhubaneswar, Odisha 751021, India.
+                                            If after you opt-in, you change your mind, you may withdraw your consent for us to contact you, for the continued collection, use or disclosure of your information, at anytime, by contacting us at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="mailto:peppy.reply@zebaqweb.com">peppy.reply@zebaqweb.com</a> or mailing us at: HIG- 147, Lumbini Vihar, Niladri Vihar, Chandrasekharpur, Bhubaneswar, Odisha 751021, India.
                                         </p>
                                     </div>
                                 </div>
@@ -315,12 +315,12 @@ export default function PrivacyPage() {
 
                             <Section id="contact" number="10" title="Questions and Contact Information">
                                 <p className="text-[18px] leading-[1.75] text-navy/75 md:text-[19px]">
-                                    If you would like to: access, correct, amend or delete any personal information we have about you, register a complaint, or simply want more information contact our Privacy Compliance Officer at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="mailto:peppy.reply@zebaqweb.com">peppy.reply@zebaqweb.com</a> or by mail at HIG-147, Lumbini Vihar, Bhubaneswar, Odisha 751021, India.
+                                    If you would like to: access, correct, amend or delete any personal information we have about you, register a complaint, or simply want more information contact our Privacy Compliance Officer at <a className="font-semibold underline decoration-navy/20 underline-offset-4 hover:decoration-navy" href="mailto:peppy.reply@zebaqweb.com">peppy.reply@zebaqweb.com</a> or by mail at HIG- 147, Lumbini Vihar, Niladri Vihar, Chandrasekharpur, Bhubaneswar, Odisha 751021, India.
                                 </p>
                                 <div className="mt-7 grid overflow-hidden rounded-2xl border border-navy/10 transition-all duration-300 hover:-translate-y-1 hover:border-lemon-deep/50 hover:shadow-[0_12px_30px_rgba(10,31,68,0.08)] md:grid-cols-[1fr_auto]">
                                     <div className="px-5 py-5">
                                         <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-navy/40">Privacy Compliance Officer</p>
-                                        <p className="mt-2 text-sm font-semibold text-navy">Lumbini Vihar, Bhubaneswar, Odisha 751021, India</p>
+                                        <p className="mt-2 text-sm font-semibold text-navy">HIG- 147, Lumbini Vihar, Niladri Vihar, Chandrasekharpur, Bhubaneswar, Odisha 751021, India</p>
                                         <p className="mt-1 text-xs text-navy/55">Re: Privacy Compliance Officer</p>
                                     </div>
                                     <a href="mailto:peppy.reply@zebaqweb.com" className="flex items-center justify-center gap-3 bg-navy px-5 py-5 text-sm font-semibold text-off md:min-w-44">

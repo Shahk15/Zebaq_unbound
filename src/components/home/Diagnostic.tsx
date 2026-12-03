@@ -104,7 +104,7 @@ export default function LeadForm() {
             {recommended.map((s) => <li key={s.n} className="flex items-center justify-between py-3.5 text-lg">{s.short}<span className="text-sm text-navy-2">{s.n}</span></li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => setStage("contact")} className="pill pill-navy">Book my strategy call <span className="pill-ic"><Arrow size={16} /></span></button>
+            <button onClick={() => setStage("contact")} className="pill pill-navy">Continue to contact details <span className="pill-ic"><Arrow size={16} /></span></button>
             <button onClick={reset} className="pill pill-ghost">Start over <span className="pill-ic"><Arrow size={16} /></span></button>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function LeadForm() {
           <input type="text" name="company_url_hp" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
           <button disabled={sending} className="pill pill-navy mt-7 w-full justify-between disabled:opacity-60">
-            {sending ? "Sending…" : "Book a Strategy Call"} <span className="pill-ic"><Arrow size={16} /></span>
+            {sending ? "Sending…" : "Send my enquiry"} <span className="pill-ic"><Arrow size={16} /></span>
           </button>
           <p className="mt-4 text-center text-sm text-navy-2">No spam. No pressure. Reply within one business day.</p>
         </form>
@@ -130,12 +130,21 @@ export default function LeadForm() {
 
       {stage === "done" && (
         <div className="mt-8 animate-[fadein_.5s_ease]">
-          <h3 className={H}>Thank you. Here's what happens next.</h3>
-          <ol className="mt-7 space-y-4">
-            {["A strategist reviews your answers and current website.", "Within one business day you get a short note on priority gaps.", "If it's useful, we book a 30-minute call. If not, you keep the insight."].map((t, i) => (
-              <li key={t} className="flex gap-4 text-lg"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lemon text-sm font-bold">{i + 1}</span>{t}</li>
-            ))}
-          </ol>
+          {ENDPOINT ? (
+            <>
+              <h3 className={H}>Thank you. Here's what happens next.</h3>
+              <ol className="mt-7 space-y-4">
+                {["A strategist reviews your answers and current website.", "Within one business day you get a short note on priority gaps.", "If it's useful, we book a 30-minute call. If not, you keep the insight."].map((t, i) => (
+                  <li key={t} className="flex gap-4 text-lg"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lemon text-sm font-bold">{i + 1}</span>{t}</li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <>
+              <h3 className={H}>Almost there: send your email to complete your enquiry.</h3>
+              <p className="mt-4 text-lg leading-relaxed text-navy-2">Your email app should open with your answers. Press Send there; your enquiry has not been submitted to ZEBAQ yet.</p>
+            </>
+          )}
         </div>
       )}
     </div>

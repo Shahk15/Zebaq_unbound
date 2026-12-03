@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { HERO } from "../../data/home/hero";
+import { SITE } from "../../data/home/site";
 import { IMAGES } from "../../data/home/images";
 import { MARKETS, STATS } from "../../data/home/impact";
 import { Dot, Pill, Verify } from "../common/ui";
@@ -143,7 +144,7 @@ export default function Hero({ play }: { play: boolean }) {
           <div className="max-w-[360px]">
             <p className="hz-fade text-[clamp(15px,2.2vh,19px)] leading-relaxed text-navy">{HERO.sub}</p>
             <div className="hz-fade mt-[2.5vh] flex flex-wrap gap-3">
-              <Pill href="#contact" variant="navy">{HERO.primary}</Pill>
+              <Pill href={SITE.bookingUrl} variant="navy">{HERO.primary}</Pill>
               <Pill href="#services" variant="ghost" className="hidden text-navy xl:inline-flex">{HERO.secondary}</Pill>
             </div>
           </div>

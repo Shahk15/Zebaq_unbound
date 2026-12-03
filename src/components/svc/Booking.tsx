@@ -6,7 +6,7 @@ import { Chips, Logo, Note } from "./ui";
 import { setPlan, useVisitor } from "./store";
 
 const ENDPOINT: string = import.meta.env.VITE_LEAD_ENDPOINT || SITE.leadEndpoint;
-const CALENDLY = "https://calendly.com/zebaq/30min";
+const CALENDLY = SITE.bookingUrl;
 const MODES = ["Pick a time", "Request a callback"] as const;
 const MEET = ["Video meeting", "Phone call"] as const;
 const WHEN = ["Morning", "Afternoon", "Evening"] as const;
@@ -115,7 +115,7 @@ export function BookingCard({ slug, openCalendar = false }: { slug?: string; ope
 export default function Booking({ slug }: { slug: string }) {
     return (
         <section id="book" data-booking data-dark className="relative overflow-hidden bg-ink py-[clamp(80px,10vw,150px)] text-off">
-            {/* the header's "Book a call" button points at #contact */}
+            {/* The header contact link targets this section on service pages. */}
             <span id="contact" className="absolute top-0" />
             <div className="pointer-events-none absolute -left-[10%] bottom-[-30%] h-[80%] w-[60%] rounded-full bg-[radial-gradient(circle,rgba(245,234,59,.14),transparent_65%)]" />
             <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-[5vw]">
@@ -127,7 +127,7 @@ export default function Booking({ slug }: { slug: string }) {
                             <li key={t} className="flex gap-5 border-t border-white/10 py-5 text-lg"><span className="text-lemon tabular-nums">0{i + 1}</span>{t}</li>
                         ))}
                     </ol>
-                    <p className="mt-4 text-glacier-2">In 30 minutes, we’ll review your growth goal, where you’re losing opportunities and what we’d prioritize first. Prefer to send a brief? Tell us what you sell, who you want to reach and what you’d like to improve.</p>
+                    <p className="mt-4 text-glacier-2">Prefer to send a brief? Tell us what you sell, who you want to reach and what you’d like to improve.</p>
                 </div>
 
                 <div className="rounded-[32px] bg-off p-[clamp(22px,2.6vw,44px)] text-navy"><BookingCard slug={slug} /></div>

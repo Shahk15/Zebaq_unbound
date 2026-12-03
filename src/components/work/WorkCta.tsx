@@ -6,6 +6,7 @@ import DotWave from "../common/DotWave";
 import { Split } from "../common/ui";
 import { AutoCarousel } from "../common/fx";
 import { PAGE_COPY, FEATURED } from "../../data/work";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -61,7 +62,7 @@ export default function WorkCta() {
                 </h2>
                 <p className="mx-auto mt-8 max-w-xl text-[clamp(15px,1.2vw,19px)] leading-relaxed text-glacier-2" data-reveal>{PAGE_COPY.ctaSub}</p>
                 <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
-                    <a href="/#contact" className="group inline-flex items-center gap-4 rounded-full bg-lemon py-2 pl-7 pr-2 text-base font-medium text-navy transition-colors hover:bg-off">
+                    <a href={SITE.bookingUrl} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-4 rounded-full bg-lemon py-2 pl-7 pr-2 text-base font-medium text-navy transition-colors hover:bg-off">
                         Book a strategy call
                         <span className="grid h-11 w-11 place-items-center rounded-full bg-navy text-lemon transition-transform duration-500 group-hover:rotate-45"><ArrowIcon /></span>
                     </a>

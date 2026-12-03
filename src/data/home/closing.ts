@@ -1,6 +1,6 @@
 export const FINAL = {
   title: "Let's Build a Solution That Fits Your Business.",
-  sub: "Tell us where you want to grow. A strategist replies within one business day with practical next steps — no pressure to commit.",
+  sub: "Answer a few quick questions to get a tailored view of where your business may have its biggest growth gap.",
   cta: "Book a Strategy Call",
 };
 

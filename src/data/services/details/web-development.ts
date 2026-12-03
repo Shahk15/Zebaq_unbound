@@ -6,6 +6,7 @@ import type {
     WhatYouGetContent,
     WhatWeCoverContent,
 } from "../types";
+import { SITE } from "../../home/site";
 
 const content: {
     hero: HeroContent;
@@ -20,7 +21,7 @@ const content: {
         line1: "Websites built fast.",
         line2: "Built to convert",
         text: "Dynamic, responsive and AI-ready websites, custom applications and e-commerce, engineered with clean code and a clear goal: turning visitors into enquiries.",
-        primary: { label: "Book a strategy call", href: "/#contact" },
+        primary: { label: "Book a strategy call", href: SITE.bookingUrl },
         secondary: { label: "View case studies", href: "/work" },
         stats: [
             { value: "4", label: "Core platforms", note: "React, Next.js, WordPress and Shopify" },

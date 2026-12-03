@@ -68,7 +68,7 @@ function HomePanel({ onClose }: PanelProps) {
             </p>
             <div className="mm-p-item flex flex-wrap items-center gap-6">
                 <span onClick={onClose}>
-                    <Pill href="#contact" variant="lemon">
+                    <Pill href={SITE.bookingUrl} variant="lemon">
                         {NAV_CTA}
                     </Pill>
                 </span>
@@ -439,7 +439,7 @@ export default function MegaMenu({ open, originRef, onClose }: MegaMenuProps) {
                         {!isDesktop && (
                             <div className="mm-fade mt-6">
                                 <span onClick={onClose}>
-                                    <Pill href="#contact" variant="lemon">
+                                    <Pill href={SITE.bookingUrl} variant="lemon">
                                         {NAV_CTA}
                                     </Pill>
                                 </span>

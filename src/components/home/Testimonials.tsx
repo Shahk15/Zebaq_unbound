@@ -1,72 +1,63 @@
-import { useEffect, useState } from "react";
 import { TESTIMONIALS } from "../../data/shared/testimonials";
-import { Arrow, Split, Verify } from "../common/ui";
+import { Split } from "../common/ui";
 
-// 08 — Written testimonials: auto-advancing, with a progress ring per quote.
+const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/Zebaq+PVT+LTD/@20.322407,85.8078832,17z/data=!4m8!3m7!1s0x3a1909c7ca0d70c3:0xc3ace45edda9fafa!8m2!3d20.322407!4d85.8078832!9m1!1b1!16s%2Fg%2F11k6fkdng9";
+
 export default function Testimonials() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const n = TESTIMONIALS.length;
-  const t = TESTIMONIALS[i];
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setTimeout(() => setI((v) => (v + 1) % n), 7000);
-    return () => clearTimeout(id);
-  }, [i, paused, n]);
-
   return (
-    <section data-index="08" data-label="Written Testimonials" className="on-light section bg-glacier" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <section data-index="04" data-label="Written Testimonials" className="on-light section bg-glacier">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="eyebrow" data-reveal>Client stories</p>
-            <h2 className="t-xl mt-8"><Split text="What our clients say" dot /></h2>
+            <h2 className="t-xl mt-8"><Split text="Selected Google Reviews" dot /></h2>
           </div>
-          <div className="flex items-center gap-4" data-reveal>
-            <span className="tabular-nums text-navy-2">0{i + 1} / 0{n}</span>
-            {/* Only the arrow rotates, so the round button and its ring stay perfectly circular */}
-            <button
-              onClick={() => setI((i - 1 + n) % n)}
-              aria-label="Previous testimonial"
-              className="grid h-14 w-14 place-items-center rounded-full shadow-[inset_0_0_0_1px_rgba(10,31,68,.25)] transition-colors duration-300 hover:bg-navy hover:text-off"
-            >
-              <span className="block rotate-[-135deg]"><Arrow /></span>
-            </button>
-            <button
-              onClick={() => setI((i + 1) % n)}
-              aria-label="Next testimonial"
-              className="grid h-14 w-14 place-items-center rounded-full bg-navy text-off transition-colors duration-300 hover:bg-lemon hover:text-navy"
-            >
-              <span className="block rotate-45"><Arrow /></span>
-            </button>
-          </div>
+          <p className="max-w-sm text-lg leading-relaxed text-navy-2" data-reveal>
+            What our clients say about working with ZEBAQ
+          </p>
         </div>
 
-        <figure className="relative mt-16 overflow-hidden rounded-[32px] bg-off p-8 md:p-16" data-zoom>
-          <span className="pointer-events-none absolute -right-6 -top-16 select-none text-[340px] leading-none text-glacier-2" style={{ fontFamily: "var(--font-display)" }} aria-hidden="true">”</span>
-          <div className="relative flex gap-1 text-lemon-deep" aria-label="5 out of 5">★★★★★</div>
-          <blockquote key={i} className="relative mt-8 max-w-[28ch] animate-[fadein_.6s_ease] text-[clamp(30px,4vw,64px)] font-medium leading-[1.06] tracking-[-0.045em]" style={{ fontFamily: "var(--font-display)" }}>
-            “{t.quote}”
-          </blockquote>
-          <figcaption className="relative mt-12 flex flex-wrap items-center gap-4">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-navy text-lg font-semibold text-off">{t.name[0]}</span>
-            <span>
-              <span className="block text-lg font-semibold">{t.name}<Verify on={t.verify} /></span>
-              {/* Skips an empty company so there is never a stray separator */}
-              <span className="block text-sm text-navy-2">{[t.company, t.service].filter(Boolean).join(" · ")}</span>
-            </span>
-          </figcaption>
-          <div className="relative mt-10 flex gap-2">
-            {TESTIMONIALS.map((_, k) => (
-              <button key={k} onClick={() => setI(k)} aria-label={`Testimonial ${k + 1}`} className="h-1 flex-1 overflow-hidden rounded-full bg-navy/10">
-                <span key={`${i}-${k}`} className="block h-full origin-left bg-navy" style={{ transform: k < i ? "scaleX(1)" : "scaleX(0)", animation: k === i && !paused ? "grow 7s linear forwards" : undefined }} />
-              </button>
-            ))}
-          </div>
-        </figure>
+        <div
+          className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 md:auto-rows-fr md:grid md:grid-cols-6 md:gap-6 md:overflow-visible md:pb-0"
+          role="region"
+          aria-label="Selected Google Reviews. Swipe horizontally on mobile."
+        >
+          {TESTIMONIALS.map((review, index) => (
+            <article
+              key={review.name}
+              className="flex h-full w-[min(84vw,380px)] shrink-0 snap-start flex-col rounded-[24px] bg-off p-7 text-navy shadow-[0_8px_32px_rgba(10,31,68,.06)] md:col-span-2 md:w-auto"
+              style={index >= 3 ? { gridColumnStart: index === 3 ? 2 : 4 } : undefined}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-navy-2">
+                  <img src="/images/platforms/google.svg" alt="" className="h-5 w-5" />
+                  Google Review
+                </span>
+              </div>
+              <div className="mt-5 text-lg leading-none text-lemon-deep" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
+              </div>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight">{review.name}</h3>
+              {review.context && <p className="mt-1 text-sm text-navy-2">{review.context}</p>}
+              <p className="mt-5 leading-relaxed text-navy-2">{review.summary}</p>
+              <blockquote className="mt-auto border-l-4 border-lemon bg-lemon/15 p-4 font-medium leading-relaxed">
+                “{review.excerpt}”
+              </blockquote>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 flex justify-end">
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 font-semibold text-off transition-colors hover:bg-lemon hover:text-navy"
+          >
+            View all Google Reviews <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <style>{`@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
     </section>
   );
 }

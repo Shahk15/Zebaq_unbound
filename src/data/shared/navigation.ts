@@ -72,10 +72,16 @@ export const NAV_CTA = "Book a Strategy Call";
 
 export const CONTACT_EMAIL = SITE.email;
 
+export const WHATSAPP_CONTACTS = [
+    { label: "North America WhatsApp", phone: "+1 (647) 493-8552", href: "https://wa.me/16474938552" },
+    { label: "India WhatsApp", phone: "+91 70089 40803", href: "https://wa.me/917008940803" },
+] as const;
+
 export const SOCIALS = [
-    { label: "LinkedIn", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "X", href: "#" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/zebaq" },
+    { label: "Instagram", href: "https://www.instagram.com/zebaqweb/" },
+    { label: "Facebook", href: "https://www.facebook.com/ZebaqWeb" },
+    { label: "YouTube", href: "https://www.youtube.com/@zebaqweb5281" },
 ];
 
 // One icon per service (matched by slug)
