@@ -70,7 +70,7 @@ export default function Process() {
   );
 
   return (
-    <section id="how" ref={root} data-dark data-index="14" data-label="How We Work" className="grain relative bg-ink text-off">
+    <section id="how" ref={root} data-dark data-index="15" data-label="How We Work" className="grain relative bg-ink text-off">
       <div className="wrap section">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>

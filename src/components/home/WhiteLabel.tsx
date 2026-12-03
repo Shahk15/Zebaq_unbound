@@ -88,7 +88,7 @@ export default function WhiteLabel() {
   return (
     <section
       ref={sectionRef}
-      data-index="16"
+      data-index="17"
       data-label="White-Label Partnerships"
       className="on-light bg-off pb-[clamp(48px,5vw,80px)] pt-[clamp(4px,1vw,16px)]"
     >

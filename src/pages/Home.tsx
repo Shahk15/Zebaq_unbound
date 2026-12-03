@@ -316,7 +316,7 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const tech = root.current?.querySelector<HTMLElement>("[data-index='11']");
+            const tech = root.current?.querySelector<HTMLElement>("[data-index='12']");
             if (tech) {
                 const paragraph = tech.querySelector(".max-w-xs");
                 if (paragraph) {

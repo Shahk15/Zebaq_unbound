@@ -125,7 +125,7 @@ export function ScrollProgress() {
   return <div ref={bar} className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-lemon" />;
 }
 
-/* ── Live section index (bottom-left): "05 / 16 — Core Services" ──── */
+/* ── Live section index (bottom-left): "05 / 18 — Core Services" ──── */
 export function SectionIndex() {
   const [cur, setCur] = useState<{ n: string; label: string; dark: boolean } | null>(null);
   useEffect(() => {
@@ -147,7 +147,7 @@ export function SectionIndex() {
   if (!cur || cur.n === "02") return null; // hero has its own footer line
   return (
     <div className={`pointer-events-none fixed bottom-6 left-[clamp(16px,3.2vw,64px)] z-[65] hidden items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 lg:flex ${cur.dark ? "text-glacier-2" : "text-navy-2"}`}>
-      <span className="tabular-nums">{cur.n} / 16</span>
+      <span className="tabular-nums">{cur.n} / 18</span>
       <span className="h-px w-8 bg-current opacity-50" />
       <span key={cur.label} className="animate-[fadein_.5s_ease]">{cur.label}</span>
     </div>

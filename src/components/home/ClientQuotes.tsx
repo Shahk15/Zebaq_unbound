@@ -16,7 +16,7 @@ export default function ClientQuotes() {
 
   return (
     <section
-      data-index="08"
+      data-index="09"
       data-label="What Our Clients Say"
       className="on-light section bg-glacier"
       onPointerEnter={() => setPaused(true)}

@@ -7,7 +7,7 @@ import { Split } from "../common/ui";
 export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" data-index="15" data-label="FAQs" className="on-light section bg-off">
+    <section id="faq" data-index="16" data-label="FAQs" className="on-light section bg-off">
       <div className="wrap grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow" data-reveal>FAQ</p>
