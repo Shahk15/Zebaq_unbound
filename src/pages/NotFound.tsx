@@ -6,6 +6,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { SERVICES } from "../data/shared/services";
 import { WORK_ITEMS } from "../data/work";
 import { POSTS } from "../blog/posts";
+import { SITE } from "../data/home/site";
 
 const CRACKED = "/v2/horse-cracked.webp";
 const WHOLE = "/v2/horse-pristine.webp";
@@ -217,7 +218,7 @@ export default function NotFound() {
                             </div>
 
                             <div className="mt-8 flex flex-wrap gap-3">
-                                {fixed ? <Cta href="#contact" tone="navy">Book a strategy call</Cta> : <Cta href="/" tone="navy">Take me home</Cta>}
+                                {fixed ? <Cta href={SITE.bookingUrl} tone="navy">Book a strategy call</Cta> : <Cta href="/" tone="navy">Take me home</Cta>}
                                 {fixed ? <Cta href="/" tone="ghost">Take me home</Cta> : <button type="button" onClick={() => heal.current()} className="pill pill-ghost">Fix it for me<span className="pill-ic">✦</span></button>}
                             </div>
 

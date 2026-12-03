@@ -1,3 +1,5 @@
+import { SITE } from "./site";
+
 export const FINAL = {
   title: "Let's Build a Solution That Fits Your Business.",
   sub: "Answer a few quick questions to get a tailored view of where your business may have its biggest growth gap.",
@@ -8,7 +10,7 @@ export const FINAL = {
 export const FOOTER = {
   title: "ZEBAQ digital marketing and AI services",
   sub: "SEO and AI search visibility, B2B lead generation, social media management and AI automation for service businesses, ecommerce brands and B2B companies.",
-  cta: { label: "Book a Strategy Call", href: "#contact" },
+  cta: { label: "Book a Strategy Call", href: SITE.bookingUrl },
 };
 
 export const FOOTER_LINKS = [

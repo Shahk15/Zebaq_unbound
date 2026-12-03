@@ -16,7 +16,7 @@ export default function Closing() {
           <p className="t-body mt-10 max-w-lg text-glacier-2" data-reveal>{FINAL.sub}</p>
           <a href={`mailto:${SITE.email}`} className="mt-8 inline-flex items-center gap-2 text-lg text-glacier-2 hover:text-lemon" data-reveal>{SITE.email} <Arrow size={16} /></a>
           <a href={SITE.bookingUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center rounded-full bg-lemon px-6 py-3 text-sm font-semibold text-navy" data-reveal>
-            Book a Strategy Call
+            {FINAL.cta}
           </a>
         </div>
         <div data-reveal><LeadForm /></div>

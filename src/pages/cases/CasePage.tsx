@@ -11,6 +11,7 @@ import { useSiteMotion } from "../../hooks/useSiteMotion";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { CASE_INFO } from "../../data/case-studies";
 import { WORK_ITEMS, type WorkItem } from "../../data/work";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -114,7 +115,7 @@ function Case({ w }: { w: WorkItem }) {
                 <section className="bg-lemon py-[clamp(44px,5vw,80px)]">
                     <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                         <p className="t-body max-w-[20ch]">Want something like this for your business?</p>
-                        <div className="flex flex-wrap gap-3"><Cta href="#contact" tone="navy">Book a free call</Cta><Cta href="/services/web-development" tone="ghost">See how we build</Cta></div>
+                        <div className="flex flex-wrap gap-3"><Cta href={SITE.bookingUrl} tone="navy">Book a free call</Cta><Cta href="/services/web-development" tone="ghost">See how we build</Cta></div>
                     </div>
                 </section>
 

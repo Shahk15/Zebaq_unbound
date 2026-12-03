@@ -8,14 +8,21 @@ import { useSiteMotion } from "../../hooks/useSiteMotion";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { CASE_INFO, CASE_TYPES, type CaseType } from "../../data/case-studies";
 import { WORK_ITEMS, type WorkItem } from "../../data/work";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP);
 
 const PAGE = 8;
+const LIVE_PROJECT_URLS: Record<string, string> = {
+    "utopia-lounge-atlanta": "https://utopialoungeatl.com/",
+    "a-best-insurance": "https://a-bestinsurance.com/",
+    "royal-blessings": "https://royalblessings.co.in/",
+};
 
 /** A case file: a coloured folder with a tab. The live site slides out on hover. */
 function Folder({ w }: { w: WorkItem }) {
     const info = CASE_INFO[w.slug];
+    const projectUrl = LIVE_PROJECT_URLS[w.slug];
     const video = useRef<HTMLVideoElement>(null);
     const play = (on: boolean) => {
         const v = video.current;
@@ -26,7 +33,7 @@ function Folder({ w }: { w: WorkItem }) {
         } else v.pause();
     };
     return (
-        <a href={`/case-studies/${w.slug}`} data-transition-title={w.title} data-cursor="Open" onPointerEnter={(e) => e.pointerType === "mouse" && play(true)} onPointerLeave={() => play(false)} className="group block">
+        <a href={projectUrl ?? `/case-studies/${w.slug}`} target={projectUrl ? "_blank" : undefined} rel={projectUrl ? "noreferrer" : undefined} data-transition-title={w.title} data-cursor="Open" onPointerEnter={(e) => e.pointerType === "mouse" && play(true)} onPointerLeave={() => play(false)} className="group block">
             <span className="ml-8 inline-block rounded-t-[18px] px-6 pb-2 pt-3 text-[13px] font-semibold text-navy" style={{ backgroundColor: w.surface }}>{info?.type ?? w.category}</span>
             <span className="relative block overflow-hidden rounded-[30px] p-[clamp(20px,2.2vw,36px)]" style={{ backgroundColor: w.surface }}>
                 <span className="relative block overflow-hidden rounded-[18px] bg-white shadow-[0_36px_60px_-34px_rgba(10,31,68,.75)] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-2">
@@ -133,7 +140,7 @@ export default function CasesPage() {
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>The next file</p>
                         <h2 className="t-heading mx-auto mt-7 max-w-[14ch]"><Split text="Yours could be on this page" dot /></h2>
-                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
+                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href={SITE.bookingUrl}>Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
                     </div>
                 </section>
             </main>

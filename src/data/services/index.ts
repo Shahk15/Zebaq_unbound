@@ -1,5 +1,6 @@
 
 import { SERVICES } from "../shared/services";
+import { SITE } from "../home/site";
 
 type Loose = Record<string, unknown>;
 
@@ -60,7 +61,7 @@ export const HERO = {
 
     primary: {
         label: "Book a strategy call",
-        href: "/contact",
+        href: SITE.bookingUrl,
     },
 
     secondary: {

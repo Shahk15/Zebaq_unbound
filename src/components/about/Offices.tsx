@@ -27,7 +27,7 @@ export default function Offices() {
                         <p className="eyebrow text-navy-2" data-reveal>Where to find us</p>
                         <h2 className="t-heading mt-6 max-w-[14ch]"><Split text="Three offices, one clock to watch: yours" dot /></h2>
                     </div>
-                    <div data-reveal><Cta href="#contact" tone="navy">Pick a time that suits you</Cta></div>
+                    <div data-reveal><Cta href={SITE.bookingUrl} tone="navy">Pick a time that suits you</Cta></div>
                 </div>
                 <ul className="mt-[clamp(36px,5vw,76px)] grid gap-4 md:grid-cols-3">
                     {SITE.offices.map((o) => {

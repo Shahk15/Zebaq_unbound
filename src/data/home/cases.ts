@@ -10,6 +10,7 @@ export type CaseStudy = {
   title: string;
   text: string;
   href: string;
+  ctaLabel?: string;
   // "light": light card, dark text.  "dark": dark card, white text.
   // If you leave it out: no media = light, with media = dark.
   theme?: "light" | "dark";
@@ -104,7 +105,8 @@ export const CASES: CaseStudy[] = [
     slug: "dr-sanjay",
     title: "Dr. Sanjay",
     text: "A professional website experience for Dr. Sanjay.",
-    href: "#contact",
+    href: "/contact",
+    ctaLabel: "Enquire About This Project",
     media: {
       type: "image",
       src: "/v2/mock%20up%2013.png",
@@ -115,7 +117,8 @@ export const CASES: CaseStudy[] = [
     slug: "austin-limo",
     title: "Austin Limo",
     text: "A polished website experience for Austin Limo.",
-    href: "#contact",
+    href: "/contact",
+    ctaLabel: "Enquire About This Project",
     media: {
       type: "image",
       src: "/v2/mock%20up%2012.png",

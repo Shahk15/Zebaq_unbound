@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { FOOTER, FOOTER_LINKS } from "../../data/home/closing";
 import { SERVICES } from "../../data/shared/services";
+import { WHATSAPP_CONTACTS } from "../../data/shared/navigation";
 import { SITE } from "../../data/home/site";
 import { Pill } from "../common/ui";
 
@@ -52,15 +53,34 @@ export default function Footer() {
                         {FOOTER.title}
                     </p>
                     <p className="mt-3 text-sm text-glacier-3">{FOOTER.sub}</p>
-                    <Pill href={link(FOOTER.cta.href)} variant="lemon" className="mt-5">
+                    <Pill href={SITE.bookingUrl} variant="lemon" className="mt-5">
                         {FOOTER.cta.label}
                     </Pill>
                     <div className="mt-8 space-y-3 text-sm text-glacier-3">
-                        {SITE.offices.map((o) => (
-                            <p key={o.entity}>
-                                <span className="font-semibold text-off">{o.entity}</span> — {o.address}
-                            </p>
-                        ))}
+                        {SITE.offices.filter((o) => o.country !== "UK").map((o) => {
+                            const contact = WHATSAPP_CONTACTS.find(({ label }) =>
+                                (o.country === "USA" && label === "North America WhatsApp") ||
+                                (o.country === "India" && label === "India WhatsApp"),
+                            );
+
+                            return (
+                                <div key={o.entity}>
+                                    <p>
+                                        <span className="font-semibold text-off">{o.entity}</span> — {o.address}
+                                    </p>
+                                    {contact && (
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-3">
+                                            <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className="text-glacier-2 hover:text-lemon">
+                                                {contact.phone}
+                                            </a>
+                                            <a href={contact.href} target="_blank" rel="noreferrer" aria-label={`Message us on WhatsApp at ${contact.phone}`} className="inline-flex items-center rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-glacier-2 transition-colors hover:border-lemon hover:text-lemon">
+                                                WhatsApp
+                                            </a>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
 
@@ -107,7 +127,7 @@ export default function Footer() {
 
             <div className="wrap flex flex-col justify-between gap-4 border-t border-white/10 py-8 text-sm text-glacier-3 md:flex-row">
                 <p>© {new Date().getFullYear()} ZEBAQ. All rights reserved.</p>
-                <p>Sculpture photography via Unsplash · USA · UK · India</p>
+                <p>Sculpture photography via Unsplash · USA · India</p>
             </div>
         </footer>
     );

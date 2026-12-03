@@ -55,4 +55,4 @@ Some websites block AI crawlers by accident. Ask whoever runs your site whether 
 2. Write down who is named, and what is said about them.
 3. Open the first business named and note what their page makes clear that yours does not.
 
-That list is your plan. If you would like a second pair of eyes on it, [book a call](#contact) and we will look at it together.
+That list is your plan. If you would like a second pair of eyes on it, [book a call](https://calendly.com/zebaq/30min) and we will look at it together.

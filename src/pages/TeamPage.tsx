@@ -9,6 +9,7 @@ import { LEADERS, LEADER_GROUP, TEAM, TEAM_GROUP, TEAM_HERO } from "../data/shar
 import type { Member } from "../data/shared/team";
 import { Cta } from "../components/svc/ui";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { SITE } from "../data/home/site";
 
 // "What do you need?" lights up the people who would work on it
 const NEEDS: { label: string; match: RegExp }[] = [
@@ -378,7 +379,7 @@ export default function TeamPage() {
                         </div>
                         <div className="mt-[clamp(60px,8vw,120px)] flex flex-col items-start justify-between gap-7 rounded-[32px] bg-ink p-[clamp(28px,4vw,64px)] text-off md:flex-row md:items-center">
                             <p className="t-body max-w-[18ch]">Talk to the people who would do the work<span className="dot" /></p>
-                            <div className="flex flex-wrap gap-3"><Cta href="#contact">Book a call</Cta><Cta href="/careers" tone="ghost">Join the team</Cta></div>
+                            <div className="flex flex-wrap gap-3"><Cta href={SITE.bookingUrl}>Book a call</Cta><Cta href="/careers" tone="ghost">Join the team</Cta></div>
                         </div>
                     </div>
                 </section>

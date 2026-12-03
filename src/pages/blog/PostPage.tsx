@@ -69,7 +69,7 @@ function ServiceNudge({ slug }: { slug: string }) {
         <aside className="my-12 rounded-[28px] bg-ink p-[clamp(24px,3vw,48px)] text-off">
             <p className="eyebrow text-glacier-3">See it working</p>
             <p className="t-body mt-5 max-w-[20ch]">{s.outcome.replace(/\.$/, "")}<span className="dot" /></p>
-            <div className="mt-7 flex flex-wrap gap-3"><Cta href={`/services/${s.slug}`}>Try the demo</Cta><Cta href="#contact" tone="ghost">Book a call</Cta></div>
+            <div className="mt-7 flex flex-wrap gap-3"><Cta href={`/services/${s.slug}`}>Try the demo</Cta><Cta href={SITE.bookingUrl} tone="ghost">Book a call</Cta></div>
         </aside>
     );
 }
@@ -180,7 +180,7 @@ function Article({ post }: { post: Post }) {
                 <section className="bg-lemon py-[clamp(40px,4.5vw,72px)]">
                     <div className="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                         <p className="t-body max-w-[22ch]">Rather have us do it for you?</p>
-                        <Cta href="#contact" tone="navy">Book a free call</Cta>
+                        <Cta href={SITE.bookingUrl} tone="navy">Book a free call</Cta>
                     </div>
                 </section>
 

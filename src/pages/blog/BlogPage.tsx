@@ -9,6 +9,7 @@ import { useSiteMotion } from "../../hooks/useSiteMotion";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { POSTS, USED_CATEGORIES } from "../../blog/posts";
 import { plain, type Post } from "../../blog/markdown";
+import { SITE } from "../../data/home/site";
 
 gsap.registerPlugin(useGSAP);
 
@@ -159,7 +160,7 @@ export default function BlogPage() {
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>From reading to doing</p>
                         <h2 className="t-heading mx-auto mt-7 max-w-[15ch]"><Split text="Want this done for your business" /><span className="dot" /></h2>
-                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
+                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href={SITE.bookingUrl}>Book a strategy call</Cta><Cta href="/services" tone="ghost">Explore services</Cta></div>
                     </div>
                 </section>
             </main>

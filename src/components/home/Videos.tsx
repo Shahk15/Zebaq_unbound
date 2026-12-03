@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { VIDEOS } from "../../data/shared/videos";
 import type { VideoItem } from "../../data/shared/videos";
 import { Split } from "../common/ui";
@@ -12,10 +13,12 @@ const youtubeId = (value: string) => {
 function VideoCard({
   video,
   index,
+  isKeyboardFocusable,
   onOpen,
 }: {
   video: VideoItem;
   index: number;
+  isKeyboardFocusable: boolean;
   onOpen: (captions: boolean) => void;
 }) {
   const id = youtubeId(video.youtube ?? "");
@@ -23,11 +26,15 @@ function VideoCard({
   const poster = video.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
   return (
-    <article className="w-[78vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none">
+    <article
+      data-video-id={video.youtube}
+      className="w-[78vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none"
+    >
       <button
         type="button"
         onClick={() => id && onOpen(false)}
         aria-label={`Play video: ${title}`}
+        tabIndex={isKeyboardFocusable ? 0 : -1}
         className="group relative block aspect-video w-full overflow-hidden rounded-[24px] bg-navy text-left"
       >
         <img
@@ -52,6 +59,7 @@ function VideoCard({
         <button
           type="button"
           onClick={() => id && onOpen(true)}
+          tabIndex={isKeyboardFocusable ? 0 : -1}
           className="shrink-0 rounded-full border border-glacier-3/40 px-3 py-2 text-xs font-medium text-off transition-colors hover:border-lemon hover:text-lemon"
           aria-label={`Play ${title} with captions`}
         >
@@ -64,6 +72,53 @@ function VideoCard({
 
 export default function Videos() {
   const [playing, setPlaying] = useState<{ video: VideoItem; captions: boolean } | null>(null);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
+  );
+  const [visibleVideos, setVisibleVideos] = useState<Set<string>>(
+    () =>
+      new Set(
+        (typeof IntersectionObserver === "undefined" ? VIDEOS : VIDEOS.slice(0, 1)).map(
+          (video) => video.youtube ?? "",
+        ),
+      ),
+  );
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const updateBreakpoint = () => setIsDesktop(desktopQuery.matches);
+    desktopQuery.addEventListener("change", updateBreakpoint);
+
+    if (typeof IntersectionObserver === "undefined") {
+      return () => desktopQuery.removeEventListener("change", updateBreakpoint);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setVisibleVideos((current) => {
+          const next = new Set(current);
+          for (const entry of entries) {
+            const videoId = entry.target.getAttribute("data-video-id");
+            if (!videoId) continue;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) next.add(videoId);
+            else next.delete(videoId);
+          }
+          return next;
+        });
+      },
+      { root: scroller, threshold: [0, 0.5] },
+    );
+
+    scroller.querySelectorAll("[data-video-id]").forEach((card) => observer.observe(card));
+    return () => {
+      observer.disconnect();
+      desktopQuery.removeEventListener("change", updateBreakpoint);
+    };
+  }, []);
 
   return (
     <section data-dark data-index="10" data-label="Video Testimonials" className="grain relative bg-ink text-off">
@@ -81,13 +136,52 @@ export default function Videos() {
           <div
             className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 md:overflow-visible md:pb-0"
             role="region"
-            aria-label="Video testimonials. Swipe horizontally on mobile."
+            aria-label="Video testimonials. Use arrow keys or swipe horizontally on mobile."
+            ref={scrollerRef}
+            tabIndex={isDesktop ? -1 : 0}
+            onKeyDown={(event) => {
+              if (isDesktop || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+
+              const scroller = event.currentTarget;
+              const cards = Array.from(scroller.querySelectorAll<HTMLElement>("[data-video-id]"));
+              const focusedCard =
+                event.target instanceof HTMLElement
+                  ? event.target.closest<HTMLElement>("[data-video-id]")
+                  : null;
+              const currentIndex = focusedCard
+                ? cards.indexOf(focusedCard)
+                : cards.reduce((nearest, card, index) => {
+                    const left =
+                      card.getBoundingClientRect().left -
+                      scroller.getBoundingClientRect().left +
+                      scroller.scrollLeft;
+                    const nearestLeft =
+                      cards[nearest].getBoundingClientRect().left -
+                      scroller.getBoundingClientRect().left +
+                      scroller.scrollLeft;
+                    return Math.abs(left - scroller.scrollLeft) < Math.abs(nearestLeft - scroller.scrollLeft)
+                      ? index
+                      : nearest;
+                  }, 0);
+              const targetIndex = currentIndex + (event.key === "ArrowRight" ? 1 : -1);
+              const targetCard = cards[targetIndex];
+              if (!targetCard) return;
+
+              event.preventDefault();
+              const targetLeft =
+                targetCard.getBoundingClientRect().left -
+                scroller.getBoundingClientRect().left +
+                scroller.scrollLeft;
+              scroller.scrollTo({ left: targetLeft, behavior: "auto" });
+              targetCard.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+            }}
           >
             {VIDEOS.map((video, index) => (
               <VideoCard
                 key={video.youtube}
                 video={video}
                 index={index}
+                isKeyboardFocusable={isDesktop || visibleVideos.has(video.youtube ?? "")}
                 onOpen={(captions) => setPlaying({ video, captions })}
               />
             ))}
@@ -129,9 +223,9 @@ function Lightbox({
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[85] grid place-items-center bg-ink/90 p-4 backdrop-blur"
+      className="fixed inset-0 z-[110] grid place-items-center bg-ink/90 p-4 backdrop-blur"
       role="dialog"
       aria-modal="true"
       aria-label={`${title} video testimonial`}
@@ -154,6 +248,7 @@ function Lightbox({
       >
         ✕
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }

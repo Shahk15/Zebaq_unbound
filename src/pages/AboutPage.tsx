@@ -11,6 +11,7 @@ import { Split } from "../components/common/ui";
 import { Cta } from "../components/svc/ui";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { ABOUT_HERO, WHO, MAP, MISSION, VALUES, JOIN } from "../data/about";
+import { SITE } from "../data/home/site";
 import { useSiteMotion } from "../hooks/useSiteMotion";
 
 // About: the sections below show in this order
@@ -57,7 +58,7 @@ export default function AboutPage() {
                     <div className="wrap relative">
                         <p className="eyebrow text-glacier-3" data-reveal>Work with us</p>
                         <h2 className="t-heading mx-auto mt-7 max-w-[13ch]"><Split text="Bring us the hard part" dot /></h2>
-                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href="#contact">Book a strategy call</Cta><Cta href="/case-studies" tone="ghost">See case studies</Cta></div>
+                        <div className="mt-10 flex flex-wrap justify-center gap-3" data-reveal><Cta href={SITE.bookingUrl}>Book a strategy call</Cta><Cta href="/case-studies" tone="ghost">See case studies</Cta></div>
                     </div>
                 </section>
             </main>

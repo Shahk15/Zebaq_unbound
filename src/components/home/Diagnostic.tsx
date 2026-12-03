@@ -132,7 +132,7 @@ export default function LeadForm() {
             <>
               <h3 className="t-h3">Thank you. Here's what happens next.</h3>
               <ol className="mt-7 space-y-4">
-                {["A strategist reviews your answers and current website.", "Within one business day you get a short note on priority gaps.", "If it's useful, we book a 30-minute call. If not, you keep the insight."].map((t, i) => (
+                {["A strategist reviews your answers and current website.", "Within one business day you get a short note on priority gaps.", "No commitment is required to receive your insight."].map((t, i) => (
                   <li key={t} className="flex gap-4 text-lg"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lemon text-sm font-bold">{i + 1}</span>{t}</li>
                 ))}
               </ol>

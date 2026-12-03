@@ -56,6 +56,11 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
           <div className="min-w-0">
             <h3 className="t-h3">{c.title}</h3>
             <p className={`t-body mt-3 max-w-[34ch] ${dark ? "text-off/70" : "text-navy-2"}`}>{c.text}</p>
+            {c.ctaLabel && (
+              <span className="mt-4 inline-flex rounded-full border border-current/25 px-3 py-1.5 text-xs font-semibold text-current transition-colors group-hover:border-lemon group-hover:bg-lemon group-hover:text-navy">
+                {c.ctaLabel}
+              </span>
+            )}
           </div>
           <span
             className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border transition-colors duration-300 group-hover:border-lemon group-hover:bg-lemon group-hover:text-navy ${dark ? "border-off/40 text-off" : "border-navy/25 text-navy"
