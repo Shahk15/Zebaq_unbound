@@ -37,7 +37,7 @@ export default function Services({ embedded = false }: { embedded?: boolean }) {
   const s = active !== null ? SERVICES[active] : null;
 
   return (
-    <section id="services" ref={root} data-dark data-index="07" data-label="Core Services" onPointerMove={move} className={`relative overflow-hidden bg-ink text-off ${embedded ? "z-10 rounded-t-[clamp(28px,4vw,56px)] border-t border-white/10" : ""}`}>
+    <section id="services" ref={root} data-dark data-index="05" data-label="Core Services" onPointerMove={move} className={`relative overflow-hidden bg-ink text-off ${embedded ? "z-10 rounded-t-[clamp(28px,4vw,56px)] border-t border-white/10" : ""}`}>
       <div className={`wrap section ${embedded ? "pt-[clamp(56px,6vw,96px)]!" : ""}`}>
         {!embedded && (
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">

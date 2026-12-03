@@ -106,7 +106,7 @@ export default function Tech() {
   );
 
   return (
-    <section ref={root} data-index="10" data-label="Technology Ecosystem" className="on-light section bg-off">
+    <section ref={root} data-index="11" data-label="Technology Ecosystem" className="on-light section bg-off">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>

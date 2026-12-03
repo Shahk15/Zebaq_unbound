@@ -116,7 +116,7 @@ export default function Logos() {
       id="logos"
       ref={root}
       data-dark
-      data-index="05"
+      data-index="03"
       data-label="Trusted by Brands"
       className="grain relative overflow-hidden bg-ink text-off"
     >

@@ -296,7 +296,7 @@ export default function Why({ copyReady }: { copyReady: boolean }) {
       ref={root}
       data-over
       data-dark
-      data-index="11"
+      data-index="12"
       data-label="Why Zebaq"
       className="relative bg-ink text-off"
     >

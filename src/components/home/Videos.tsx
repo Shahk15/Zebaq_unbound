@@ -66,7 +66,7 @@ export default function Videos() {
   const [playing, setPlaying] = useState<{ video: VideoItem; captions: boolean } | null>(null);
 
   return (
-    <section data-dark data-index="03" data-label="Video Testimonials" className="grain relative bg-ink text-off">
+    <section data-dark data-index="09" data-label="Video Testimonials" className="grain relative bg-ink text-off">
       <div className="section">
         <div className="wrap">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">

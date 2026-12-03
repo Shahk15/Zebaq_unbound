@@ -10,6 +10,7 @@ import Impact from "../components/home/Impact";
 import Services from "../components/home/Services";
 import Audiences from "../components/home/Audiences";
 import Work from "../components/home/Work";
+import ClientQuotes from "../components/home/ClientQuotes";
 import Testimonials from "../components/home/Testimonials";
 import Videos from "../components/home/Videos";
 import Tech from "../components/home/Tech";
@@ -250,7 +251,7 @@ export default function Home({ play }: HomeProps) {
                 servicesHeading.replaceChildren(split);
             }
 
-            const impactSection = root.current?.querySelector<HTMLElement>("section[data-index='06']");
+            const impactSection = root.current?.querySelector<HTMLElement>("section[data-index='04']");
             if (impactSection) {
                 const impactHeading = impactSection.querySelector("h2");
                 if (impactHeading) {
@@ -315,7 +316,7 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const tech = root.current?.querySelector<HTMLElement>("[data-index='10']");
+            const tech = root.current?.querySelector<HTMLElement>("[data-index='11']");
             if (tech) {
                 const paragraph = tech.querySelector(".max-w-xs");
                 if (paragraph) {
@@ -323,7 +324,7 @@ export default function Home({ play }: HomeProps) {
                 }
             }
 
-            const impact = root.current?.querySelector<HTMLElement>("[data-index='06']");
+            const impact = root.current?.querySelector<HTMLElement>("[data-index='04']");
             if (impact) {
                 // Class names with brackets are matched through the class attribute, not as a class selector
                 const paragraph = impact.querySelector("[data-reveal][class*='max-w-[310px]']");
@@ -504,13 +505,14 @@ export default function Home({ play }: HomeProps) {
             <Header />
             <main>
                 <Hero play={play} />
-                <Videos />
-                <Testimonials />
                 <Logos />
                 <Impact />
                 <Services />
                 <Audiences />
                 <Work />
+                <ClientQuotes />
+                <Videos />
+                <Testimonials />
                 <Tech />
                 <Why copyReady={copyReady} />
                 <Models />

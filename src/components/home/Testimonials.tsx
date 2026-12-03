@@ -5,7 +5,7 @@ const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/Zebaq+PVT+LTD/@20.
 
 export default function Testimonials() {
   return (
-    <section data-index="04" data-label="Written Testimonials" className="on-light section bg-glacier">
+    <section data-index="10" data-label="Written Testimonials" className="on-light section bg-glacier">
       <div className="wrap">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>

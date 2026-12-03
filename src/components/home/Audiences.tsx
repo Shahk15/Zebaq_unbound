@@ -27,7 +27,7 @@ export default function Audiences() {
   const items = [...AUDIENCES, ...AUDIENCES].map((a, i) => card(a, i));
 
   return (
-    <section id="who" data-index="08" data-label="Who We Help" className="on-light section bg-glacier">
+    <section id="who" data-index="06" data-label="Who We Help" className="on-light section bg-glacier">
       <div className="wrap flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <p className="eyebrow" data-reveal>Who we help</p>
