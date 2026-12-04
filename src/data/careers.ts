@@ -3,7 +3,7 @@ import { SITE } from "./home/site";
 export const CAREERS_HERO = {
     eyebrow: "Careers at Zebaq",
     line1: "Build your career",
-    line2: "at Zebaq.",
+    line2: "at Zebaq",
     text: "Work with a team that plans, builds and improves campaigns, content and digital experiences for clients across industries.",
     primary: { label: "Explore open roles", href: "#open-roles" },
     secondary: { label: "Meet the team", href: "/team" },
