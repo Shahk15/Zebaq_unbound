@@ -12,8 +12,8 @@ export const VIDEOS: VideoItem[] = [
     youtube: "c7MZyXnzkag",
   },
   {
-    name: "New Era Wipes Company",
-    company: "",
+    name: "Adam Polochi",
+    company: "New Era Wipes Company",
     youtube: "MDlFwD2KOwU",
   },
   {
@@ -22,8 +22,8 @@ export const VIDEOS: VideoItem[] = [
     youtube: "qOsQTT-ep2o",
   },
   {
-    name: "Bright Owl Tutoring",
-    company: "",
+    name: "Karim Babool",
+    company: "Bright Owl Tutoring",
     youtube: "EVUrfB7D2mc",
   },
   {
@@ -32,8 +32,8 @@ export const VIDEOS: VideoItem[] = [
     youtube: "YaSTcnnwQso",
   },
   {
-    name: "Disha & Isha Home Decor",
-    company: "",
+    name: "Amarendra stapathy & Samlesh swain",
+    company: "Disha & Isha Home Decor",
     youtube: "t9xw4Ky20zM",
   },
 ];

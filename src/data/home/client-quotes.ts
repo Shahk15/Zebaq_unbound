@@ -1,29 +1,52 @@
 export type ClientQuote = {
   quote: string;
+  summary: string;
   name: string;
   company?: string;
   service: string;
   verify?: boolean;
+  rating?: 4 | 5;
 };
 
 export const CLIENT_QUOTES: ClientQuote[] = [
   {
-    quote: "They are really professional and very well trained teams — what they committed, they have proven.",
-    name: "RSR Tours and Travel",
-    company: "RSR Tours and Travel",
-    service: "Digital marketing",
+    quote: "I appreciate their professional approach",
+    summary: "A wellness coach recommends ZEBAQ's social media approach for helping wellness businesses showcase their services, build credibility and reach potential clients.",
+    name: "Afrin Khurshid",
+    service: "Google Review",
     verify: true,
+    rating: 5,
   },
   {
-    quote: "Got them to design my website. Very happy with the quality of work.",
-    name: "Surajit Haldar",
-    service: "Web design",
+    quote: "I'm getting more bookings",
+    summary: "A US salon owner appreciates ZEBAQ's website development, SEO and social media services for improving online visibility and generating more bookings.",
+    name: "Daniel Wright",
+    service: "Google Review",
     verify: true,
+    rating: 5,
   },
   {
-    quote: "They are good at online marketing services and they consult really well as per the requirement.",
-    name: "Virendra Choudhary",
-    service: "Online marketing",
+    quote: "Professional team, real results.",
+    summary: "Praises ZEBAQ's remote delivery across website development, SEO, social media and reputation management.",
+    name: "Nafeel Insomnia",
+    service: "Google Review",
     verify: true,
+    rating: 5,
+  },
+  {
+    quote: "delivers quality work",
+    summary: "Recommends ZEBAQ for digital marketing and web services and describes the team as professional and helpful.",
+    name: "Swastik Nanda",
+    service: "Google Review",
+    verify: true,
+    rating: 4,
+  },
+  {
+    quote: "Excellent resource for web & graphic design.",
+    summary: "Recommends Priyanka and ZEBAQ for web and graphic design, highlighting their copywriting and marketing insights.",
+    name: "George Allen",
+    service: "Google Review",
+    verify: true,
+    rating: 5,
   },
 ];

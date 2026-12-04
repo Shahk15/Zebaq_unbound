@@ -63,10 +63,18 @@ export default function ClientQuotes() {
           >
             ”
           </span>
-          <div className="relative flex gap-1 text-lemon-deep" aria-label="5 out of 5 stars">★★★★★</div>
+          <div
+            className="relative flex gap-1 text-lemon-deep"
+            aria-label={`${quote.rating ?? 5} out of 5 stars`}
+          >
+            {"★".repeat(quote.rating ?? 5)}{"☆".repeat(5 - (quote.rating ?? 5))}
+          </div>
+          <p className="relative mt-6 max-w-3xl text-lg leading-relaxed text-navy-2">
+            {quote.summary}
+          </p>
           <blockquote
             key={index}
-            className="relative mt-8 max-w-[28ch] animate-[fadein_.6s_ease] text-[clamp(28px,3.7vw,60px)] font-medium leading-[1.08] tracking-[-0.03em]"
+            className="relative mt-5 max-w-[28ch] animate-[fadein_.6s_ease] text-[clamp(28px,3.7vw,60px)] font-medium leading-[1.08] tracking-[-0.03em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             “{quote.quote}”

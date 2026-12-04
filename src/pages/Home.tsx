@@ -11,7 +11,6 @@ import Services from "../components/home/Services";
 import Audiences from "../components/home/Audiences";
 import Work from "../components/home/Work";
 import ClientQuotes from "../components/home/ClientQuotes";
-import Testimonials from "../components/home/Testimonials";
 import Videos from "../components/home/Videos";
 import Tech from "../components/home/Tech";
 import Why from "../components/home/Why";
@@ -512,7 +511,6 @@ export default function Home({ play }: HomeProps) {
                 <Work />
                 <ClientQuotes />
                 <Videos />
-                <Testimonials />
                 <Tech />
                 <Why copyReady={copyReady} />
                 <Models />
