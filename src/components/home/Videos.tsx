@@ -88,7 +88,7 @@ function VideoCard({
       data-video-id={video.youtube}
       data-carousel-copy={isDuplicate || undefined}
       aria-hidden={isDuplicate || undefined}
-      className="w-[78vw] max-w-[300px] shrink-0 md:w-[240px]"
+      className="w-[78vw] max-w-[300px] shrink-0 md:w-[240px] lg:max-w-none lg:w-[calc((100%_-_96px)/5)]"
     >
       <button
         type="button"
